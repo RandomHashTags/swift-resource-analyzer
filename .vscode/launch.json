@@ -1,0 +1,44 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:swift-complexity-analyzer}",
+            "name": "Debug swift_complexity_analyzer",
+            "target": "swift_complexity_analyzer",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug swift_complexity_analyzer"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:swift-complexity-analyzer}",
+            "name": "Release swift_complexity_analyzer",
+            "target": "swift_complexity_analyzer",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release swift_complexity_analyzer"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:swift-complexity-analyzer}",
+            "name": "Debug SwiftComplexityAnalyzer",
+            "target": "SwiftComplexityAnalyzer",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug SwiftComplexityAnalyzer"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:swift-complexity-analyzer}",
+            "name": "Release SwiftComplexityAnalyzer",
+            "target": "SwiftComplexityAnalyzer",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release SwiftComplexityAnalyzer"
+        }
+    ]
+}
