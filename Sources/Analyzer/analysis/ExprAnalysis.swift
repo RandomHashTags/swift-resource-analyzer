@@ -7,6 +7,7 @@ extension ExprSyntaxProtocol {
         frame: inout CodeBlockFrame
     ) {
         switch kind {
+        case .assignmentExpr:     self.as(AssignmentExprSyntax.self)!.analyzeComplexity(analyzer: &analyzer, frame: &frame)
         case .declReferenceExpr:  break
         case .integerLiteralExpr: self.as(IntegerLiteralExprSyntax.self)!.analyzeComplexity(analyzer: &analyzer, frame: &frame)
         case .binaryOperatorExpr: self.as(BinaryOperatorExprSyntax.self)!.analyzeComplexity(analyzer: &analyzer, frame: &frame)

@@ -17,7 +17,12 @@ func example() throws {
         9
     }
 
-    struct Test: Sendable {}
+    struct Test: Sendable {
+        var _array:UniqueArray<UInt32>
+        init(maximum: Int) {
+            _array = .init(repeating: 0, count: maximum)
+        }
+    }
     extension Test {
         func thingTwo() -> Int {
             420
