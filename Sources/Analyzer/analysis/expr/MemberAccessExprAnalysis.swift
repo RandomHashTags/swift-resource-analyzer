@@ -6,10 +6,7 @@ extension MemberAccessExprSyntax {
         analyzer: inout Analyzer,
         frame: inout CodeBlockFrame
     ) {
-        var newFrame = CodeBlockFrame(
-            name: "member access expr: \(trimmedDescription)",
-            scope: frame.scope
-        )
+        var newFrame = frame.subFrame(name: "member access expr: \(trimmedDescription)")
         if let base {
             if let baseFuncCall = base.as(FunctionCallExprSyntax.self) {
                 if let declRef = baseFuncCall.calledExpression.as(DeclReferenceExprSyntax.self) {

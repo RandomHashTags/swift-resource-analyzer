@@ -15,6 +15,19 @@ package struct CodeBlockFrame: Sendable {
     var dependentFrames = [DependentReferenceFrame]()
 }
 
+// MARK: sub frame
+extension CodeBlockFrame {
+    func subFrame(
+        name: String
+    ) -> CodeBlockFrame {
+        .init(
+            name: name,
+            scope: scope,
+            localVariables: localVariables
+        )
+    }
+}
+
 extension CodeBlockFrame: CustomStringConvertible {
     package var description: String {
         """

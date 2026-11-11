@@ -18,10 +18,7 @@ extension SequenceExprSyntax {
         analyzer: inout Analyzer,
         frame: inout CodeBlockFrame
     ) {
-        var newFrame = CodeBlockFrame(
-            name: "sequence expr elements: \(trimmedDescription)",
-            scope: frame.scope
-        )
+        var newFrame = frame.subFrame(name: "sequence expr elements: \(trimmedDescription)")
         if let assignmentIndex = elements.firstIndex(where: { $0.kind == .assignmentExpr }) {
             let variableItems = elements[elements.startIndex..<assignmentIndex]
             let assignmentItems = elements[elements.index(after: assignmentIndex)...]
@@ -42,8 +39,8 @@ extension SequenceExprSyntax {
                                         var upperBound = ComplexityBound.unknown
                                         if let intLiteral = countArg.expression.as(IntegerLiteralExprSyntax.self) {
                                             if let int = Int(intLiteral.literal.text) {
-                                                lowerBound = .literal(int)
-                                                upperBound = .literal(int)
+                                                lowerBound = .integerLiteral(int)
+                                                upperBound = .integerLiteral(int)
                                             }
                                         } else if let countDecl = countArg.expression.as(DeclReferenceExprSyntax.self) {
                                             lowerBound = .localVariable(countDecl.baseName.text)

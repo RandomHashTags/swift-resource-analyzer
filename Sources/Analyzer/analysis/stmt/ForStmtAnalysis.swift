@@ -6,10 +6,13 @@ extension ForStmtSyntax {
         analyzer: inout Analyzer,
         frame: inout CodeBlockFrame
     ) {
-        var newFrame = CodeBlockFrame(
-            name: "for statement: \(sequence.trimmedDescription)",
-            scope: frame.scope
-        )
+        var newFrame = frame.subFrame(name: "for statement: \(sequence.trimmedDescription)")
+        if let identifier = pattern.as(IdentifierPatternSyntax.self) {
+            newFrame.localVariables.append(.init(
+                name: identifier.identifier.text,
+                type: "Any" // TODO: fix
+            ))
+        }
         body.statements.analyzeComplexity(analyzer: &analyzer, frame: &newFrame)
 
         if let list = sequence.as(SequenceExprSyntax.self) {
@@ -29,8 +32,8 @@ extension ForStmtSyntax {
                     if timeComplexity != nil {
                         if let upperBound = list.elements[children.index(before: children.endIndex)].as(IntegerLiteralExprSyntax.self) {
                             if let bound = Int(upperBound.literal.text) {
-                                timeComplexity!.lowerBound = .literal(bound)
-                                timeComplexity!.upperBound = .literal(bound)
+                                timeComplexity!.lowerBound = .integerLiteral(bound)
+                                timeComplexity!.upperBound = .integerLiteral(bound)
                             }
                         }
                     }

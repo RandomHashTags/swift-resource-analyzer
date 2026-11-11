@@ -7,10 +7,7 @@ extension FunctionCallExprSyntax {
         analyzer: inout Analyzer,
         frame: inout CodeBlockFrame
     ) {
-        var newFrame = CodeBlockFrame(
-            name: "\(calledExpression)",
-            scope: frame.scope
-        )
+        var newFrame = frame.subFrame(name: "\(calledExpression)")
         calledExpression.analyzeExprComplexity(analyzer: &analyzer, frame: &newFrame)
         frame.dependentFrames.append(.external(
             id: calledExpression.id,

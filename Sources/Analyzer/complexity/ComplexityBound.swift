@@ -3,7 +3,8 @@ import FoundationEssentials
 
 package enum ComplexityBound: Sendable {
     case frameID(UUID)
-    case literal(Int)
+    case integerLiteral(Int)
+    case floatLiteral(Float)
     case localVariable(String)
     case unknown
 }

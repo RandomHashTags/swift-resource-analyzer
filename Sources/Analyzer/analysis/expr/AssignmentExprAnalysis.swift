@@ -9,8 +9,8 @@ extension AssignmentExprSyntax {
         frame.complexities.append(.init(
             time: .init(
                 label: "assignment expr: \(trimmedDescription)",
-                lowerBound: .literal(1),
-                upperBound: .literal(1)
+                lowerBound: .integerLiteral(1),
+                upperBound: .integerLiteral(1)
             )
         ))
     }
