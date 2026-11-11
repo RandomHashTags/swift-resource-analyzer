@@ -10,7 +10,10 @@ extension FileAnalysis {
     package func analyzeComplexity(
         analyzer: inout Analyzer
     ) {
-        var frame = CodeBlockFrame(id: file.id, name: fileName)
+        var frame = CodeBlockFrame(
+            name: fileName,
+            scope: .global
+        )
         file.statements.analyzeComplexity(analyzer: &analyzer, frame: &frame)
         analyzer.frames[frame.uuid] = frame
     }

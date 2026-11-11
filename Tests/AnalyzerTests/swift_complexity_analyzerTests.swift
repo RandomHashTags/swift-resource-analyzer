@@ -10,22 +10,39 @@ func example() throws {
     var analyzer = Analyzer()
     let sourceFile = SourceFileSyntax(statements: """
     func simple(a: Int, b: Int) -> Int {
-        return (a + b) + thingOne() * thingOne()
+        return (a + b) + thingOne() * Test().thingTwo()
     }
 
     func thingOne() -> Int {
         9
     }
 
-    func thingTwo() -> Int {
+    struct Test: Sendable {}
+    extension Test {
+        func thingTwo() -> Int {
+            420
+        }
+    }
+    """)
+    FileAnalysis(file: sourceFile, fileName: "randomFile").analyzeComplexity(analyzer: &analyzer)
+    for frame in analyzer.frames {
+        print(frame.value)
+    }
+}
+
+@Test
+func testForLoop() {
+    var analyzer = Analyzer()
+    let sourceFile = SourceFileSyntax(statements: """
+    func thingTwo(one: Int, two: Int) -> Int {
         var item = 0
         for i in 0..<5 {
             item += 5
         }
-        return item
+        return one + item + two
     }
     """)
-    FileAnalysis(file: sourceFile, fileName: "randomFile").analyzeComplexity(analyzer: &analyzer)
+    FileAnalysis(file: sourceFile, fileName: "testForLoop").analyzeComplexity(analyzer: &analyzer)
     for frame in analyzer.frames {
         print(frame.value)
     }

@@ -1,0 +1,44 @@
+
+import SwiftSyntax
+
+extension BinaryOperatorExprSyntax {
+    func analyzeComplexity(
+        analyzer: inout Analyzer,
+        frame: inout CodeBlockFrame
+    ) {
+        switch self.operator.text {
+        case "+",
+                "+=",
+                "&+",
+                "&+=",
+
+                "*",
+                "*=",
+                "&*",
+                "&*=",
+
+                "/",
+                "/=",
+
+                "&",
+                "^",
+
+                "-",
+                "-=",
+                "&-",
+                "&-=",
+                
+                "..<",
+                "...":
+            frame.complexities.append(.init(
+                time: .init(
+                    label: "\(trimmedDescription)",
+                    lowerBound: .literal(1),
+                    upperBound: .literal(1)
+                )
+            ))
+        default:
+            fatalError("unsupported: \(debugDescription)")
+        }
+    }
+}

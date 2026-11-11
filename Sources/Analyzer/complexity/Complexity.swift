@@ -7,7 +7,7 @@ package struct Complexity: Sendable {
     //var space:Void
 
     init(
-        time: TimeComplexity = .init()
+        time: TimeComplexity
     ) {
         self.time = time
     }

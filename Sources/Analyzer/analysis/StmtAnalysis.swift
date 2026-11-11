@@ -9,7 +9,7 @@ extension StmtSyntaxProtocol {
         switch kind {
         case .forStmt:    self.as(ForStmtSyntax.self)!.analyzeComplexity(analyzer: &analyzer, frame: &frame)
         case .returnStmt: self.as(ReturnStmtSyntax.self)!.analyzeComplexity(analyzer: &analyzer, frame: &frame)
-        default:          fatalError("unsupported: \(kind)")
+        default:          fatalError("unsupported: \(debugDescription)")
         }
     }
 }

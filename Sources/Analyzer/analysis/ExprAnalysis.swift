@@ -8,10 +8,13 @@ extension ExprSyntaxProtocol {
     ) {
         switch kind {
         case .declReferenceExpr:  break
-        case .integerLiteralExpr: break
-        case .binaryOperatorExpr: break
-        case .sequenceExpr:       return self.as(SequenceExprSyntax.self)!.analyzeComplexity(analyzer: &analyzer, frame: &frame)
-        default:                  fatalError("unsupported: \(kind)")
+        case .integerLiteralExpr: self.as(IntegerLiteralExprSyntax.self)!.analyzeComplexity(analyzer: &analyzer, frame: &frame)
+        case .binaryOperatorExpr: self.as(BinaryOperatorExprSyntax.self)!.analyzeComplexity(analyzer: &analyzer, frame: &frame)
+        case .memberAccessExpr:   self.as(MemberAccessExprSyntax.self)!.analyzeComplexity(analyzer: &analyzer, frame: &frame)
+        case .sequenceExpr:       self.as(SequenceExprSyntax.self)!.analyzeComplexity(analyzer: &analyzer, frame: &frame)
+        case .functionCallExpr:   self.as(FunctionCallExprSyntax.self)!.analyzeComplexity(analyzer: &analyzer, frame: &frame)
+        case .tupleExpr:          self.as(TupleExprSyntax.self)!.analyzeComplexity(analyzer: &analyzer, frame: &frame)
+        default:                  fatalError("unsupported: \(debugDescription)")
         }
     }
 }

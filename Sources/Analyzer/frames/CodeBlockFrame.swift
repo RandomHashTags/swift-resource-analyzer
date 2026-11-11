@@ -4,8 +4,9 @@ import SwiftSyntax
 
 package struct CodeBlockFrame: Sendable {
     let uuid = UUID()
-    let id:SyntaxIdentifier
     let name:String
+
+    var scope:CodeScope
 
     package internal(set) var complexities = [Complexity]()
 
@@ -17,8 +18,8 @@ extension CodeBlockFrame: CustomStringConvertible {
         """
         CodeBlockFrame(
             uuid: \(uuid),
-            id: \(id),
             name: \(name),
+            scope: \(scope),
             complexities: [\n        \(complexities.map({ "\($0)" }).joined(separator: ",\n        "))\n    ],
             dependentFrames: [\n        \(dependentFrames.map({ "\($0)" }).joined(separator: ",\n        "))\n    ]
         )

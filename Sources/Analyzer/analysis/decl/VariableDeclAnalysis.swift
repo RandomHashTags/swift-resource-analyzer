@@ -6,8 +6,15 @@ extension VariableDeclSyntax {
         analyzer: inout Analyzer,
         frame: inout CodeBlockFrame
     ) {
-        for test in attributes {
-            print("VariableDeclSyntax;analyzeComplexity;test=\(test)")
+        for binding in bindings {
+            if let initalizer = binding.initializer {
+                var newFrame = CodeBlockFrame(
+                    name: "variable declaration: \(trimmedDescription)",
+                    scope: frame.scope
+                )
+                initalizer.value.analyzeExprComplexity(analyzer: &analyzer, frame: &newFrame)
+                frame.dependentFrames.append(.local(newFrame))
+            }
         }
     }
 }

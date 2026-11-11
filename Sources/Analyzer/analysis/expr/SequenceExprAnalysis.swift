@@ -7,18 +7,13 @@ extension SequenceExprSyntax {
         analyzer: inout Analyzer,
         frame: inout CodeBlockFrame
     ) {
+        var newFrame = CodeBlockFrame(
+            name: "sequence expr elements: \(trimmedDescription)",
+            scope: frame.scope
+        )
         for element in elements {
-            if element.kind == .functionCallExpr {
-                let functionCallExpr = element.as(FunctionCallExprSyntax.self)!
-                let childFrameName = "\(functionCallExpr.calledExpression)"
-                frame.dependentFrames.append(.init(
-                    id: functionCallExpr.id,
-                    name: childFrameName
-                ))
-            }
+            element.analyzeExprComplexity(analyzer: &analyzer, frame: &newFrame)
         }
-        var complexity = Complexity()
-        complexity.time.isKnown = true
-        frame.complexities.append(complexity)
+        frame.dependentFrames.append(.local(newFrame))
     }
 }

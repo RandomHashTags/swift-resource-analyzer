@@ -1,7 +1,7 @@
 
 import SwiftSyntax
 
-struct DependentReferenceFrame: Sendable {
-    let id:SyntaxIdentifier
-    let name:String
+enum DependentReferenceFrame: Sendable {
+    case local(CodeBlockFrame)
+    case external(id: SyntaxIdentifier, name: String)
 }

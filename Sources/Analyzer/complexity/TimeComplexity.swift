@@ -2,17 +2,21 @@
 import FoundationEssentials
 
 package struct TimeComplexity: Sendable {
-    //package internal(set) var representation:MathFunction
+    package let label:String
+    package internal(set) var lowerBound:ComplexityBound
+    package internal(set) var upperBound:ComplexityBound
 
     package internal(set) var items:[UUID:TimeComplexity]
 
-    package internal(set) var isKnown:Bool
-
     init(
-        items: [UUID:TimeComplexity] = [:],
-        isKnown: Bool = false
+        label: String,
+        lowerBound: ComplexityBound = .unknown,
+        upperBound: ComplexityBound = .unknown,
+        items: [UUID:TimeComplexity] = [:]
     ) {
+        self.label = label
+        self.lowerBound = lowerBound
+        self.upperBound = upperBound
         self.items = items
-        self.isKnown = isKnown
     }
 }
