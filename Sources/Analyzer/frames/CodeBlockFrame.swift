@@ -1,0 +1,27 @@
+
+import FoundationEssentials
+import SwiftSyntax
+
+package struct CodeBlockFrame: Sendable {
+    let uuid = UUID()
+    let id:SyntaxIdentifier
+    let name:String
+
+    package internal(set) var complexities = [Complexity]()
+
+    var dependentFrames = [DependentReferenceFrame]()
+}
+
+extension CodeBlockFrame: CustomStringConvertible {
+    package var description: String {
+        """
+        CodeBlockFrame(
+            uuid: \(uuid),
+            id: \(id),
+            name: \(name),
+            complexities: [\n        \(complexities.map({ "\($0)" }).joined(separator: ",\n        "))\n    ],
+            dependentFrames: [\n        \(dependentFrames.map({ "\($0)" }).joined(separator: ",\n        "))\n    ]
+        )
+        """
+    }
+}

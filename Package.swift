@@ -12,13 +12,19 @@ let package = Package(
             name: "Analyzer",
             dependencies: [
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
                 .product(name: "SwiftParser", package: "swift-syntax")
             ]
         ),
 
         .testTarget(
-            name: "swift_complexity_analyzerTests",
-            dependencies: ["Analyzer"]
+            name: "AnalyzerTests",
+            dependencies: [
+                "Analyzer",
+                .product(name: "SwiftSyntax", package: "swift-syntax"),
+                .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
+                .product(name: "SwiftParser", package: "swift-syntax")
+            ]
         ),
     ]
 )
