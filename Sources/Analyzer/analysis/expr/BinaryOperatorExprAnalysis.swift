@@ -27,12 +27,15 @@ extension BinaryOperatorExprSyntax {
                 "-=",
                 "&-",
                 "&-=",
+
+                "||",
+                "&&",
                 
                 "..<",
                 "...":
             frame.complexities.append(.init(
                 time: .init(
-                    label: "\(trimmedDescription)",
+                    label: "binary op: \(trimmedDescription)",
                     lowerBound: .integerLiteral(1),
                     upperBound: .integerLiteral(1)
                 )

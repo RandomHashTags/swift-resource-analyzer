@@ -14,7 +14,11 @@ func example() throws {
     }
 
     func thingOne() -> Int {
-        9
+        true ? 6 : 7
+    }
+
+    func thingThree() -> Int {
+        false || true && true ? 0 : Bool.random() ? thingOne() : Test().thingTwo()
     }
 
     struct Test: Sendable {
