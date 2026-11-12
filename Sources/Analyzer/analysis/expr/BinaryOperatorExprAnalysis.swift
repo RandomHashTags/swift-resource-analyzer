@@ -30,6 +30,9 @@ extension BinaryOperatorExprSyntax {
 
                 "||",
                 "&&",
+
+                "&=",
+                "|=",
                 
                 "..<",
                 "...":

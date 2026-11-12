@@ -7,6 +7,7 @@ extension StmtSyntaxProtocol {
         frame: inout CodeBlockFrame
     ) {
         switch kind {
+        case .deferStmt:  self.as(DeferStmtSyntax.self)!.analyzeComplexity(analyzer: &analyzer, frame: &frame)
         case .forStmt:    self.as(ForStmtSyntax.self)!.analyzeComplexity(analyzer: &analyzer, frame: &frame)
         case .returnStmt: self.as(ReturnStmtSyntax.self)!.analyzeComplexity(analyzer: &analyzer, frame: &frame)
         default:          fatalError("unsupported: \(debugDescription)")

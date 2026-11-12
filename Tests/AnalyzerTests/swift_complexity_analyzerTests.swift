@@ -5,54 +5,116 @@ import SwiftSyntaxMacros
 import SwiftParser
 import Testing
 
-@Test
-func example() throws {
-    var analyzer = Analyzer()
-    let sourceFile = SourceFileSyntax(statements: """
-    func simple(a: Int, b: Int) -> Int {
-        return (a + b) + thingOne() * Test().thingTwo()
-    }
+@Suite
+struct AnalyzerTests {
+}
 
-    func thingOne() -> Int {
-        true ? 6 : 7
-    }
-
-    func thingThree() -> Int {
-        false || true && true ? 0 : Bool.random() ? thingOne() : Test().thingTwo()
-    }
-
-    struct Test: Sendable {
-        var _array:UniqueArray<UInt32>
-        init(maximum: Int) {
-            _array = .init(repeating: 0, count: maximum)
+// MARK: globals
+extension AnalyzerTests {
+    @Test
+    func example() throws {
+        var analyzer = Analyzer()
+        let sourceFile = SourceFileSyntax(statements: """
+        func simple(a: Int, b: Int) -> Int {
+            return (a + b) + thingOne() * Test().thingTwo()
         }
-    }
-    extension Test {
-        func thingTwo() -> Int {
-            420
+
+        func thingOne() -> Int {
+            true ? 6 : 7
         }
-    }
-    """)
-    FileAnalysis(file: sourceFile, fileName: "randomFile").analyzeComplexity(analyzer: &analyzer)
-    for frame in analyzer.frames {
-        print(frame.value)
+
+        func thingThree() -> Int {
+            false || true && true ? 0 : Bool.random() ? thingOne() : Test().thingTwo()
+        }
+        """)
+        FileAnalysis(file: sourceFile, fileName: "testExample").analyzeComplexity(analyzer: &analyzer)
+        for frame in analyzer.frames {
+            print(frame.value)
+        }
     }
 }
 
-@Test
-func testForLoop() {
-    var analyzer = Analyzer()
-    let sourceFile = SourceFileSyntax(statements: """
-    func thingTwo(one: Int, two: Int) -> Int {
-        var item = 0
-        for i in 0..<5 {
-            item += 5
+
+// MARK: struct
+extension AnalyzerTests {
+    @Test
+    func testStruct() {
+        var analyzer = Analyzer()
+        let sourceFile = SourceFileSyntax(statements: """
+        struct Test: Sendable {
+            var _array:UniqueArray<UInt32>
+            init(maximum: Int) {
+                _array = .init(repeating: 0, count: maximum)
+            }
         }
-        return one + item + two
+        """)
+        FileAnalysis(file: sourceFile, fileName: "testStruct").analyzeComplexity(analyzer: &analyzer)
+        for frame in analyzer.frames {
+            print(frame.value)
+        }
     }
-    """)
-    FileAnalysis(file: sourceFile, fileName: "testForLoop").analyzeComplexity(analyzer: &analyzer)
-    for frame in analyzer.frames {
-        print(frame.value)
+}
+
+// MARK: extension
+extension AnalyzerTests {
+    @Test
+    func testExtension() {
+        var analyzer = Analyzer()
+        let sourceFile = SourceFileSyntax(statements: """
+        extension Test {
+            func thingTwo() -> Int {
+                420
+            }
+        }
+        """)
+        FileAnalysis(file: sourceFile, fileName: "testExtension").analyzeComplexity(analyzer: &analyzer)
+        for frame in analyzer.frames {
+            print(frame.value)
+        }
+    }
+}
+
+// MARK: defer
+extension AnalyzerTests {
+    @Test
+    func testDefer() {
+        var analyzer = Analyzer()
+        let sourceFile = SourceFileSyntax(statements: """
+        func dewieDefer() -> Int {
+            var value = 0
+            defer {
+                value += 69
+            }
+            value += 8
+            value *= 13
+            value &= 255
+            return value
+        }
+        """)
+        FileAnalysis(file: sourceFile, fileName: "testDefer").analyzeComplexity(analyzer: &analyzer)
+        for frame in analyzer.frames {
+            print(frame.value)
+        }
+    }
+}
+
+// MARK: for
+extension AnalyzerTests {
+    @Test
+    func testForLoop() {
+        var analyzer = Analyzer()
+        let sourceFile = SourceFileSyntax(statements: """
+        func thingTwo(one: Int, two: Int) -> Int {
+            var item = 0
+            for i in 0..<5 {
+                item += 5
+            }
+            return one + item + two
+        }
+        """)
+        FileAnalysis(file: sourceFile, fileName: "testForLoop").analyzeComplexity(analyzer: &analyzer)
+        for frame in analyzer.frames {
+            print(frame.value)
+        }
     }
 }
