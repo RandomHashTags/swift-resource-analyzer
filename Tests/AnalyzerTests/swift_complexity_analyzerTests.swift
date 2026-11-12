@@ -148,3 +148,23 @@ extension AnalyzerTests {
         }
     }
 }
+
+// MARK: comments
+extension AnalyzerTests {
+    @Test
+    func testComments() {
+        var analyzer = Analyzer()
+        let sourceFile = SourceFileSyntax(statements: """
+        func who() -> Bool {
+            var _let = 0
+            // the dogs out
+            /*
+            WHO WHO WHO WHO
+            */
+            return true
+        }
+        """)
+        FileAnalysis(file: sourceFile, fileName: "testComments").analyzeComplexity(analyzer: &analyzer)
+        #expect(analyzer.frames.count == 2)
+    }
+}

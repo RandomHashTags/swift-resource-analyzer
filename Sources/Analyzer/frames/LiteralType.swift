@@ -6,6 +6,7 @@ enum LiteralType: Sendable, Equatable {
     case anyHashable
     case anyIndex
     case anyIterator
+    case anyKeyPath
     case anyRandomAccessCollection
     case anySequence
     case binaryInteger
@@ -17,12 +18,18 @@ enum LiteralType: Sendable, Equatable {
     case hashable
     case iterable
     case iteratorProtocol
+    case lazyCollectionProtocol
+    case lazySequenceProtocol
     case randomAccessCollection
     case sequence
 
     case boolean
     case continuousClock
     case duration
+    case hasher
+    case regexRepetitionBehavior
+    case regexSemanticLevel
+    case regexWordBoundaryKind
     case suspendingClock
 
     case int

@@ -18,6 +18,7 @@ private func parse(_ input: some StringProtocol) -> LiteralType {
     case "AnyHashable":               return .anyHashable
     case "AnyIndex":                  return .anyIndex
     case "AnyIterator":               return .anyIterator
+    case "AnyKeyPath":                return .anyKeyPath
     case "AnyRandomAccessCollection": return .anyRandomAccessCollection
     case "AnySequence":               return .anySequence
     case "BinaryInteger":             return .binaryInteger
@@ -29,12 +30,18 @@ private func parse(_ input: some StringProtocol) -> LiteralType {
     case "Hashable":                  return .hashable
     case "Iterable":                  return .iterable
     case "IteratorProtocol":          return .iteratorProtocol
+    case "LazyCollectionProtocol":    return .lazyCollectionProtocol
+    case "LazySequenceProtocol":      return .lazySequenceProtocol
     case "RandomAccessCollection":    return .randomAccessCollection
     case "Sequence":                  return .sequence
 
     case "Bool":                      return .boolean
     case "ContinuousClock":           return .continuousClock
     case "Duration":                  return .duration
+    case "Hasher":                    return .hasher
+    case "RegexRepetitionBehavior":   return .regexRepetitionBehavior
+    case "RegexSemanticLevel":        return .regexSemanticLevel
+    case "RegexWordBoundaryKind":     return .regexWordBoundaryKind
     case "SuspendingClock":           return .suspendingClock
 
     case "Int":                       return .int
@@ -89,6 +96,16 @@ private func parse(_ input: some StringProtocol) -> LiteralType {
             case "RawSpan":         return .rawSpan(nestedType)
             default:                fatalError("unsupported: \(degeneric)")
             }
+        case "Set":
+            let nestedType = parse(input[
+                input.index(after: input.firstIndex(of: "<")!)..<input.index(before: input.endIndex)
+            ])
+            return .set(nestedType)
+        case "Optional":
+            let nestedType = parse(input[
+                input.index(after: input.firstIndex(of: "<")!)..<input.index(before: input.endIndex)
+            ])
+            return .optional(nestedType)
         case "InlineArray":
             break // TODO: fixme
         case "Result":
