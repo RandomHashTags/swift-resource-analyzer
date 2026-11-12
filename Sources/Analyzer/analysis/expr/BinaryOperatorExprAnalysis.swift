@@ -33,6 +33,13 @@ extension BinaryOperatorExprSyntax {
 
                 "&=",
                 "|=",
+
+                "<",
+                "<=",
+                ">",
+                ">=",
+                "==",
+                "!=",
                 
                 "..<",
                 "...":

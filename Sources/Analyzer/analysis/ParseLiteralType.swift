@@ -1,0 +1,132 @@
+
+import SwiftSyntax
+
+extension StringProtocol {
+    var literalType: LiteralType {
+        return parse(self)
+    }
+}
+
+private func parse(_ input: some StringProtocol) -> LiteralType {
+    if input.last == "?" {
+        return parse(input[input.startIndex..<input.index(before: input.endIndex)])
+    }
+
+    switch input {
+    case "Any":                       return .any
+    case "AnyCollection":             return .anyCollection
+    case "AnyHashable":               return .anyHashable
+    case "AnyIndex":                  return .anyIndex
+    case "AnyIterator":               return .anyIterator
+    case "AnyRandomAccessCollection": return .anyRandomAccessCollection
+    case "AnySequence":               return .anySequence
+    case "BinaryInteger":             return .binaryInteger
+    case "CaseIterable":              return .caseIterable
+    case "Collection":                return .collection
+    case "Comparable":                return .comparable
+    case "Equatable":                 return .equatable
+    case "FixedWidthInteger":         return .fixedWidthInteger
+    case "Hashable":                  return .hashable
+    case "Iterable":                  return .iterable
+    case "IteratorProtocol":          return .iteratorProtocol
+    case "RandomAccessCollection":    return .randomAccessCollection
+    case "Sequence":                  return .sequence
+
+    case "Bool":                      return .boolean
+    case "ContinuousClock":           return .continuousClock
+    case "Duration":                  return .duration
+    case "SuspendingClock":           return .suspendingClock
+
+    case "Int":                       return .int
+    case "Int8":                      return .int8
+    case "Int16":                     return .int16
+    case "Int32":                     return .int32
+    case "Int64":                     return .int64
+    case "Int128":                    return .int128
+    case "UInt":                      return .uint
+    case "UInt8":                     return .uint8
+    case "UInt16":                    return .uint16
+    case "UInt32":                    return .uint32
+    case "UInt64":                    return .uint64
+    case "UInt128":                   return .uint128
+    case "StaticBigInt":              return .staticBigInt
+
+    case "Float":                     return .float
+    case "Double":                    return .double
+
+    case "Character":                 return .character
+    case "String":                    return .string
+    case "StringProtocol":            return .stringProtocol
+    case "StaticString":              return .staticString
+    case "Substring":                 return .substring
+
+    case "Error":                     return .error
+    case "Never":                     return .never
+
+    default:
+        let generics = input.split(separator: "<")
+        let degeneric = generics[0]
+        switch degeneric {
+        case "Array",
+                "ArraySlice",
+                "ContiguousArray",
+                "UniqueArray",
+                "Span",
+                "MutableSpan",
+                "OutputSpan",
+                "RawSpan":
+            let nestedType = parse(input[
+                input.index(after: input.firstIndex(of: "<")!)..<input.index(before: input.endIndex)
+            ])
+            switch degeneric {
+            case "Array":           return .array(nestedType)
+            case "ArraySlice":      return .arraySlice(nestedType)
+            case "ContiguousArray": return .contiguousArray(nestedType)
+            case "UniqueArray":     return .uniqueArray(nestedType)
+            case "Span":            return .span(nestedType)
+            case "MutableSpan":     return .mutableSpan(nestedType)
+            case "OutputSpan":      return .outputSpan(nestedType)
+            case "RawSpan":         return .rawSpan(nestedType)
+            default:                fatalError("unsupported: \(degeneric)")
+            }
+        case "InlineArray":
+            break // TODO: fixme
+        case "Result":
+            break // TODO: fixme
+        case "Task":
+            break // TODO: fixme
+        default:
+            if input.first == "[" && input.last == "]" {
+                if input.contains(":") {
+                    // dictionary
+                } else if input.contains(" of ") {
+                    let slices  = input[input.index(after: input.startIndex)..<input.index(before: input.endIndex)].split(separator: " of ")
+                    let sizeSlice = slices[0]
+                    let elementSlice = slices[1]
+                    if let size = Int(sizeSlice) {
+                        let elementType = parse(elementSlice)
+                        return .inlineArray(size: size, elementType)
+                    } else {
+                        fatalError("unsupported: \(input)")
+                    }
+                } else {
+                    let nestedType = parse(input[
+                        input.index(after: input.startIndex)..<input.index(before: input.endIndex)
+                    ])
+                    return .array(nestedType)
+                }
+            } else if input.starts(with: "some ") {
+                let nestedType = parse(input[
+                    input.index(input.startIndex, offsetBy: 5)..<input.endIndex
+                ])
+                return .opaque(nestedType)
+            } else if input.starts(with: "any ") {
+                let nestedType = parse(input[
+                    input.index(input.startIndex, offsetBy: 4)..<input.endIndex
+                ])
+                return .existential(nestedType)
+            }
+        }
+    }
+    return .external(String(input))
+}

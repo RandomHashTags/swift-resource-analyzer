@@ -6,11 +6,11 @@ extension ForStmtSyntax {
         analyzer: inout Analyzer,
         frame: inout CodeBlockFrame
     ) {
-        var newFrame = frame.subFrame(name: "for statement: \(sequence.trimmedDescription)")
+        var newFrame = frame.subFrame(name: "for iteration: \(sequence.trimmedDescription)")
         if let identifier = pattern.as(IdentifierPatternSyntax.self) {
             newFrame.localVariables.append(.init(
                 name: identifier.identifier.text,
-                type: "Any" // TODO: fix
+                type: .any // TODO: fix
             ))
         }
         body.statements.analyzeComplexity(analyzer: &analyzer, frame: &newFrame)
@@ -27,7 +27,7 @@ extension ForStmtSyntax {
                     case "...":
                         timeComplexity = .init(label: "iterate Range")
                     default:
-                        break
+                        fatalError("unsupported: \(binaryOpExpr.debugDescription)")
                     }
                     if timeComplexity != nil {
                         if let upperBound = list.elements[children.index(before: children.endIndex)].as(IntegerLiteralExprSyntax.self) {
@@ -44,6 +44,25 @@ extension ForStmtSyntax {
                     time: timeComplexity
                 ))
             }
+        } else if let decl = sequence.as(DeclReferenceExprSyntax.self) {
+            let referencedLocalVariables = frame.localVariables.filter({ $0.name == decl.baseName.text })
+            if let referencedLocalVariable = referencedLocalVariables.first {
+                if referencedLocalVariable.type.isArray {
+                    newFrame.complexities.append(.init(
+                        time: .init(
+                            label: "iterate \(referencedLocalVariable.type)",
+                            lowerBound: .localVariableElementCount(referencedLocalVariable.name),
+                            upperBound: .localVariableElementCount(referencedLocalVariable.name)
+                        )
+                    ))
+                } else {
+                    fatalError("unsupported: \(sequence.debugDescription)")
+                }
+            } else {
+                fatalError("unsupported: \(sequence.debugDescription)")
+            }
+        } else {
+            fatalError("unsupported: \(sequence.debugDescription)")
         }
         frame.dependentFrames.append(.local(newFrame))
     }

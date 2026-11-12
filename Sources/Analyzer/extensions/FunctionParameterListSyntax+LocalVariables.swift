@@ -10,7 +10,7 @@ extension FunctionParameterListSyntax {
                 if let identifier = parameter.type.as(IdentifierTypeSyntax.self) {
                     array.append(.init(
                         name: name.text,
-                        type: identifier.name.text
+                        type: identifier.name.text.literalType
                     ))
                 } else {
                     fatalError("unsupported: \(parameter.debugDescription)")
@@ -18,7 +18,12 @@ extension FunctionParameterListSyntax {
             } else if let identifier = parameter.type.as(IdentifierTypeSyntax.self) {
                 array.append(.init(
                     name: parameter.firstName.text,
-                    type: identifier.name.text
+                    type: identifier.name.text.literalType
+                ))
+            } else if let arrayType = parameter.type.as(ArrayTypeSyntax.self) {
+                array.append(.init(
+                    name: parameter.firstName.text,
+                    type: arrayType.trimmedDescription.literalType
                 ))
             } else {
                 fatalError("unsupported: \(parameter.debugDescription)")

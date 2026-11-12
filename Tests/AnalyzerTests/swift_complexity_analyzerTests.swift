@@ -104,15 +104,45 @@ extension AnalyzerTests {
     func testForLoop() {
         var analyzer = Analyzer()
         let sourceFile = SourceFileSyntax(statements: """
-        func thingTwo(one: Int, two: Int) -> Int {
+        func thingTwo(one: Int, two: Int, three: [Int]) -> Int {
             var item = 0
             for i in 0..<5 {
                 item += 5
+            }
+            for j in three {
+                item += j
             }
             return one + item + two
         }
         """)
         FileAnalysis(file: sourceFile, fileName: "testForLoop").analyzeComplexity(analyzer: &analyzer)
+        for frame in analyzer.frames {
+            print(frame.value)
+        }
+    }
+}
+
+// MARK: while
+extension AnalyzerTests {
+    @Test
+    func testWhileLoop() {
+        var analyzer = Analyzer()
+        let sourceFile = SourceFileSyntax(statements: """
+        func whileIOughta() -> Int {
+            var i = 0
+            while i < 10 || i == nil {
+                i += 1
+            }
+            while i != 0 {
+                i -= 1
+            }
+            while true {
+                i += 1
+            }
+            return i
+        }
+        """)
+        FileAnalysis(file: sourceFile, fileName: "testWhileLoop").analyzeComplexity(analyzer: &analyzer)
         for frame in analyzer.frames {
             print(frame.value)
         }

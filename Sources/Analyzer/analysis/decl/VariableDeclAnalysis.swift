@@ -13,30 +13,31 @@ extension VariableDeclSyntax {
             } else {
                 fatalError("unsupported: \(debugDescription)")
             }
-            var localVariableType = "Any"
+            var localVariableType = LiteralType.any
             if let typeAnnotation = binding.typeAnnotation {
                 if let typeIdentifier = typeAnnotation.type.as(IdentifierTypeSyntax.self) {
-                    localVariableType = typeIdentifier.name.text
+                    var targetType = typeIdentifier.name.text
                     if let genericArgs = typeIdentifier.genericArgumentClause {
-                        localVariableType = localVariableType + "<\(genericArgs.arguments.compactMap({ $0.argument.as(IdentifierTypeSyntax.self)?.name.text }).joined(separator: ", "))>"
+                        targetType += "<\(genericArgs.arguments.compactMap({ $0.argument.as(IdentifierTypeSyntax.self)?.name.text }).joined(separator: ", "))>"
                     }
+                    localVariableType = targetType.literalType
                 } else {
                     fatalError("unsupported: \(debugDescription)")
                 }
             }
 
             if let initalizer = binding.initializer {
-                if localVariableType == "Any" {
+                if localVariableType == .any {
                     if let intLiteral = initalizer.value.as(IntegerLiteralExprSyntax.self) {
                         if let _ = Int(intLiteral.literal.text) {
-                            localVariableType = "Int"
+                            localVariableType = .int
                         } else if let _ = UInt(intLiteral.literal.text) {
-                            localVariableType = "UInt"
+                            localVariableType = .uint
                         } else {
-                            localVariableType = "some FixedWidthInteger"
+                            localVariableType = .opaque(.fixedWidthInteger)
                         }
                     } else if let _ = initalizer.value.as(FloatLiteralExprSyntax.self) {
-                        localVariableType = "Float"
+                        localVariableType = .float
                     }
                 }
                 frame.localVariables.append(.init(

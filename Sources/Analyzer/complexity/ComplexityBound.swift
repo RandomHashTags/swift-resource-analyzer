@@ -6,5 +6,6 @@ package enum ComplexityBound: Sendable {
     case integerLiteral(Int)
     case floatLiteral(Float)
     case localVariable(String)
+    case localVariableElementCount(String)
     case unknown
 }

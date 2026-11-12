@@ -2,11 +2,9 @@
 import FoundationEssentials
 import SwiftSyntax
 
-private func localVariableTypeIsSupported(type: String) -> Bool {
-    switch type.split(separator: "<").first {
-    case "Array",
-            "ContiguousArray",
-            "UniqueArray":
+private func localVariableTypeIsSupported(type: LiteralType) -> Bool {
+    switch type {
+    case .array, .contiguousArray, .uniqueArray:
         return true
     default:
         return false
