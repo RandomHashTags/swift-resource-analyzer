@@ -6,10 +6,8 @@ extension TupleExprSyntax {
         analyzer: inout Analyzer,
         frame: inout CodeBlockFrame
     ) {
-        var newFrame = CodeBlockFrame(
-            name: "tuple expr: \(trimmedDescription)",
-            scope: .frameID(frame.uuid)
-        )
+        var newFrame = frame.subFrame(name: "tuple expr: \(trimmedDescription)")
+        newFrame.scope = .frameID(frame.uuid)
         for element in elements {
             element.expression.analyzeExprComplexity(analyzer: &analyzer, frame: &newFrame)
         }
