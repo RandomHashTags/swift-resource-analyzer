@@ -6,7 +6,10 @@ extension ForStmtSyntax {
         analyzer: inout Analyzer,
         frame: inout CodeBlockFrame
     ) {
-        var newFrame = frame.subFrame(name: "for iteration: \(sequence.trimmedDescription)")
+        var newFrame = frame.subFrame(
+            visibility: frame.visibility,
+            label: "for iteration: \(sequence.trimmedDescription)"
+        )
         if let identifier = pattern.as(IdentifierPatternSyntax.self) {
             newFrame.localVariables.append(.init(
                 name: identifier.identifier.text,
@@ -64,6 +67,6 @@ extension ForStmtSyntax {
         } else {
             fatalError("unsupported: \(sequence.debugDescription)")
         }
-        frame.dependentFrames.append(.local(newFrame))
+        frame.subFrames.append(.local(newFrame))
     }
 }

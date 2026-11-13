@@ -6,15 +6,21 @@ extension WhileStmtSyntax {
         analyzer: inout Analyzer,
         frame: inout CodeBlockFrame
     ) {
-        var conditionFrame = frame.subFrame(name: "while loop: \(conditions.trimmedDescription)")
+        var conditionFrame = frame.subFrame(
+            visibility: frame.visibility,
+            label: "while loop: \(conditions.trimmedDescription)"
+        )
         for condition in conditions {
             condition.analyzeComplexity(analyzer: &analyzer, frame: &conditionFrame)
         }
 
-        var loopFrame = conditionFrame.subFrame(name: "while loop body")
+        var loopFrame = conditionFrame.subFrame(
+            visibility: frame.visibility,
+            label: "while loop body"
+        )
         body.statements.analyzeComplexity(analyzer: &analyzer, frame: &loopFrame)
 
-        conditionFrame.dependentFrames.append(.local(loopFrame))
-        frame.dependentFrames.append(.local(conditionFrame))
+        conditionFrame.subFrames.append(.local(loopFrame))
+        frame.subFrames.append(.local(conditionFrame))
     }
 }

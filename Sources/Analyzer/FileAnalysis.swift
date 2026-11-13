@@ -11,10 +11,10 @@ extension FileAnalysis {
         analyzer: inout Analyzer
     ) {
         var frame = CodeBlockFrame(
-            name: fileName,
+            visibility: .internal,
+            label: fileName,
             scope: .global
         )
         file.statements.analyzeComplexity(analyzer: &analyzer, frame: &frame)
-        analyzer.frames[frame.uuid] = frame
     }
 }

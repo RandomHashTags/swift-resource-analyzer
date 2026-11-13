@@ -6,11 +6,17 @@ extension InitializerDeclSyntax {
         analyzer: inout Analyzer,
         frame: inout CodeBlockFrame
     ) {
-        var newFrame = frame.subFrame(name: "initializer: \(trimmedDescription)")
+        var newFrame = frame.subFrame(
+            visibility: modifiers.symbolVisibility ?? frame.visibility,
+            label: "initializer: \(trimmedDescription)"
+        )
+        let originalScope = newFrame.scope
         newFrame.localVariables.append(contentsOf: signature.parameterClause.parameters.toLocalVariables())
         if let body {
+            newFrame.scope = .frameID(newFrame.uuid)
             body.statements.analyzeComplexity(analyzer: &analyzer, frame: &newFrame)
         }
-        frame.dependentFrames.append(.local(newFrame))
+        newFrame.scope = originalScope
+        frame.subFrames.append(.local(newFrame))
     }
 }

@@ -7,7 +7,10 @@ extension FunctionDeclSyntax {
         analyzer: inout Analyzer,
         frame: inout CodeBlockFrame
     ) {
-        var newFrame = frame.subFrame(name: "\(name) body")
+        var newFrame = frame.subFrame(
+            visibility: modifiers.symbolVisibility ?? frame.visibility,
+            label: "func decl \(name)'s body"
+        )
         newFrame.localVariables.append(contentsOf: signature.parameterClause.parameters.toLocalVariables())
         if let body {
             if case let .item(parentType, parentItem, parentIsStatic) = frame.scope {
@@ -24,7 +27,7 @@ extension FunctionDeclSyntax {
                 )
             }
             body.statements.analyzeComplexity(analyzer: &analyzer, frame: &newFrame)
-            frame.dependentFrames.append(.external(id: body.id, name: newFrame.name))
+            frame.subFrames.append(.external(id: body.id, label: newFrame.label))
             analyzer.frames[newFrame.uuid] = newFrame
         }
         analyzer.frames[frame.uuid] = frame

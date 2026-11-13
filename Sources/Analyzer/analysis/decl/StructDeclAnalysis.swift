@@ -7,12 +7,13 @@ extension StructDeclSyntax {
         frame: inout CodeBlockFrame
     ) {
         var newFrame = CodeBlockFrame(
-            name: "struct decl: \(name)",
+            visibility: modifiers.symbolVisibility ?? frame.visibility,
+            label: "struct decl: \(name)",
             scope: .item(type: name.text, item: "", isStatic: false)
         )
         for member in self.memberBlock.members {
             member.decl.analyzeDeclComplexity(analyzer: &analyzer, frame: &newFrame)
         }
-        frame.dependentFrames.append(.local(newFrame))
+        analyzer.frames[newFrame.uuid] = newFrame
     }
 }

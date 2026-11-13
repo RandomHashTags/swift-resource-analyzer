@@ -4,7 +4,8 @@ import SwiftSyntax
 
 package struct CodeBlockFrame: Sendable {
     let uuid = UUID()
-    let name:String
+    let visibility:SymbolVisibility
+    let label:String
 
     var scope:CodeScope
 
@@ -12,16 +13,18 @@ package struct CodeBlockFrame: Sendable {
 
     var localVariables = [LocalVariable]()
 
-    var dependentFrames = [DependentReferenceFrame]()
+    var subFrames = [DependentReferenceFrame]()
 }
 
 // MARK: sub frame
 extension CodeBlockFrame {
     func subFrame(
-        name: String
+        visibility: SymbolVisibility,
+        label: String
     ) -> CodeBlockFrame {
         .init(
-            name: name,
+            visibility: visibility,
+            label: label,
             scope: scope,
             localVariables: localVariables
         )
@@ -30,14 +33,18 @@ extension CodeBlockFrame {
 
 extension CodeBlockFrame: CustomStringConvertible {
     package var description: String {
-        """
+        let localVariablesDescription = localVariables.isEmpty ? "" : "\n        \(localVariables.map({ "\($0)" }).joined(separator: ",\n        "))\n    "
+        let complexitiesDescription = complexities.isEmpty ? "" : "\n        \(complexities.map({ "\($0)" }).joined(separator: ",\n        "))\n    "
+        let subFramesDescription = subFrames.isEmpty ? "" : "\n        \(subFrames.map({ "\($0)" }).joined(separator: ",\n        "))\n    "
+        return """
         CodeBlockFrame(
             uuid: \(uuid),
-            name: \(name),
+            visibility: \(visibility),
+            label: \(label),
             scope: \(scope),
-            localVariables: [\n        \(localVariables.map({ "\($0)" }).joined(separator: ",\n        "))\n    ],
-            complexities: [\n        \(complexities.map({ "\($0)" }).joined(separator: ",\n        "))\n    ],
-            dependentFrames: [\n        \(dependentFrames.map({ "\($0)" }).joined(separator: ",\n        "))\n    ]
+            localVariables: [\(localVariablesDescription)],
+            complexities: [\(complexitiesDescription)],
+            subFrames: [\(subFramesDescription)]
         )
         """
     }

@@ -7,7 +7,8 @@ extension ExtensionDeclSyntax {
         frame: inout CodeBlockFrame
     ) {
         var newFrame = CodeBlockFrame(
-            name: "extension decl: \(extendedType.trimmedDescription)",
+            visibility: modifiers.symbolVisibility ?? frame.visibility,
+            label: "extension decl: \(extendedType.trimmedDescription)",
             scope: .item(
                 type: extendedType.trimmedDescription,
                 item: "",
@@ -17,6 +18,6 @@ extension ExtensionDeclSyntax {
         for member in memberBlock.members {
             member.decl.analyzeDeclComplexity(analyzer: &analyzer, frame: &newFrame)
         }
-        frame.dependentFrames.append(.local(newFrame))
+        frame.subFrames.append(.local(newFrame))
     }
 }

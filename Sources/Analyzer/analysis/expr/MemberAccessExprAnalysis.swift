@@ -6,7 +6,10 @@ extension MemberAccessExprSyntax {
         analyzer: inout Analyzer,
         frame: inout CodeBlockFrame
     ) {
-        var newFrame = frame.subFrame(name: "member access expr: \(trimmedDescription)")
+        var newFrame = frame.subFrame(
+            visibility: frame.visibility,
+            label: "member access expr: \(trimmedDescription)"
+        )
         if let base {
             if let baseFuncCall = base.as(FunctionCallExprSyntax.self) {
                 analyzeBaseFuncCallComplexity(frame: &newFrame, funcCall: baseFuncCall)
@@ -18,7 +21,7 @@ extension MemberAccessExprSyntax {
         } else {
             fatalError("unsupported: \(debugDescription)")
         }
-        frame.dependentFrames.append(.local(newFrame))
+        frame.subFrames.append(.local(newFrame))
     }
 }
 

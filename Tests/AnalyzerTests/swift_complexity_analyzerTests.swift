@@ -62,7 +62,7 @@ extension AnalyzerTests {
         var analyzer = Analyzer()
         let sourceFile = SourceFileSyntax(statements: """
         extension Test {
-            func thingTwo() -> Int {
+            public func thingTwo() -> Int {
                 420
             }
         }

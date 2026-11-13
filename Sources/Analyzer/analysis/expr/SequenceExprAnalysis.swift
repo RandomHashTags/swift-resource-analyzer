@@ -16,7 +16,10 @@ extension SequenceExprSyntax {
         analyzer: inout Analyzer,
         frame: inout CodeBlockFrame
     ) {
-        var newFrame = frame.subFrame(name: "sequence expr elements: \(trimmedDescription)")
+        var newFrame = frame.subFrame(
+            visibility: frame.visibility,
+            label: "sequence expr elements: \(trimmedDescription)"
+        )
         if let index = elements.firstIndex(where: { $0.kind == .assignmentExpr }) {
             analyzeAssignmentComplexity(frame: &newFrame, index: index)
         } else if let index = elements.firstIndex(where: { $0.kind == .unresolvedTernaryExpr }) {
@@ -31,7 +34,7 @@ extension SequenceExprSyntax {
                 element.analyzeExprComplexity(analyzer: &analyzer, frame: &newFrame)
             }
         }
-        frame.dependentFrames.append(.local(newFrame))
+        frame.subFrames.append(.local(newFrame))
     }
 }
 
@@ -127,14 +130,17 @@ extension SequenceExprSyntax {
             for (i, otherTernaryIndex) in unresolvedTernaryIndexes.enumerated() {
                 let otherStartIndex = elements.index(before: otherTernaryIndex)
                 let endIndex = i == unresolvedTernaryIndexes.count-1 ? elements.endIndex : unresolvedTernaryIndexes[i+1]
-                var newFrame = frame.subFrame(name: "ternary expr: \(elements[otherStartIndex..<endIndex].map({ $0.trimmedDescription }).joined(separator: " "))")
+                var newFrame = frame.subFrame(
+                    visibility: frame.visibility,
+                    label: "ternary expr: \(elements[otherStartIndex..<endIndex].map({ $0.trimmedDescription }).joined(separator: " "))"
+                )
                 analyzeUnresolvedTernaryComplexity(
                     analyzer: &analyzer,
                     frame: &newFrame,
                     startIndex: elements.index(before: otherTernaryIndex),
                     ternaryIndex: otherTernaryIndex
                 )
-                frame.dependentFrames.append(.local(newFrame))
+                frame.subFrames.append(.local(newFrame))
             }
         }
     }
