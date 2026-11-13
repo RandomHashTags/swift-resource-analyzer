@@ -11,9 +11,9 @@ extension MemberAccessExprSyntax {
             label: "member access expr: \(trimmedDescription)"
         )
         if let base {
-            if let baseFuncCall = base.as(FunctionCallExprSyntax.self) {
+            if let baseFuncCall = base.functionCallExpr {
                 analyzeBaseFuncCallComplexity(frame: &newFrame, funcCall: baseFuncCall)
-            } else if let baseDeclRef = base.as(DeclReferenceExprSyntax.self) {
+            } else if let baseDeclRef = base.declReferenceExpr {
                 analyzeBaseDeclReferenceComplexity(frame: &newFrame, decl: baseDeclRef)
             } else {
                 fatalError("unsupported: \(debugDescription)")
@@ -31,7 +31,7 @@ extension MemberAccessExprSyntax {
         frame: inout CodeBlockFrame,
         funcCall: FunctionCallExprSyntax
     ) {
-        if let declRef = funcCall.calledExpression.as(DeclReferenceExprSyntax.self) {
+        if let declRef = funcCall.calledExpression.declReferenceExpr {
             let isStatic = funcCall.leftParen == nil && funcCall.rightParen == nil
             frame.scope = .item(
                 type: declRef.baseName.text,

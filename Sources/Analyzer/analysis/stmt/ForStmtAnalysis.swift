@@ -18,12 +18,12 @@ extension ForStmtSyntax {
         }
         body.statements.analyzeComplexity(analyzer: &analyzer, frame: &newFrame)
 
-        if let list = sequence.as(SequenceExprSyntax.self) {
+        if let list = sequence.sequenceExpr {
             let children = list.elements.children(viewMode: .all)
             var timeComplexity:TimeComplexity? = nil
             if list.elements.count == 3 {
                 let expr = list.elements[children.index(after: children.startIndex)]
-                if let binaryOpExpr = expr.as(BinaryOperatorExprSyntax.self) {
+                if let binaryOpExpr = expr.binaryOperatorExpr {
                     switch binaryOpExpr.operator.text {
                     case "..<":
                         timeComplexity = .init(label: "iterate ClosedRange")
@@ -33,7 +33,7 @@ extension ForStmtSyntax {
                         fatalError("unsupported: \(binaryOpExpr.debugDescription)")
                     }
                     if timeComplexity != nil {
-                        if let upperBound = list.elements[children.index(before: children.endIndex)].as(IntegerLiteralExprSyntax.self) {
+                        if let upperBound = list.elements[children.index(before: children.endIndex)].integerLiteralExpr {
                             if let bound = Int(upperBound.literal.text) {
                                 timeComplexity!.lowerBound = .integerLiteral(bound)
                                 timeComplexity!.upperBound = .integerLiteral(bound)
@@ -47,7 +47,7 @@ extension ForStmtSyntax {
                     time: timeComplexity
                 ))
             }
-        } else if let decl = sequence.as(DeclReferenceExprSyntax.self) {
+        } else if let decl = sequence.declReferenceExpr {
             let referencedLocalVariables = frame.localVariables.filter({ $0.name == decl.baseName.text })
             if let referencedLocalVariable = referencedLocalVariables.first {
                 if referencedLocalVariable.type.isArray {

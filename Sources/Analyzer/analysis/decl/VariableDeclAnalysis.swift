@@ -28,7 +28,7 @@ extension VariableDeclSyntax {
 
             if let initalizer = binding.initializer {
                 if localVariableType == .any {
-                    if let intLiteral = initalizer.value.as(IntegerLiteralExprSyntax.self) {
+                    if let intLiteral = initalizer.value.integerLiteralExpr {
                         if let _ = Int(intLiteral.literal.text) {
                             localVariableType = .int
                         } else if let _ = UInt(intLiteral.literal.text) {

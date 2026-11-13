@@ -47,12 +47,12 @@ extension SequenceExprSyntax {
         let variableItems = elements[elements.startIndex..<index]
         let assignmentItems = elements[elements.index(after: index)...]
         if variableItems.count == 1, assignmentItems.count == 1 {
-            if let decl = variableItems.first?.as(DeclReferenceExprSyntax.self) {
+            if let decl = variableItems.first?.declReferenceExpr {
                 let localVariables = frame.localVariables.filter({ $0.name == decl.baseName.text })
                 if let localVariable = localVariables.first {
                     if localVariableTypeIsSupported(type: localVariable.type) {
-                        if let funcCall = assignmentItems.first?.as(FunctionCallExprSyntax.self) {
-                            if funcCall.calledExpression.as(MemberAccessExprSyntax.self)?.declName.baseName.text == "init" {
+                        if let funcCall = assignmentItems.first?.functionCallExpr {
+                            if funcCall.calledExpression.memberAccessExpr?.declName.baseName.text == "init" {
                                 if funcCall.arguments.count == 2,
                                     funcCall.arguments[funcCall.arguments.startIndex].label?.text == "repeating",
                                     funcCall.arguments[funcCall.arguments.index(before: funcCall.arguments.endIndex)].label?.text == "count"
@@ -61,12 +61,12 @@ extension SequenceExprSyntax {
                                     let countArg = funcCall.arguments[funcCall.arguments.index(before: funcCall.arguments.endIndex)]
                                     var lowerBound = ComplexityBound.unknown
                                     var upperBound = ComplexityBound.unknown
-                                    if let intLiteral = countArg.expression.as(IntegerLiteralExprSyntax.self) {
+                                    if let intLiteral = countArg.expression.integerLiteralExpr {
                                         if let int = Int(intLiteral.literal.text) {
                                             lowerBound = .integerLiteral(int)
                                             upperBound = .integerLiteral(int)
                                         }
-                                    } else if let countDecl = countArg.expression.as(DeclReferenceExprSyntax.self) {
+                                    } else if let countDecl = countArg.expression.declReferenceExpr {
                                         lowerBound = .localVariable(countDecl.baseName.text)
                                         upperBound = .localVariable(countDecl.baseName.text)
                                     }
@@ -114,7 +114,7 @@ extension SequenceExprSyntax {
             conditionItem.analyzeExprComplexity(analyzer: &analyzer, frame: &frame)
         }
 
-        let ternary = elements[ternaryIndex].as(UnresolvedTernaryExprSyntax.self)!
+        let ternary = elements[ternaryIndex].unresolvedTernaryExpr!
         ternary.thenExpression.analyzeExprComplexity(analyzer: &analyzer, frame: &frame)
 
         let unresolvedTernaryIndexes = elements[elements.index(after: ternaryIndex)...].compactMap({
