@@ -18,6 +18,6 @@ extension ExtensionDeclSyntax {
         for member in memberBlock.members {
             member.decl.analyzeDeclComplexity(analyzer: &analyzer, frame: &newFrame)
         }
-        frame.subFrames.append(.local(newFrame))
+        frame.childFrames.append(.local(newFrame))
     }
 }

@@ -12,8 +12,7 @@ extension FunctionCallExprSyntax {
             label: "\(calledExpression)"
         )
         calledExpression.analyzeExprComplexity(analyzer: &analyzer, frame: &newFrame)
-        frame.subFrames.append(.external(
-            id: calledExpression.id,
+        frame.siblingFrames.append(.external(
             symbol: "\(trimmedDescription)",
             label: newFrame.label
         ))

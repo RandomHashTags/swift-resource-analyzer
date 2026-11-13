@@ -11,6 +11,6 @@ extension DeferStmtSyntax {
             label: "defer stmt: \(trimmedDescription)"
         )
         body.statements.analyzeComplexity(analyzer: &analyzer, frame: &newFrame)
-        frame.subFrames.append(.local(newFrame))
+        frame.siblingFrames.append(.local(newFrame))
     }
 }

@@ -27,7 +27,7 @@ extension FunctionDeclSyntax {
                 )
             }
             body.statements.analyzeComplexity(analyzer: &analyzer, frame: &newFrame)
-            frame.subFrames.append(.external(id: body.id, symbol: "\(name)", label: newFrame.label))
+            frame.childFrames.append(.external(symbol: "\(name)", label: newFrame.label))
             analyzer.frames[newFrame.uuid] = newFrame
         }
         analyzer.frames[frame.uuid] = frame

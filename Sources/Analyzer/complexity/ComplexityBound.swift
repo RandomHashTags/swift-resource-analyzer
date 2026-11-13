@@ -12,10 +12,10 @@ package enum ComplexityBound: Sendable {
     var complexityDescription: String {
         switch self {
         case .frameID(let uuid): return "frame(\(uuid.uuidString))"
-        case .integerLiteral(let i): return "\(i)"
-        case .floatLiteral(let f): return "\(f)"
-        case .localVariable(let lv): return lv
-        case .localVariableElementCount(let lvec): return "elementCountForLocalVariable(\(lvec))"
+        case .integerLiteral(let i): return "O(\(i))"
+        case .floatLiteral(let f): return "O(\(f))"
+        case .localVariable(let lv): return "O(\(lv))"
+        case .localVariableElementCount(let lv): return "O(`\(lv).count`)"
         case .unknown: return "?"
         }
     }

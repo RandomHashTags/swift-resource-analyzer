@@ -14,6 +14,6 @@ extension TupleExprSyntax {
         for element in elements {
             element.expression.analyzeExprComplexity(analyzer: &analyzer, frame: &newFrame)
         }
-        frame.subFrames.append(.local(newFrame))
+        frame.siblingFrames.append(.local(newFrame))
     }
 }

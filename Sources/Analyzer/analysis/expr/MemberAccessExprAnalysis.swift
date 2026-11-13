@@ -21,7 +21,7 @@ extension MemberAccessExprSyntax {
         } else {
             fatalError("unsupported: \(debugDescription)")
         }
-        frame.subFrames.append(.local(newFrame))
+        frame.siblingFrames.append(.local(newFrame))
     }
 }
 

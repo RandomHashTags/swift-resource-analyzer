@@ -17,6 +17,6 @@ extension InitializerDeclSyntax {
             body.statements.analyzeComplexity(analyzer: &analyzer, frame: &newFrame)
         }
         newFrame.scope = originalScope
-        frame.subFrames.append(.local(newFrame))
+        frame.childFrames.append(.local(newFrame))
     }
 }

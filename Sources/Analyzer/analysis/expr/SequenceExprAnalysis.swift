@@ -34,7 +34,7 @@ extension SequenceExprSyntax {
                 element.analyzeExprComplexity(analyzer: &analyzer, frame: &newFrame)
             }
         }
-        frame.subFrames.append(.local(newFrame))
+        frame.siblingFrames.append(.local(newFrame))
     }
 }
 
@@ -140,7 +140,7 @@ extension SequenceExprSyntax {
                     startIndex: elements.index(before: otherTernaryIndex),
                     ternaryIndex: otherTernaryIndex
                 )
-                frame.subFrames.append(.local(newFrame))
+                frame.siblingFrames.append(.local(newFrame))
             }
         }
     }
