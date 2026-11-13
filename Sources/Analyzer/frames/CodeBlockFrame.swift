@@ -14,6 +14,52 @@ package struct CodeBlockFrame: Sendable {
     var localVariables = [LocalVariable]()
 
     var subFrames = [DependentReferenceFrame]()
+
+    func timeComplexityDescription() -> (lowerBound: String, upperBound: String) {
+        var lower = "O("
+        var upper = "O("
+        for complexity in complexities {
+            lower += complexity.time.lowerBound.complexityDescription + " + "
+            upper += complexity.time.upperBound.complexityDescription + " + "
+        }
+        if !complexities.isEmpty {
+            lower.removeLast(3)
+            lower += ")"
+            upper.removeLast(3)
+            upper += ")"
+        } else {
+            lower += "1)"
+            upper += "1)"
+        }
+        if !subFrames.isEmpty {
+            lower += " * O("
+            upper += " * O("
+
+            var hasExternal = false
+
+            for subFrame in subFrames {
+                switch subFrame {
+                case .local(let localSubFrame):
+                    let subTimeComplexity = localSubFrame.timeComplexityDescription()
+                    lower += subTimeComplexity.lowerBound
+                    upper += subTimeComplexity.upperBound
+                case .external(let id, let symbol, let label):
+                    lower += symbol + " + "
+                    upper += symbol + " + "
+                    hasExternal = true
+                }
+            }
+
+            if hasExternal {
+                lower.removeLast(3)
+                upper.removeLast(3)
+            }
+
+            lower += ")"
+            upper += ")"
+        }
+        return (lower, upper)
+    }
 }
 
 // MARK: sub frame
@@ -44,6 +90,7 @@ extension CodeBlockFrame: CustomStringConvertible {
             scope: \(scope),
             localVariables: [\(localVariablesDescription)],
             complexities: [\(complexitiesDescription)],
+            timeComplexityDescription: \(timeComplexityDescription()),
             subFrames: [\(subFramesDescription)]
         )
         """
