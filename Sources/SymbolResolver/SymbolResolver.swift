@@ -8,7 +8,7 @@ public struct SymbolResolver: Sendable {
     }
 }
 
-// MARK: analyze
+// MARK: resolve
 extension SymbolResolver {
     public mutating func resolve(
         module: String,

@@ -1,4 +1,5 @@
 
+import AnalyzerUtilities
 import SwiftSyntax
 
 extension FunctionDeclSyntax {
@@ -9,6 +10,11 @@ extension FunctionDeclSyntax {
         let argumentsId = self.signature.parameterClause.parameters.map({
             "\($0.firstName.text):"
         }).joined(separator: ",")
+        let generics = parseLiteralGenericParameters(
+            parameterClause: genericParameterClause,
+            whereClause: genericWhereClause
+        )
+
         let returnSignature:String
         if let returnType = self.signature.returnClause?.type.trimmedDescription {
             returnSignature = " -> \(returnType)"
@@ -26,7 +32,7 @@ extension FunctionDeclSyntax {
             typeScope: newTypeScope,
             name: "\(name.text)(\(argumentsId))\(returnSignature)",
             genericParameters: nil,
-            parameters: signature.parameterClause.parameters.toLocalVariables(),
+            parameters: signature.parameterClause.parameters.toLocalVariables(generics: generics),
             syntax: Syntax(self)
         )
     }

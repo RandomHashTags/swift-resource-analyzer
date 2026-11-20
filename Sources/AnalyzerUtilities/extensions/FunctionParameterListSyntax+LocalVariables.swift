@@ -2,33 +2,95 @@
 import SwiftSyntax
 
 extension FunctionParameterListSyntax {
-    package func toLocalVariables() -> [LocalVariable] {
+    package func toLocalVariables(
+        generics: Set<LiteralGenericParameter>
+    ) -> [LocalVariable] {
         var array = [LocalVariable]()
         array.reserveCapacity(count)
+
         for parameter in self {
-            if let name = parameter.secondName {
-                if let identifier = parameter.type.as(IdentifierTypeSyntax.self) {
-                    array.append(.init(
-                        name: name.text,
-                        type: identifier.name.text.literalType
-                    ))
-                } else {
-                    fatalError("unsupported: \(parameter.debugDescription)")
-                }
-            } else if let identifier = parameter.type.as(IdentifierTypeSyntax.self) {
-                array.append(.init(
-                    name: parameter.firstName.text,
-                    type: identifier.name.text.literalType
-                ))
-            } else if let arrayType = parameter.type.as(ArrayTypeSyntax.self) {
-                array.append(.init(
-                    name: parameter.firstName.text,
-                    type: arrayType.trimmedDescription.literalType
-                ))
-            } else {
-                fatalError("unsupported: \(parameter.debugDescription)")
-            }
+            let parameterName = parameter.secondName?.text ?? parameter.firstName.text
+            array.append(.init(
+                name: parameterName,
+                type: parameter.type.literalType(generics: generics)
+            ))
         }
         return array
+    }
+}
+
+// MARK: Type
+extension TypeSyntax {
+    func literalType(
+        generics: Set<LiteralGenericParameter>
+    ) -> LiteralType {
+        var literal:LiteralType
+        if let identifier = self.as(IdentifierTypeSyntax.self) {
+            literal = identifier.name.text.literalType
+        } else if let arrayType = self.as(ArrayTypeSyntax.self) {
+            literal = arrayType.trimmedDescription.literalType
+        } else if let someOrAny = self.as(SomeOrAnyTypeSyntax.self) {
+            if someOrAny.someOrAnySpecifier.text == "some" {
+                literal = .opaque(someOrAny.constraint.trimmedDescription.literalType)
+            } else {
+                literal = .existential(someOrAny.constraint.trimmedDescription.literalType)
+            }
+        } else if let attributed = self.as(AttributedTypeSyntax.self) {
+            literal = attributed.literalType(generics: generics)
+        } else if let suppressed = self.as(SuppressedTypeSyntax.self) {
+            literal = .suppressed(suppressed.type.literalType(generics: generics))
+        } else {
+            fatalError("unsupported: \(debugDescription)")
+        }
+        if case let .external(s) = literal, let generic = generics.first(where: { $0.name == s }) {
+            literal = .genericParameter(generic)
+        }
+        return literal
+    }
+}
+
+// MARK: AttributedType
+extension AttributedTypeSyntax {
+    func literalType(
+        generics: Set<LiteralGenericParameter>
+    ) -> LiteralType {
+        var literalType:LiteralType? = nil
+        var baseLiteralType = baseType.trimmedDescription.literalType
+        if case let .external(s) = baseLiteralType, let generic = generics.first(where: { $0.name == s }) {
+            baseLiteralType = .genericParameter(generic)
+        }
+        for specifier in specifiers.reversed() {
+            if literalType == nil {
+                switch specifier {
+                case .simpleTypeSpecifier(let simpleSpecifier):
+                    switch simpleSpecifier.specifier.text {
+                    case "borrowing": literalType = .borrowing(baseLiteralType)
+                    case "consuming": literalType = .consuming(baseLiteralType)
+                    case "inout":     literalType = .inout(baseLiteralType)
+                    case "sending":   literalType = .sending(baseLiteralType)
+                    default:          fatalError("unsupported: \(simpleSpecifier.debugDescription)")
+                    }
+                default:
+                    fatalError("unsupported: \(specifier.debugDescription)")
+                }
+            } else {
+                switch specifier {
+                case .simpleTypeSpecifier(let simpleSpecifier):
+                    switch simpleSpecifier.specifier.text {
+                    case "borrowing": literalType = .borrowing(literalType!)
+                    case "consuming": literalType = .consuming(literalType!)
+                    case "inout":     literalType = .inout(literalType!)
+                    case "sending":   literalType = .sending(literalType!)
+                    default:          fatalError("unsupported: \(simpleSpecifier.debugDescription)")
+                    }
+                default:
+                    fatalError("unsupported: \(specifier.debugDescription)")
+                }
+            }
+        }
+        guard let literalType else {
+            fatalError("unsupported: \(debugDescription)")
+        }
+        return literalType
     }
 }

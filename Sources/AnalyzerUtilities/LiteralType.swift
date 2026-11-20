@@ -1,5 +1,5 @@
 
-public enum LiteralType: Sendable, Equatable {
+public enum LiteralType: Sendable, Hashable {
     case any
 
     case anyCollection
@@ -13,7 +13,9 @@ public enum LiteralType: Sendable, Equatable {
     case caseIterable
     case collection
     case comparable
+    case copyable
     case equatable
+    case escapable
     case fixedWidthInteger
     case hashable
     case iterable
@@ -21,6 +23,7 @@ public enum LiteralType: Sendable, Equatable {
     case lazyCollectionProtocol
     case lazySequenceProtocol
     case randomAccessCollection
+    case sendable
     case sequence
 
     case boolean
@@ -63,6 +66,11 @@ public enum LiteralType: Sendable, Equatable {
     indirect case optional(Self)
     indirect case noncopyable(Self)
     indirect case nonescapable(Self)
+    indirect case suppressed(LiteralType)
+    indirect case borrowing(Self)
+    indirect case consuming(Self)
+    indirect case `inout`(Self)
+    indirect case sending(Self)
 
     indirect case array(Self)
     indirect case arraySlice(Self)
@@ -86,6 +94,7 @@ public enum LiteralType: Sendable, Equatable {
     case foundationEssentialsDate
     case foundationEssentialsUUID
 
+    case genericParameter(LiteralGenericParameter)
     case external(String)
 }
 

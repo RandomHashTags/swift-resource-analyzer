@@ -25,6 +25,8 @@ private func parse(_ input: some StringProtocol) -> LiteralType {
     case "CaseIterable":              return .caseIterable
     case "Collection":                return .collection
     case "Comparable":                return .comparable
+    case "Copyable":                  return .copyable
+    case "Escapable":                 return .escapable
     case "Equatable":                 return .equatable
     case "FixedWidthInteger":         return .fixedWidthInteger
     case "Hashable":                  return .hashable
@@ -33,6 +35,7 @@ private func parse(_ input: some StringProtocol) -> LiteralType {
     case "LazyCollectionProtocol":    return .lazyCollectionProtocol
     case "LazySequenceProtocol":      return .lazySequenceProtocol
     case "RandomAccessCollection":    return .randomAccessCollection
+    case "Sendable":                  return .sendable
     case "Sequence":                  return .sequence
 
     case "Bool":                      return .boolean

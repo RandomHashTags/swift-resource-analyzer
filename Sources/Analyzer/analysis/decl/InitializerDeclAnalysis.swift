@@ -1,4 +1,5 @@
 
+import AnalyzerUtilities
 import SwiftSyntax
 
 extension InitializerDeclSyntax {
@@ -11,7 +12,11 @@ extension InitializerDeclSyntax {
             label: "initializer: \(trimmedDescription)"
         )
         let originalScope = newFrame.scope
-        newFrame.localVariables.append(contentsOf: signature.parameterClause.parameters.toLocalVariables())
+        let generics = parseLiteralGenericParameters(
+            parameterClause: genericParameterClause,
+            whereClause: genericWhereClause
+        )
+        newFrame.localVariables.append(contentsOf: signature.parameterClause.parameters.toLocalVariables(generics: generics))
         if let body {
             newFrame.scope = .frameID(newFrame.uuid)
             body.statements.analyzeComplexity(analyzer: &analyzer, frame: &newFrame)

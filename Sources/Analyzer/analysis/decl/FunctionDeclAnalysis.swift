@@ -1,5 +1,5 @@
 
-import FoundationEssentials
+import AnalyzerUtilities
 import SwiftSyntax
 
 extension FunctionDeclSyntax {
@@ -11,7 +11,11 @@ extension FunctionDeclSyntax {
             visibility: modifiers.symbolVisibility ?? frame.visibility,
             label: "func decl \(name)'s body"
         )
-        newFrame.localVariables.append(contentsOf: signature.parameterClause.parameters.toLocalVariables())
+        let generics = parseLiteralGenericParameters(
+            parameterClause: genericParameterClause,
+            whereClause: genericWhereClause
+        )
+        newFrame.localVariables.append(contentsOf: signature.parameterClause.parameters.toLocalVariables(generics: generics))
         if let body {
             if case let .item(parentType, parentItem, parentIsStatic) = frame.scope {
                 newFrame.scope = .item(
