@@ -1,4 +1,5 @@
 
+import AnalyzerUtilities
 import SwiftSyntax
 
 extension VariableDeclSyntax {

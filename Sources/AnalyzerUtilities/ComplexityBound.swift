@@ -1,11 +1,8 @@
 
-import FoundationEssentials
-
 package enum ComplexityBound: Sendable {
-    case frameID(UUID)
     case integerLiteral(Int)
     case floatLiteral(Float)
-    case external(String)
+    case external(_ symbol: String)
     case localVariable(String)
     case localVariableElementCount(String)
     indirect case maximum([Self])
@@ -14,14 +11,12 @@ package enum ComplexityBound: Sendable {
 
     var complexityDescription: String {
         switch self {
-        case .frameID(let uuid):
-            return "frame(\(uuid.uuidString))"
         case .integerLiteral(let i):
             return "O(\(i))"
         case .floatLiteral(let f):
             return "O(\(f))"
-        case .external(let lv):
-            return "O(`\(lv)`)"
+        case .external(let symbol):
+            return "O(`\(symbol)`)"
         case .localVariable(let lv):
             return "O(\(lv))"
         case .localVariableElementCount(let lv):
@@ -38,7 +33,7 @@ package enum ComplexityBound: Sendable {
 
 // MARK: simplify
 extension [ComplexityBound] {
-    mutating func simplify() {
+    package mutating func simplify() {
         removeAll(where: {
             if case .integerLiteral = $0 {
                 return true

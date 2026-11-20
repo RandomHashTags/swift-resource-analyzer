@@ -1,5 +1,5 @@
 
-import FoundationEssentials
+import AnalyzerUtilities
 
 package struct TimeComplexity: Sendable {
     package let label:String

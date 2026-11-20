@@ -2,7 +2,7 @@
 import SwiftSyntax
 
 extension FunctionParameterListSyntax {
-    func toLocalVariables() -> [LocalVariable] {
+    package func toLocalVariables() -> [LocalVariable] {
         var array = [LocalVariable]()
         array.reserveCapacity(count)
         for parameter in self {

@@ -2,7 +2,7 @@
 import SwiftSyntax
 
 extension StringProtocol {
-    var literalType: LiteralType {
+    package var literalType: LiteralType {
         return parse(self)
     }
 }

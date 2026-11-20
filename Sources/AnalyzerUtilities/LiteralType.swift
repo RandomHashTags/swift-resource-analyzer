@@ -1,5 +1,5 @@
 
-enum LiteralType: Sendable, Equatable {
+public enum LiteralType: Sendable, Equatable {
     case any
 
     case anyCollection
@@ -58,29 +58,29 @@ enum LiteralType: Sendable, Equatable {
     case error
     case never
 
-    indirect case existential(LiteralType)
-    indirect case opaque(LiteralType)
-    indirect case optional(LiteralType)
-    indirect case noncopyable(LiteralType)
-    indirect case nonescapable(LiteralType)
+    indirect case existential(Self)
+    indirect case opaque(Self)
+    indirect case optional(Self)
+    indirect case noncopyable(Self)
+    indirect case nonescapable(Self)
 
-    indirect case array(LiteralType)
-    indirect case arraySlice(LiteralType)
-    indirect case contiguousArray(LiteralType)
-    indirect case inlineArray(size: Int, LiteralType)
-    indirect case uniqueArray(LiteralType)
+    indirect case array(Self)
+    indirect case arraySlice(Self)
+    indirect case contiguousArray(Self)
+    indirect case inlineArray(size: Int, Self)
+    indirect case uniqueArray(Self)
 
-    indirect case span(LiteralType)
-    indirect case mutableSpan(LiteralType)
-    indirect case outputSpan(LiteralType)
-    indirect case rawSpan(LiteralType)
+    indirect case span(Self)
+    indirect case mutableSpan(Self)
+    indirect case outputSpan(Self)
+    indirect case rawSpan(Self)
 
-    indirect case set(LiteralType)
+    indirect case set(Self)
 
-    indirect case dictionary(key: LiteralType, value: LiteralType)
+    indirect case dictionary(key: Self, value: Self)
 
-    indirect case result(successType: LiteralType, errorType: LiteralType)
-    indirect case task(successType: LiteralType, failureType: LiteralType)
+    indirect case result(successType: Self, errorType: Self)
+    indirect case task(successType: Self, failureType: Self)
 
     // foundation essentials
     case foundationEssentialsDate
@@ -92,14 +92,14 @@ enum LiteralType: Sendable, Equatable {
 // MARK: isIterable
 extension LiteralType {
     /// Whether or not the type is iterable (conforms to `Iterable` or `Iterator`).
-    var isIterable: Bool {
+    package var isIterable: Bool {
         return isArray || isSet || isSpan
     }
 }
 
 // MARK: isArray
 extension LiteralType {
-    var isArray: Bool {
+    package var isArray: Bool {
         switch self {
         case .array,
                 .arraySlice,
@@ -115,7 +115,7 @@ extension LiteralType {
 
 // MARK: isSet
 extension LiteralType {
-    var isSet: Bool {
+    package var isSet: Bool {
         switch self {
         case .set:
             return true
@@ -127,7 +127,7 @@ extension LiteralType {
 
 // MARK: isSpan
 extension LiteralType {
-    var isSpan: Bool {
+    package var isSpan: Bool {
         switch self {
         case .span,
                 .mutableSpan,

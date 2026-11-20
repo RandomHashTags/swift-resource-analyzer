@@ -1,0 +1,33 @@
+
+import SwiftSyntax
+
+extension FunctionDeclSyntax {
+    func parseSymbol(
+        module: String,
+        typeScope: [String]
+    ) -> ComplexSymbol {
+        let argumentsId = self.signature.parameterClause.parameters.map({
+            "\($0.firstName.text):"
+        }).joined(separator: ",")
+        let returnSignature:String
+        if let returnType = self.signature.returnClause?.type.trimmedDescription {
+            returnSignature = " -> \(returnType)"
+        } else {
+            returnSignature = ""
+        }
+
+        var newTypeScope = typeScope
+        let isStatic = modifiers.firstIndex(where: { $0.name.text == "static" }) != nil
+        if !isStatic, !newTypeScope.isEmpty {
+            newTypeScope[newTypeScope.count-1] += " (value)"
+        }
+        return .init(
+            module: module,
+            typeScope: newTypeScope,
+            name: "\(name.text)(\(argumentsId))\(returnSignature)",
+            genericParameters: nil,
+            parameters: signature.parameterClause.parameters.toLocalVariables(),
+            syntax: Syntax(self)
+        )
+    }
+}
