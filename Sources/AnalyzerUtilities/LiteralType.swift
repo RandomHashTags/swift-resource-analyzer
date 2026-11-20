@@ -1,5 +1,8 @@
 
 public enum LiteralType: Sendable, Hashable {
+    case actor
+    case additiveArithmetic
+
     case any
 
     case anyCollection
@@ -10,30 +13,43 @@ public enum LiteralType: Sendable, Hashable {
     case anyRandomAccessCollection
     case anySequence
     case binaryInteger
+    case bitwiseCopyable
     case caseIterable
     case collection
     case comparable
     case copyable
+    case decodable
+    case decoder
+    case durationProtocol
+    case encodable
+    case encoder
     case equatable
     case escapable
     case fixedWidthInteger
+    case globalActor
     case hashable
     case iterable
     case iteratorProtocol
     case lazyCollectionProtocol
     case lazySequenceProtocol
+    case numeric
     case randomAccessCollection
     case sendable
     case sequence
+    case signedNumeric
 
     case boolean
+    case byteOrder
     case continuousClock
     case duration
     case hasher
+    case objectIdentifier
     case regexRepetitionBehavior
     case regexSemanticLevel
     case regexWordBoundaryKind
     case suspendingClock
+    case systemRandomNumberGenerator
+    case void
 
     case int
     case int8
@@ -50,6 +66,10 @@ public enum LiteralType: Sendable, Hashable {
     case staticBigInt
 
     case float
+    case float16
+    case float32
+    case float64
+    case float80
     case double
 
     case character

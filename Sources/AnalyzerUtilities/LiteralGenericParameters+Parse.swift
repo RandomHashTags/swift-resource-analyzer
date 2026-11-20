@@ -9,9 +9,14 @@ package func parseLiteralGenericParameters(
     var parameters = [String:LiteralGenericParameter]()
     if let parameterClause {
         for parameter in parameterClause.parameters {
-            var conformances = [LiteralType]()
+            var conformances = Set<LiteralType>()
             if let inheritedType = parameter.inheritedType {
-                conformances.append(inheritedType.literalType(generics: generics))
+                let inheritedLiteral = inheritedType.literalType(generics: generics)
+                if case let .composition(types) = inheritedLiteral {
+                    conformances.formUnion(types)
+                } else {
+                    conformances.insert(inheritedLiteral)
+                }
             }
             if parameters[parameter.name.text] != nil {
                 fatalError("generic parameter already defined: \(parameterClause.debugDescription)")
@@ -32,7 +37,7 @@ package func parseLiteralGenericParameters(
                     fatalError("generic parameter \(parameterName) not found for conformance")
                 }
                 let conformanceLiteral = conformance.rightType.literalType(generics: generics)
-                parameters[parameterName]!.conformances.append(conformanceLiteral)
+                parameters[parameterName]!.conformances.insert(conformanceLiteral)
             default:
                 fatalError("unsupported: \(requirement.debugDescription)")
             }

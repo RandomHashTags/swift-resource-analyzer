@@ -31,7 +31,7 @@ extension SymbolResolverTests {
         try #require(symbol.value.parameters.count == 3)
         #expect(symbol.value.parameters[0].type == .opaque(.stringProtocol))
         #expect(symbol.value.parameters[1].type == .genericParameter(.init(name: "T", conformances: [], equals: [])))
-        #expect(symbol.value.parameters[2].type == .borrowing(.genericParameter(.init(name: "U", conformances: [.composition([.suppressed(.copyable), .sendable])], equals: []))))
+        #expect(symbol.value.parameters[2].type == .borrowing(.genericParameter(.init(name: "U", conformances: [.suppressed(.copyable), .sendable], equals: []))))
     }
 }
 

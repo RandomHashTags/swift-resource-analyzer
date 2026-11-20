@@ -1,77 +1,95 @@
 
-import SwiftSyntax
-
 extension StringProtocol {
     package var literalType: LiteralType {
         return parse(self)
     }
 }
 
+// standard lib
 private func parse(_ input: some StringProtocol) -> LiteralType {
     if input.last == "?" {
         return parse(input[input.startIndex..<input.index(before: input.endIndex)])
     }
 
     switch input {
-    case "Any":                       return .any
-    case "AnyCollection":             return .anyCollection
-    case "AnyHashable":               return .anyHashable
-    case "AnyIndex":                  return .anyIndex
-    case "AnyIterator":               return .anyIterator
-    case "AnyKeyPath":                return .anyKeyPath
-    case "AnyRandomAccessCollection": return .anyRandomAccessCollection
-    case "AnySequence":               return .anySequence
-    case "BinaryInteger":             return .binaryInteger
-    case "CaseIterable":              return .caseIterable
-    case "Collection":                return .collection
-    case "Comparable":                return .comparable
-    case "Copyable":                  return .copyable
-    case "Escapable":                 return .escapable
-    case "Equatable":                 return .equatable
-    case "FixedWidthInteger":         return .fixedWidthInteger
-    case "Hashable":                  return .hashable
-    case "Iterable":                  return .iterable
-    case "IteratorProtocol":          return .iteratorProtocol
-    case "LazyCollectionProtocol":    return .lazyCollectionProtocol
-    case "LazySequenceProtocol":      return .lazySequenceProtocol
-    case "RandomAccessCollection":    return .randomAccessCollection
-    case "Sendable":                  return .sendable
-    case "Sequence":                  return .sequence
+    case "Actor":                       return .actor
+    case "AdditiveArithmetic":          return .additiveArithmetic
+    case "Any":                         return .any
+    case "AnyCollection":               return .anyCollection
+    case "AnyHashable":                 return .anyHashable
+    case "AnyIndex":                    return .anyIndex
+    case "AnyIterator":                 return .anyIterator
+    case "AnyKeyPath":                  return .anyKeyPath
+    case "AnyRandomAccessCollection":   return .anyRandomAccessCollection
+    case "AnySequence":                 return .anySequence
+    case "BinaryInteger":               return .binaryInteger
+    case "BitwiseCopyable":             return .bitwiseCopyable
+    case "CaseIterable":                return .caseIterable
+    case "Collection":                  return .collection
+    case "Comparable":                  return .comparable
+    case "Copyable":                    return .copyable
+    case "Decodable":                   return .decodable
+    case "Decoder":                     return .decoder
+    case "DurationProtocol":            return .durationProtocol
+    case "Encodable":                   return .encodable
+    case "Encoder":                     return .encoder
+    case "Escapable":                   return .escapable
+    case "Equatable":                   return .equatable
+    case "FixedWidthInteger":           return .fixedWidthInteger
+    case "GlobalActor":                 return .globalActor
+    case "Hashable":                    return .hashable
+    case "Iterable":                    return .iterable
+    case "IteratorProtocol":            return .iteratorProtocol
+    case "LazyCollectionProtocol":      return .lazyCollectionProtocol
+    case "LazySequenceProtocol":        return .lazySequenceProtocol
+    case "Numeric":                     return .numeric
+    case "RandomAccessCollection":      return .randomAccessCollection
+    case "Sendable":                    return .sendable
+    case "Sequence":                    return .sequence
+    case "SignedNumeric":               return .signedNumeric
 
-    case "Bool":                      return .boolean
-    case "ContinuousClock":           return .continuousClock
-    case "Duration":                  return .duration
-    case "Hasher":                    return .hasher
-    case "RegexRepetitionBehavior":   return .regexRepetitionBehavior
-    case "RegexSemanticLevel":        return .regexSemanticLevel
-    case "RegexWordBoundaryKind":     return .regexWordBoundaryKind
-    case "SuspendingClock":           return .suspendingClock
+    case "Bool":                        return .boolean
+    case "ByteOrder":                   return .byteOrder
+    case "ContinuousClock":             return .continuousClock
+    case "Duration":                    return .duration
+    case "Hasher":                      return .hasher
+    case "ObjectIdentifier":            return .objectIdentifier
+    case "RegexRepetitionBehavior":     return .regexRepetitionBehavior
+    case "RegexSemanticLevel":          return .regexSemanticLevel
+    case "RegexWordBoundaryKind":       return .regexWordBoundaryKind
+    case "SuspendingClock":             return .suspendingClock
+    case "SystemRandomNumberGenerator": return .systemRandomNumberGenerator
+    case "Void":                        return .void
 
-    case "Int":                       return .int
-    case "Int8":                      return .int8
-    case "Int16":                     return .int16
-    case "Int32":                     return .int32
-    case "Int64":                     return .int64
-    case "Int128":                    return .int128
-    case "UInt":                      return .uint
-    case "UInt8":                     return .uint8
-    case "UInt16":                    return .uint16
-    case "UInt32":                    return .uint32
-    case "UInt64":                    return .uint64
-    case "UInt128":                   return .uint128
-    case "StaticBigInt":              return .staticBigInt
+    case "Int":                         return .int
+    case "Int8":                        return .int8
+    case "Int16":                       return .int16
+    case "Int32":                       return .int32
+    case "Int64":                       return .int64
+    case "Int128":                      return .int128
+    case "UInt":                        return .uint
+    case "UInt8":                       return .uint8
+    case "UInt16":                      return .uint16
+    case "UInt32":                      return .uint32
+    case "UInt64":                      return .uint64
+    case "UInt128":                     return .uint128
+    case "StaticBigInt":                return .staticBigInt
 
-    case "Float":                     return .float
-    case "Double":                    return .double
+    case "Float":                       return .float
+    case "Float16":                     return .float16
+    case "Float32":                     return .float32
+    case "Float64":                     return .float64
+    case "Float80":                     return .float80
+    case "Double":                      return .double
 
-    case "Character":                 return .character
-    case "String":                    return .string
-    case "StringProtocol":            return .stringProtocol
-    case "StaticString":              return .staticString
-    case "Substring":                 return .substring
+    case "Character":                   return .character
+    case "String":                      return .string
+    case "StringProtocol":              return .stringProtocol
+    case "StaticString":                return .staticString
+    case "Substring":                   return .substring
 
-    case "Error":                     return .error
-    case "Never":                     return .never
+    case "Error":                       return .error
+    case "Never":                       return .never
 
     default:
         let generics = input.split(separator: "<")
