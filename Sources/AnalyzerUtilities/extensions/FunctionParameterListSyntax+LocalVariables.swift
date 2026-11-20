@@ -38,7 +38,14 @@ extension TypeSyntax {
         } else if let attributed = self.as(AttributedTypeSyntax.self) {
             literal = attributed.literalType(generics: generics)
         } else if let suppressed = self.as(SuppressedTypeSyntax.self) {
-            literal = .suppressed(suppressed.type.literalType(generics: generics))
+            let suppressedLiteral = suppressed.type.literalType(generics: generics)
+            literal = .suppressed(suppressedLiteral)
+        } else if let composition = self.as(CompositionTypeSyntax.self) {
+            var literals = [LiteralType]()
+            for e in composition.elements {
+                literals.append(e.type.literalType(generics: generics))
+            }
+            literal = .composition(literals)
         } else {
             fatalError("unsupported: \(debugDescription)")
         }

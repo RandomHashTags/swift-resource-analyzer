@@ -14,7 +14,7 @@ extension SymbolResolverTests {
     @Test
     func resolveFunctionWithGenerics() throws {
         let sourceFile = SourceFileSyntax("""
-        func hooplaFunctionWithGenerics<T, U: ~Copyable>(
+        func hooplaFunctionWithGenerics<T, U: ~Copyable & Sendable>(
             one: some StringProtocol,
             two: T,
             three: borrowing U
@@ -30,8 +30,8 @@ extension SymbolResolverTests {
 
         try #require(symbol.value.parameters.count == 3)
         #expect(symbol.value.parameters[0].type == .opaque(.stringProtocol))
-        #expect(symbol.value.parameters[1].type == .genericParameter(.init(name: "T", conformsTo: [], equals: [])))
-        #expect(symbol.value.parameters[2].type == .borrowing(.genericParameter(.init(name: "U", conformsTo: [.suppressed(.copyable)], equals: []))))
+        #expect(symbol.value.parameters[1].type == .genericParameter(.init(name: "T", conformances: [], equals: [])))
+        #expect(symbol.value.parameters[2].type == .borrowing(.genericParameter(.init(name: "U", conformances: [.composition([.suppressed(.copyable), .sendable])], equals: []))))
     }
 }
 

@@ -1,16 +1,16 @@
 
 public struct LiteralGenericParameter: Sendable, Hashable {
     public let name:String
-    public internal(set) var conformsTo:[LiteralType]
+    public internal(set) var conformances:[LiteralType]
     public internal(set) var equals:[LiteralType]
 
     public init(
         name: String,
-        conformsTo: [LiteralType],
+        conformances: [LiteralType],
         equals: [LiteralType]
     ) {
         self.name = name
-        self.conformsTo = conformsTo
+        self.conformances = conformances
         self.equals = equals
     }
 }
