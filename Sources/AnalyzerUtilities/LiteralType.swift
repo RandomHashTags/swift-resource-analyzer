@@ -17,7 +17,10 @@ public enum LiteralType: Sendable, Hashable {
     case caseIterable
     case collection
     case comparable
+    case codable
+    case codingKey
     case copyable
+    case customStringConvertible
     case decodable
     case decoder
     case durationProtocol
@@ -40,7 +43,10 @@ public enum LiteralType: Sendable, Hashable {
 
     case boolean
     case byteOrder
+    case codingUserInfoKey
+    case commandLine
     case continuousClock
+    case discardingTaskGroup
     case duration
     case hasher
     case objectIdentifier
@@ -84,12 +90,22 @@ public enum LiteralType: Sendable, Hashable {
     indirect case existential(Self)
     indirect case opaque(Self)
     indirect case optional(Self)
-    indirect case suppressed(LiteralType)
+    indirect case suppressed(Self)
     indirect case borrowing(Self)
     indirect case consuming(Self)
     indirect case `inout`(Self)
     indirect case sending(Self)
     indirect case composition([Self])
+
+    indirect case ref(Self)
+    indirect case mutableRef(Self)
+
+    indirect case simd2(Self)
+    indirect case simd4(Self)
+    indirect case simd8(Self)
+    indirect case simd16(Self)
+    indirect case simd32(Self)
+    indirect case simd64(Self)
 
     indirect case array(Self)
     indirect case arraySlice(Self)
@@ -106,8 +122,13 @@ public enum LiteralType: Sendable, Hashable {
 
     indirect case dictionary(key: Self, value: Self)
 
+    indirect case checkedContinuation(successType: Self, errorType: Self)
+    indirect case continuation(successType: Self, errorType: Self)
     indirect case result(successType: Self, errorType: Self)
     indirect case task(successType: Self, failureType: Self)
+    indirect case taskGroup(Self)
+    indirect case throwingTaskGroup(childTaskResult: Self, failureError: Self)
+    indirect case throwingDiscardingTaskGroup(_ failureError: Self)
 
     // foundation essentials
     case foundationEssentialsDate

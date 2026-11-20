@@ -15,6 +15,13 @@ extension FunctionDeclSyntax {
             whereClause: genericWhereClause
         )
 
+        let asyncSignature:String
+        if self.signature.effectSpecifiers?.asyncSpecifier != nil {
+            asyncSignature = " async"
+        } else {
+            asyncSignature = ""
+        }
+
         let returnSignature:String
         if let returnType = self.signature.returnClause?.type.trimmedDescription {
             returnSignature = " -> \(returnType)"
@@ -30,7 +37,7 @@ extension FunctionDeclSyntax {
         return .init(
             module: module,
             typeScope: newTypeScope,
-            name: "\(name.text)(\(argumentsId))\(returnSignature)",
+            name: "\(name.text)(\(argumentsId))\(asyncSignature)\(returnSignature)",
             genericParameters: nil,
             parameters: signature.parameterClause.parameters.toLocalVariables(generics: generics),
             syntax: Syntax(self)

@@ -26,7 +26,11 @@ extension TypeSyntax {
     ) -> LiteralType {
         var literal:LiteralType
         if let identifier = self.as(IdentifierTypeSyntax.self) {
-            literal = identifier.name.text.literalType
+            var target = identifier.name.text
+            if let identifierGenerics = identifier.genericArgumentClause {
+                target += identifierGenerics.trimmedDescription
+            }
+            literal = target.literalType
         } else if let arrayType = self.as(ArrayTypeSyntax.self) {
             literal = arrayType.trimmedDescription.literalType
         } else if let someOrAny = self.as(SomeOrAnyTypeSyntax.self) {
@@ -49,16 +53,14 @@ extension TypeSyntax {
         } else {
             fatalError("unsupported: \(debugDescription)")
         }
-        if case let .external(s) = literal, let generic = generics.first(where: { $0.name == s }) {
-            literal = .genericParameter(generic)
-        }
+        literal.upgradeExternalsToGenericsIfPossible(generics: generics)
         return literal
     }
 }
 
 // MARK: AttributedType
 extension AttributedTypeSyntax {
-    func literalType(
+    fileprivate func literalType(
         generics: Set<LiteralGenericParameter>
     ) -> LiteralType {
         var literalType:LiteralType? = nil

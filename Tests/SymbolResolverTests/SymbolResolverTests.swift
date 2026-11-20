@@ -9,7 +9,7 @@ struct SymbolResolverTests {
     let module = "SymbolResolverTests"
 }
 
-// MARK: function with generics
+// MARK: function + generics
 extension SymbolResolverTests {
     @Test
     func resolveFunctionWithGenerics() throws {
@@ -32,6 +32,32 @@ extension SymbolResolverTests {
         #expect(symbol.value.parameters[0].type == .opaque(.stringProtocol))
         #expect(symbol.value.parameters[1].type == .genericParameter(.init(name: "T", conformances: [], equals: [])))
         #expect(symbol.value.parameters[2].type == .borrowing(.genericParameter(.init(name: "U", conformances: [.suppressed(.copyable), .sendable], equals: []))))
+    }
+}
+
+// MARK: task
+extension SymbolResolverTests {
+    @Test
+    func resolveTask() throws {
+        let sourceFile = SourceFileSyntax("""
+        func taskFunction<T, E: Error>(
+            with task: Task<T, E>
+        ) async {
+            let _ = await task.result
+        }
+        """)
+        var test = SymbolResolver()
+        try test.resolve(module: module, sourceFile: sourceFile)
+        try #require(test.symbols.count == 1)
+
+        let symbol = test.symbols.first!
+        #expect(symbol.key == "\(module)::taskFunction(with:) async")
+
+        try #require(symbol.value.parameters.count == 1)
+        #expect(symbol.value.parameters[0].type == .task(
+            successType: .genericParameter(.init(name: "T", conformances: [], equals: [])),
+            failureType: .genericParameter(.init(name: "E", conformances: [.error], equals: []))
+        ))
     }
 }
 
