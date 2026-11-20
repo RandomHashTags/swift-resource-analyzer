@@ -15,7 +15,7 @@ extension SymbolResolverTests {
         func globalFunction() {}
         let globalVariable = 0
 
-        struct Hoopla {
+        struct Hoopla: ~Copyable {
             let _array1:UniqueArray<Int>
             let _array2:[5 of Bool]
             let _array3:[UInt8]
@@ -35,6 +35,10 @@ extension SymbolResolverTests {
             func hooplaFunction() -> Int {
                 return 1
             }
+
+            lazy var hooplaLazyComputedProperty: Bool = {
+                return Bool.random()
+            }()
         }
 
         class Critter {
@@ -57,7 +61,7 @@ extension SymbolResolverTests {
         var test = SymbolResolver()
         try test.resolve(module: "AnalyzerTests", sourceFile: sourceFile)
         for (symbolId, symbol) in test.symbols {
-            print("\(symbolId)=\(symbol.parameters)")
+            print("\(symbolId)=\(symbol)")
         }
     }
 }
