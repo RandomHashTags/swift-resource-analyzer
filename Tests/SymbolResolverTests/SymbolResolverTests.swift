@@ -179,13 +179,14 @@ extension SymbolResolverTests {
     }
 }
 
-// MARK: parameter packs
+// MARK: tuples
 extension SymbolResolverTests {
     @Test
-    func parameterPack() throws {
+    func tuples() throws {
         let sourceFile = SourceFileSyntax("""
-        func hawk2uh<each T>(
-            spitOnThatThang: (repeat each T)
+        func mario<Daisy, Peach>(
+            _ luigi: (Int, String, Bool, (Daisy, Peach)),
+            _ bowser: ([Int], [5 of Bool])
         ) {
         }
         """)
@@ -193,9 +194,53 @@ extension SymbolResolverTests {
         try indexer.index(module: module, sourceFile: sourceFile)
         try #require(indexer.symbols.count == 1)
 
-        let symbol = indexer.symbols["\(module)::hawk2uh(spitOnThatThang:)"]
-        try #require(symbol != nil)
+        #expect(indexer.symbols["\(module)::mario(_:,_:)"]?.parameters[0].type == .tuple([
+            .int,
+            .string,
+            .boolean,
+            .tuple([
+                .genericParameter(.init(name: "Daisy", conformances: [], equals: [])),
+                .genericParameter(.init(name: "Peach", conformances: [], equals: []))
+            ]),
+        ]))
+        #expect(indexer.symbols["\(module)::mario(_:,_:)"]?.parameters[1].type == .tuple([
+            .array(.int),
+            .inlineArray(size: 5, .boolean)
+        ]))
+    }
+}
 
-        #expect(symbol!.parameters[0].type == .parameterPack(.genericParameter(.init(name: "T", conformances: [], equals: []))))
+// MARK: parameter packs
+extension SymbolResolverTests {
+    @Test
+    func parameterPack() throws {
+        let sourceFile = SourceFileSyntax("""
+        func hawk2uh1<each T>(
+            spitOnThatThang: repeat each T
+        ) {
+        }
+
+        func hawk2uh2<each T>(
+            spitOnThatThang: (repeat each T)
+        ) {
+        }
+
+        func hawk2uh3<each T, each U: Sendable>(
+            spitOnThatThang: (repeat each T, repeat each U)
+        ) {
+        }
+        """)
+        var indexer = SymbolResolver()
+        try indexer.index(module: module, sourceFile: sourceFile)
+        try #require(indexer.symbols.count == 3)
+
+        #expect(indexer.symbols["\(module)::hawk2uh1(spitOnThatThang:)"]?.parameters[0].type == .parameterPack(.genericParameter(.init(name: "T", conformances: [], equals: []))))
+        #expect(indexer.symbols["\(module)::hawk2uh2(spitOnThatThang:)"]?.parameters[0].type == .tuple([
+            .parameterPack(.genericParameter(.init(name: "T", conformances: [], equals: [])))
+        ]))
+        #expect(indexer.symbols["\(module)::hawk2uh3(spitOnThatThang:)"]?.parameters[0].type == .tuple([
+            .parameterPack(.genericParameter(.init(name: "T", conformances: [], equals: []))),
+            .parameterPack(.genericParameter(.init(name: "U", conformances: [.sendable], equals: [])))
+        ]))
     }
 }

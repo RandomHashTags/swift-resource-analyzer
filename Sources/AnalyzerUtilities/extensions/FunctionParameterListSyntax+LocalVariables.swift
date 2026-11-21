@@ -51,19 +51,37 @@ extension TypeSyntax {
             }
             literal = .composition(literals)
         } else if let tupleType = self.as(TupleTypeSyntax.self) {
-            if tupleType.elements.count == 1 {
-                let type = tupleType.elements.first!
-                if let packExpansion = type.type.as(PackExpansionTypeSyntax.self) {
-                    if let packElement = packExpansion.repetitionPattern.as(PackElementTypeSyntax.self) {
-                        literal = .parameterPack(packElement.pack.literalType(generics: generics))
+            var tupleLiterals = [LiteralType]()
+            for element in tupleType.elements {
+                tupleLiterals.append(element.type.literalType(generics: generics))
+            }
+            literal = .tuple(tupleLiterals)
+        } else if let packExpansionType = self.as(PackExpansionTypeSyntax.self) {
+            if let packElement = packExpansionType.repetitionPattern.as(PackElementTypeSyntax.self) {
+                literal = .parameterPack(packElement.pack.literalType(generics: generics))
+            } else {
+                fatalError("unsupported: \(packExpansionType.debugDescription)")
+            }
+        } else if let inlineArrayType = self.as(InlineArrayTypeSyntax.self) {
+            switch inlineArrayType.element.argument {
+            case .type(let type):
+                literal = type.literalType(generics: generics)
+            default:
+                fatalError("unsupported: \(inlineArrayType.debugDescription)")
+            }
+            switch inlineArrayType.count.argument {
+            case .expr(let expr):
+                if let integerLiteralExpr = expr.integerLiteralExpr {
+                    if let size = Int(integerLiteralExpr.literal.text) {
+                        literal = .inlineArray(size: size, literal)
                     } else {
-                        fatalError("unsupported: \(packExpansion.debugDescription)")
+                        fatalError("unsupported: \(integerLiteralExpr.debugDescription)")
                     }
                 } else {
-                    fatalError("unsupported: \(type.debugDescription)")
+                    fatalError("unsupported: \(expr.debugDescription)")
                 }
-            } else {
-                fatalError("unsupported: \(tupleType.debugDescription)")
+            default:
+                fatalError("unsupported: \(inlineArrayType.debugDescription)")
             }
         } else {
             fatalError("unsupported: \(debugDescription)")

@@ -13,6 +13,11 @@ extension LiteralType {
         case .parameterPack(var literal):
             literal.upgradeExternalsToGenericsIfPossible(generics: generics)
             self = .parameterPack(literal)
+        case .tuple(var array):
+            for i in array.indices {
+                array[i].upgradeExternalsToGenericsIfPossible(generics: generics)
+            }
+            self = .tuple(array)
 
         case .borrowing(var literal):
             literal.upgradeExternalsToGenericsIfPossible(generics: generics)
