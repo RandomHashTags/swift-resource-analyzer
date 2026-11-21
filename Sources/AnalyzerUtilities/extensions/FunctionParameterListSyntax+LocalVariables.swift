@@ -50,6 +50,21 @@ extension TypeSyntax {
                 literals.append(e.type.literalType(generics: generics))
             }
             literal = .composition(literals)
+        } else if let tupleType = self.as(TupleTypeSyntax.self) {
+            if tupleType.elements.count == 1 {
+                let type = tupleType.elements.first!
+                if let packExpansion = type.type.as(PackExpansionTypeSyntax.self) {
+                    if let packElement = packExpansion.repetitionPattern.as(PackElementTypeSyntax.self) {
+                        literal = .parameterPack(packElement.pack.literalType(generics: generics))
+                    } else {
+                        fatalError("unsupported: \(packExpansion.debugDescription)")
+                    }
+                } else {
+                    fatalError("unsupported: \(type.debugDescription)")
+                }
+            } else {
+                fatalError("unsupported: \(tupleType.debugDescription)")
+            }
         } else {
             fatalError("unsupported: \(debugDescription)")
         }

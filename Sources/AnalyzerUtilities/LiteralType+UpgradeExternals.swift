@@ -10,6 +10,9 @@ extension LiteralType {
         case .optional(var literal):
             literal.upgradeExternalsToGenericsIfPossible(generics: generics)
             self = .optional(literal)
+        case .parameterPack(var literal):
+            literal.upgradeExternalsToGenericsIfPossible(generics: generics)
+            self = .parameterPack(literal)
 
         case .borrowing(var literal):
             literal.upgradeExternalsToGenericsIfPossible(generics: generics)

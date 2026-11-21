@@ -90,6 +90,8 @@ public enum LiteralType: Sendable, Hashable {
     indirect case existential(Self)
     indirect case opaque(Self)
     indirect case optional(Self)
+    indirect case parameterPack(Self)
+
     indirect case suppressed(Self)
     indirect case borrowing(Self)
     indirect case consuming(Self)

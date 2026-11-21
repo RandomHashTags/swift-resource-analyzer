@@ -178,3 +178,24 @@ extension SymbolResolverTests {
         #expect(indexer.symbols["\(module)::globalVariable"] != nil)
     }
 }
+
+// MARK: parameter packs
+extension SymbolResolverTests {
+    @Test
+    func parameterPack() throws {
+        let sourceFile = SourceFileSyntax("""
+        func hawk2uh<each T>(
+            spitOnThatThang: (repeat each T)
+        ) {
+        }
+        """)
+        var indexer = SymbolResolver()
+        try indexer.index(module: module, sourceFile: sourceFile)
+        try #require(indexer.symbols.count == 1)
+
+        let symbol = indexer.symbols["\(module)::hawk2uh(spitOnThatThang:)"]
+        try #require(symbol != nil)
+
+        #expect(symbol!.parameters[0].type == .parameterPack(.genericParameter(.init(name: "T", conformances: [], equals: []))))
+    }
+}
