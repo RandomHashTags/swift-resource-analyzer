@@ -12,33 +12,33 @@ struct SymbolResolverTests {
 // MARK: function + generics
 extension SymbolResolverTests {
     @Test
-    func resolveFunctionWithGenerics() throws {
+    func globalFunctionWithGenerics() throws {
         let sourceFile = SourceFileSyntax("""
-        func hooplaFunctionWithGenerics<T, U: ~Copyable & Sendable>(
+        func functionWithGenerics<T, U: ~Copyable & ~Escapable>(
             one: some StringProtocol,
             two: T,
             three: borrowing U
-        ) {
+        ) where T: StringProtocol, U: Sendable {
         }
         """)
-        var test = SymbolResolver()
-        try test.resolve(module: module, sourceFile: sourceFile)
-        try #require(test.symbols.count == 1)
+        var indexer = SymbolResolver()
+        try indexer.index(module: module, sourceFile: sourceFile)
+        try #require(indexer.symbols.count == 1)
 
-        let symbol = test.symbols.first!
-        #expect(symbol.key == "\(module)::hooplaFunctionWithGenerics(one:,two:,three:)")
+        let symbol = indexer.symbols.first!
+        #expect(symbol.key == "\(module)::functionWithGenerics(one:,two:,three:)")
 
         try #require(symbol.value.parameters.count == 3)
         #expect(symbol.value.parameters[0].type == .opaque(.stringProtocol))
-        #expect(symbol.value.parameters[1].type == .genericParameter(.init(name: "T", conformances: [], equals: [])))
-        #expect(symbol.value.parameters[2].type == .borrowing(.genericParameter(.init(name: "U", conformances: [.suppressed(.copyable), .sendable], equals: []))))
+        #expect(symbol.value.parameters[1].type == .genericParameter(.init(name: "T", conformances: [.stringProtocol], equals: [])))
+        #expect(symbol.value.parameters[2].type == .borrowing(.genericParameter(.init(name: "U", conformances: [.suppressed(.copyable), .suppressed(.escapable), .sendable], equals: []))))
     }
 }
 
 // MARK: task
 extension SymbolResolverTests {
     @Test
-    func resolveTask() throws {
+    func asyncTaskFunction() throws {
         let sourceFile = SourceFileSyntax("""
         func taskFunction<T, E: Error>(
             with task: Task<T, E>
@@ -46,11 +46,11 @@ extension SymbolResolverTests {
             let _ = await task.result
         }
         """)
-        var test = SymbolResolver()
-        try test.resolve(module: module, sourceFile: sourceFile)
-        try #require(test.symbols.count == 1)
+        var indexer = SymbolResolver()
+        try indexer.index(module: module, sourceFile: sourceFile)
+        try #require(indexer.symbols.count == 1)
 
-        let symbol = test.symbols.first!
+        let symbol = indexer.symbols.first!
         #expect(symbol.key == "\(module)::taskFunction(with:) async")
 
         try #require(symbol.value.parameters.count == 1)
@@ -61,13 +61,11 @@ extension SymbolResolverTests {
     }
 }
 
+// MARK: struct
 extension SymbolResolverTests {
     @Test
-    func bruh() throws {
+    func structDecl() throws {
         let sourceFile = SourceFileSyntax("""
-        func globalFunction() {}
-        let globalVariable = 0
-
         struct Hoopla: ~Copyable {
             let _array1:UniqueArray<Int>
             let _array2:[5 of Bool]
@@ -100,7 +98,30 @@ extension SymbolResolverTests {
                 return Bool.random()
             }()
         }
+        """)
+        var indexer = SymbolResolver()
+        try indexer.index(module: module, sourceFile: sourceFile)
+        try #require(indexer.symbols.count == 11)
 
+        #expect(indexer.symbols["\(module)::Hoopla.hooplaStaticFunction() -> String"] != nil)
+        #expect(indexer.symbols["\(module)::Hoopla (value)._array1"] != nil)
+        #expect(indexer.symbols["\(module)::Hoopla (value)._array2"] != nil)
+        #expect(indexer.symbols["\(module)::Hoopla (value)._array3"] != nil)
+        #expect(indexer.symbols["\(module)::Hoopla.init(one:,two:)"] != nil)
+        #expect(indexer.symbols["\(module)::Hoopla.init(three:,four:,five:)"] != nil)
+        #expect(indexer.symbols["\(module)::Hoopla.init?(random:)"] != nil)
+        #expect(indexer.symbols["\(module)::Hoopla (value).hooplaFunction() -> Bool"] != nil)
+        #expect(indexer.symbols["\(module)::Hoopla (value).hooplaFunction() -> Int"] != nil)
+        #expect(indexer.symbols["\(module)::Hoopla (value).hooplaFunctionWithGenerics(one:,two:,three:)"] != nil)
+        #expect(indexer.symbols["\(module)::Hoopla (value).hooplaLazyComputedProperty"] != nil)
+    }
+}
+
+// MARK: class
+extension SymbolResolverTests {
+    @Test
+    func classDecl() throws {
+        let sourceFile = SourceFileSyntax("""
         class Critter {
             static func critterStaticFunction() {}
 
@@ -108,7 +129,22 @@ extension SymbolResolverTests {
 
             func critterFunction() {}
         }
+        """)
+        var indexer = SymbolResolver()
+        try indexer.index(module: module, sourceFile: sourceFile)
+        try #require(indexer.symbols.count == 3)
 
+        #expect(indexer.symbols["\(module)::Critter.critterStaticFunction()"] != nil)
+        #expect(indexer.symbols["\(module)::Critter.init()"] != nil)
+        #expect(indexer.symbols["\(module)::Critter (value).critterFunction()"] != nil)
+    }
+}
+
+// MARK: extension
+extension SymbolResolverTests {
+    @Test
+    func extensionDecl() throws {
+        let sourceFile = SourceFileSyntax("""
         extension Hoopla {
             struct Doopla {
                 init() {}
@@ -118,10 +154,27 @@ extension SymbolResolverTests {
             func hooplaExtensionFunction(_ rly: Bool) {}
         }
         """)
-        var test = SymbolResolver()
-        try test.resolve(module: "AnalyzerTests", sourceFile: sourceFile)
-        for (symbolId, symbol) in test.symbols {
-            print("\(symbolId)=\(symbol)")
-        }
+        var indexer = SymbolResolver()
+        try indexer.index(module: module, sourceFile: sourceFile)
+        try #require(indexer.symbols.count == 3)
+
+        #expect(indexer.symbols["\(module)::Hoopla.Doopla.init()"] != nil)
+        #expect(indexer.symbols["\(module)::Hoopla.Doopla (value).hooplaDooplaFunction()"] != nil)
+        #expect(indexer.symbols["\(module)::Hoopla (value).hooplaExtensionFunction(_:)"] != nil)
+    }
+}
+
+// MARK: global variable
+extension SymbolResolverTests {
+    @Test
+    func globalVariable() throws {
+        let sourceFile = SourceFileSyntax("""
+        let globalVariable = 0
+        """)
+        var indexer = SymbolResolver()
+        try indexer.index(module: module, sourceFile: sourceFile)
+        try #require(indexer.symbols.count == 1)
+
+        #expect(indexer.symbols["\(module)::globalVariable"] != nil)
     }
 }

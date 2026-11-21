@@ -19,7 +19,7 @@ extension ComplexSymbol {
         for t in typeScope {
             string += "\(t)."
         }
-        return "\(string)"
+        return string
     }
 }
 

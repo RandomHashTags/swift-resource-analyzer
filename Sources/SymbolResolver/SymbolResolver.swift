@@ -2,15 +2,15 @@
 import SwiftSyntax
 
 public struct SymbolResolver: Sendable {
-    public internal(set) var symbols = [String:ComplexSymbol]()
+    package internal(set) var symbols = [String:ComplexSymbol]()
 
     public init() {
     }
 }
 
-// MARK: resolve
+// MARK: index
 extension SymbolResolver {
-    public mutating func resolve(
+    public mutating func index(
         module: String,
         sourceFile: SourceFileSyntax
     ) throws(ResolveError) {
@@ -23,20 +23,26 @@ extension SymbolResolver {
                 break
             }
             for symbol in symbols {
-                try record(module: module, symbol: symbol)
+                try index(module: module, symbol: symbol)
             }
         }
     }
 }
 
-// MARK: record
 extension SymbolResolver {
-    private mutating func record(
+    private mutating func index(
         module: String,
         symbol: ComplexSymbol
     ) throws(ResolveError) {
         let symbolId = symbol.id()
         guard symbols[symbolId] == nil else { throw .symbolAlreadyExists(symbol: symbolId) }
         symbols[symbolId] = symbol
+    }
+}
+
+// MARK: lookup
+extension SymbolResolver {
+    public func lookup(symbol: String) -> ComplexSymbol? {
+        return symbols[symbol]
     }
 }
