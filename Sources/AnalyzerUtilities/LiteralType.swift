@@ -92,6 +92,12 @@ public enum LiteralType: Sendable, Hashable {
     indirect case optional(Self)
     indirect case parameterPack(Self)
     indirect case tuple([Self])
+    indirect case function(
+        parameters: [Self],
+        isAsync: Bool,
+        throwsType: Self?,
+        returns: Self
+    )
 
     indirect case suppressed(Self)
     indirect case borrowing(Self)

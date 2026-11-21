@@ -83,6 +83,17 @@ extension TypeSyntax {
             default:
                 fatalError("unsupported: \(inlineArrayType.debugDescription)")
             }
+        } else if let function = self.as(FunctionTypeSyntax.self) {
+            var parameters = [LiteralType]()
+            for parameter in function.parameters {
+                parameters.append(parameter.type.literalType(generics: generics))
+            }
+            literal = .function(
+                parameters: parameters,
+                isAsync: function.effectSpecifiers?.asyncSpecifier != nil,
+                throwsType: function.effectSpecifiers?.throwsClause?.type?.literalType(generics: generics),
+                returns: function.returnClause.type.literalType(generics: generics)
+            )
         } else {
             fatalError("unsupported: \(debugDescription)")
         }

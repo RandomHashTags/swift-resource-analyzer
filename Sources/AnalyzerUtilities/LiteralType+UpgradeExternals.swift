@@ -18,6 +18,13 @@ extension LiteralType {
                 array[i].upgradeExternalsToGenericsIfPossible(generics: generics)
             }
             self = .tuple(array)
+        case .function(var parameters, let isAsync, var throwsType, var returns):
+            for i in parameters.indices {
+                parameters[i].upgradeExternalsToGenericsIfPossible(generics: generics)
+            }
+            throwsType?.upgradeExternalsToGenericsIfPossible(generics: generics)
+            returns.upgradeExternalsToGenericsIfPossible(generics: generics)
+            self = .function(parameters: parameters, isAsync: isAsync, throwsType: throwsType, returns: returns)
 
         case .borrowing(var literal):
             literal.upgradeExternalsToGenericsIfPossible(generics: generics)

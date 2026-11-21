@@ -11,6 +11,10 @@ private func parse(
 ) -> LiteralType {
     if input.last == "?" {
         return parse(input[input.startIndex..<input.index(before: input.endIndex)])
+    } else if input.hasPrefix("Swift.") {
+        return parse(input[input.index(input.startIndex, offsetBy: 6)...])
+    } else if input.hasPrefix("Swift::") {
+        return parse(input[input.index(input.startIndex, offsetBy: 7)...])
     }
     return parseStandardLibraryNoGenerics(input) ?? parseStandardLibraryWithGenerics(input) ?? .external(String(input))
 }
