@@ -250,12 +250,13 @@ extension SymbolResolverTests {
     @Test
     func closure() throws {
         let sourceFile = SourceFileSyntax("""
-        func functionWithClosure1(_ closure: (inout Swift.Int, borrowing Swift::Int) throws -> Void) {}
-        func functionWithClosure2(_ closure: (inout Int, borrowing Int) throws(ImaginaryError) -> Result<Bool, Never>) {}
+        func functionWithClosure1(_ closure: (inout Swift.Int, borrowing Swift::Int) -> Void) {}
+        func functionWithClosure2(_ closure: (inout Swift.Int, borrowing Swift::Int) throws -> Void) {}
+        func functionWithClosure3(_ closure: (inout Int, borrowing Int) throws(ImaginaryError) -> Result<Bool, Never>) {}
         """)
         var indexer = SymbolResolver()
         try indexer.index(module: module, sourceFile: sourceFile)
-        try #require(indexer.symbols.count == 2)
+        try #require(indexer.symbols.count == 3)
 
         #expect(indexer.symbols["\(module)::functionWithClosure1(_:)"] != nil)
         #expect(indexer.symbols["\(module)::functionWithClosure1(_:)"]?.parameters[0].type == .function(
@@ -270,6 +271,17 @@ extension SymbolResolverTests {
 
         #expect(indexer.symbols["\(module)::functionWithClosure2(_:)"] != nil)
         #expect(indexer.symbols["\(module)::functionWithClosure2(_:)"]?.parameters[0].type == .function(
+            parameters: [
+                .inout(.int),
+                .borrowing(.int)
+            ],
+            isAsync: false,
+            throwsType: .existential(.error),
+            returns: .void
+        ))
+
+        #expect(indexer.symbols["\(module)::functionWithClosure3(_:)"] != nil)
+        #expect(indexer.symbols["\(module)::functionWithClosure3(_:)"]?.parameters[0].type == .function(
             parameters: [
                 .inout(.int),
                 .borrowing(.int)

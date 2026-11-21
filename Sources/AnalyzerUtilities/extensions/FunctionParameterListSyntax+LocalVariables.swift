@@ -88,10 +88,14 @@ extension TypeSyntax {
             for parameter in function.parameters {
                 parameters.append(parameter.type.literalType(generics: generics))
             }
+            var throwsType:LiteralType? = nil
+            if let throwsClause = function.effectSpecifiers?.throwsClause {
+                throwsType = throwsClause.type?.literalType(generics: generics) ?? .existential(.error)
+            }
             literal = .function(
                 parameters: parameters,
                 isAsync: function.effectSpecifiers?.asyncSpecifier != nil,
-                throwsType: function.effectSpecifiers?.throwsClause?.type?.literalType(generics: generics),
+                throwsType: throwsType,
                 returns: function.returnClause.type.literalType(generics: generics)
             )
         } else {
