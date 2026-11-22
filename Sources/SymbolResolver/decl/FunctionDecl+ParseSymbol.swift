@@ -5,15 +5,17 @@ import SwiftSyntax
 extension FunctionDeclSyntax {
     func parseSymbol(
         module: String,
-        typeScope: [String]
+        typeScope: [String],
+        generics: Set<LiteralGenericParameter>
     ) -> ComplexSymbol {
         let argumentsId = self.signature.parameterClause.parameters.map({
             "\($0.firstName.text):"
         }).joined(separator: ",")
-        let generics = parseLiteralGenericParameters(
+        var generics = generics
+        generics.formUnion(parseLiteralGenericParameters(
             parameterClause: genericParameterClause,
             whereClause: genericWhereClause
-        )
+        ))
 
         let asyncSignature:String
         if self.signature.effectSpecifiers?.asyncSpecifier != nil {

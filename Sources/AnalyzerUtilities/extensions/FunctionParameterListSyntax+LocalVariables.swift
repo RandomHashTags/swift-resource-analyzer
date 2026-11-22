@@ -1,6 +1,7 @@
 
 import SwiftSyntax
 
+// MARK: FunctionParameterList
 extension FunctionParameterListSyntax {
     package func toLocalVariables(
         generics: Set<LiteralGenericParameter>
@@ -14,6 +15,26 @@ extension FunctionParameterListSyntax {
             if parameter.ellipsis != nil {
                 parameterTypeLiteral = .variadicParameters(parameterTypeLiteral)
             }
+            array.append(.init(
+                name: parameterName,
+                type: parameterTypeLiteral
+            ))
+        }
+        return array
+    }
+}
+
+// MARK: EnumCaseParameterList
+extension EnumCaseParameterListSyntax {
+    package func toLocalVariables(
+        generics: Set<LiteralGenericParameter>
+    ) -> [LocalVariable] {
+        var array = [LocalVariable]()
+        array.reserveCapacity(count)
+
+        for parameter in self {
+            let parameterName = parameter.secondName?.text ?? parameter.firstName?.text ?? ""
+            let parameterTypeLiteral = parameter.type.literalType(generics: generics)
             array.append(.init(
                 name: parameterName,
                 type: parameterTypeLiteral

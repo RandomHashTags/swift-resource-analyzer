@@ -130,13 +130,15 @@ extension SymbolResolverTests {
             case wednesday(isHumpDay: Bool)
             case thursday, friday, saturday
 
+            indirect case recursive(Self)
+
             func enumFunction1() {}
             static func enumStaticFunction1() {}
         }
         """)
         var indexer = SymbolResolver()
         try indexer.index(module: module, sourceFile: sourceFile)
-        try #require(indexer.symbols.count == 10)
+        try #require(indexer.symbols.count == 11)
 
         #expect(indexer.symbols["\(module)::DayOfWeek"] != nil)
         #expect(indexer.symbols["\(module)::DayOfWeek (value).enumFunction1()"] != nil)
@@ -144,10 +146,12 @@ extension SymbolResolverTests {
         #expect(indexer.symbols["\(module)::DayOfWeek.sunday"] != nil)
         #expect(indexer.symbols["\(module)::DayOfWeek.monday"] != nil)
         #expect(indexer.symbols["\(module)::DayOfWeek.tuesday"] != nil)
-        #expect(indexer.symbols["\(module)::DayOfWeek.wednesday(isHumpDay:)"] != nil)
+        try #require(indexer.symbols["\(module)::DayOfWeek.wednesday(isHumpDay:)"]?.parameters.count == 1)
         #expect(indexer.symbols["\(module)::DayOfWeek.thursday"] != nil)
         #expect(indexer.symbols["\(module)::DayOfWeek.friday"] != nil)
         #expect(indexer.symbols["\(module)::DayOfWeek.saturday"] != nil)
+        try #require(indexer.symbols["\(module)::DayOfWeek.recursive(_:)"]?.parameters.count == 1)
+        #expect(indexer.symbols["\(module)::DayOfWeek.recursive(_:)"]?.parameters[0].type == .external("Self"))
     }
 }
 

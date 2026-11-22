@@ -1,10 +1,12 @@
 
+import AnalyzerUtilities
 import SwiftSyntax
 
 extension VariableDeclSyntax {
     func parseSymbol(
         module: String,
-        typeScope: [String]
+        typeScope: [String],
+        generics: Set<LiteralGenericParameter>
     ) -> ComplexSymbol {
         var variableName = ""
         for binding in bindings {
