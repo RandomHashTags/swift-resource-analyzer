@@ -348,3 +348,22 @@ extension SymbolResolverTests {
         #expect(indexer.symbols["\(module)::say9ThreeTimes(_:)"]?.parameters[0].type == .variadicParameters(.uint8))
     }
 }
+
+// MARK: typealiases
+extension SymbolResolverTests {
+    @Test
+    func typealiases() throws {
+        let sourceFile = SourceFileSyntax("""
+        typealias Integer = Int
+        typealias Integer2 = Integer
+        typealias IntegerArray = Collection<Int>
+        """)
+        var indexer = SymbolResolver()
+        try indexer.index(module: module, sourceFile: sourceFile)
+        try #require(indexer.symbols.count == 3)
+
+        #expect(indexer.symbols["\(module)::Integer"] != nil)
+        #expect(indexer.symbols["\(module)::Integer2"] != nil)
+        #expect(indexer.symbols["\(module)::IntegerArray"] != nil)
+    }
+}
