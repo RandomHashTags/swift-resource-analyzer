@@ -4,6 +4,7 @@ import SwiftSyntax
 // MARK: FunctionParameterList
 extension FunctionParameterListSyntax {
     package func toLocalVariables(
+        selfType: String?,
         generics: Set<LiteralGenericParameter>
     ) -> [LocalVariable] {
         var array = [LocalVariable]()
@@ -11,7 +12,7 @@ extension FunctionParameterListSyntax {
 
         for parameter in self {
             let parameterName = parameter.secondName?.text ?? parameter.firstName.text
-            var parameterTypeLiteral = parameter.type.literalType(generics: generics)
+            var parameterTypeLiteral = parameter.type.literalType(selfType: selfType, generics: generics)
             if parameter.ellipsis != nil {
                 parameterTypeLiteral = .variadicParameters(parameterTypeLiteral)
             }
@@ -27,6 +28,7 @@ extension FunctionParameterListSyntax {
 // MARK: EnumCaseParameterList
 extension EnumCaseParameterListSyntax {
     package func toLocalVariables(
+        selfType: String?,
         generics: Set<LiteralGenericParameter>
     ) -> [LocalVariable] {
         var array = [LocalVariable]()
@@ -34,7 +36,7 @@ extension EnumCaseParameterListSyntax {
 
         for parameter in self {
             let parameterName = parameter.secondName?.text ?? parameter.firstName?.text ?? ""
-            let parameterTypeLiteral = parameter.type.literalType(generics: generics)
+            let parameterTypeLiteral = parameter.type.literalType(selfType: selfType, generics: generics)
             array.append(.init(
                 name: parameterName,
                 type: parameterTypeLiteral
@@ -47,6 +49,7 @@ extension EnumCaseParameterListSyntax {
 // MARK: Type
 extension TypeSyntax {
     func literalType(
+        selfType: String?,
         generics: Set<LiteralGenericParameter>
     ) -> LiteralType {
         var literal:LiteralType
@@ -67,30 +70,30 @@ extension TypeSyntax {
         } else if let attributed = self.as(AttributedTypeSyntax.self) {
             literal = attributed.literalType(generics: generics)
         } else if let suppressed = self.as(SuppressedTypeSyntax.self) {
-            let suppressedLiteral = suppressed.type.literalType(generics: generics)
+            let suppressedLiteral = suppressed.type.literalType(selfType: selfType, generics: generics)
             literal = .suppressed(suppressedLiteral)
         } else if let composition = self.as(CompositionTypeSyntax.self) {
             var literals = [LiteralType]()
             for e in composition.elements {
-                literals.append(e.type.literalType(generics: generics))
+                literals.append(e.type.literalType(selfType: selfType, generics: generics))
             }
             literal = .composition(literals)
         } else if let tupleType = self.as(TupleTypeSyntax.self) {
             var tupleLiterals = [LiteralType]()
             for element in tupleType.elements {
-                tupleLiterals.append(element.type.literalType(generics: generics))
+                tupleLiterals.append(element.type.literalType(selfType: selfType, generics: generics))
             }
             literal = .tuple(tupleLiterals)
         } else if let packExpansionType = self.as(PackExpansionTypeSyntax.self) {
             if let packElement = packExpansionType.repetitionPattern.as(PackElementTypeSyntax.self) {
-                literal = .parameterPack(packElement.pack.literalType(generics: generics))
+                literal = .parameterPack(packElement.pack.literalType(selfType: selfType, generics: generics))
             } else {
                 fatalError("unsupported: \(packExpansionType.debugDescription)")
             }
         } else if let inlineArrayType = self.as(InlineArrayTypeSyntax.self) {
             switch inlineArrayType.element.argument {
             case .type(let type):
-                literal = type.literalType(generics: generics)
+                literal = type.literalType(selfType: selfType, generics: generics)
             default:
                 fatalError("unsupported: \(inlineArrayType.debugDescription)")
             }
@@ -111,22 +114,22 @@ extension TypeSyntax {
         } else if let function = self.as(FunctionTypeSyntax.self) {
             var parameters = [LiteralType]()
             for parameter in function.parameters {
-                parameters.append(parameter.type.literalType(generics: generics))
+                parameters.append(parameter.type.literalType(selfType: selfType, generics: generics))
             }
             var throwsType:LiteralType? = nil
             if let throwsClause = function.effectSpecifiers?.throwsClause {
-                throwsType = throwsClause.type?.literalType(generics: generics) ?? .existential(.error)
+                throwsType = throwsClause.type?.literalType(selfType: selfType, generics: generics) ?? .existential(.error)
             }
             literal = .function(
                 parameters: parameters,
                 isAsync: function.effectSpecifiers?.asyncSpecifier != nil,
                 throwsType: throwsType,
-                returns: function.returnClause.type.literalType(generics: generics)
+                returns: function.returnClause.type.literalType(selfType: selfType, generics: generics)
             )
         } else {
             fatalError("unsupported: \(debugDescription)")
         }
-        literal.upgradeExternalsToGenericsIfPossible(generics: generics)
+        literal.upgradeExternals(selfType: selfType, generics: generics)
         return literal
     }
 }

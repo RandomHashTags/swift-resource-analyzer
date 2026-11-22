@@ -18,7 +18,12 @@ extension SymbolResolver {
             var symbols = [ComplexSymbol]()
             switch stmt.item {
             case .decl(let decl):
-                symbols = decl.parseSymbols(module: module, typeScope: [], generics: [])
+                symbols = decl.parseSymbols(
+                    module: module,
+                    typeScope: .init(),
+                    generics: []
+                )
+
             default:
                 break
             }

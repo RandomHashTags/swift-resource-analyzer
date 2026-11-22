@@ -5,14 +5,16 @@ import SwiftSyntax
 extension FunctionDeclSyntax {
     func parseSymbol(
         module: String,
-        typeScope: [String],
+        typeScope: ComplexSymbolTypeScope,
         generics: Set<LiteralGenericParameter>
     ) -> ComplexSymbol {
+        let selfType = typeScope.id()
         let argumentsId = self.signature.parameterClause.parameters.map({
             "\($0.firstName.text):"
         }).joined(separator: ",")
         var generics = generics
         generics.formUnion(parseLiteralGenericParameters(
+            selfType: selfType,
             parameterClause: genericParameterClause,
             whereClause: genericWhereClause
         ))
@@ -41,7 +43,7 @@ extension FunctionDeclSyntax {
             typeScope: newTypeScope,
             name: "\(name.text)(\(argumentsId))\(asyncSignature)\(returnSignature)",
             genericParameters: nil,
-            parameters: signature.parameterClause.parameters.toLocalVariables(generics: generics),
+            parameters: signature.parameterClause.parameters.toLocalVariables(selfType: selfType, generics: generics),
             syntax: Syntax(self)
         )
     }

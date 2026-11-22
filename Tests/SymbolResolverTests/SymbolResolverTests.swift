@@ -151,7 +151,7 @@ extension SymbolResolverTests {
         #expect(indexer.symbols["\(module)::DayOfWeek.friday"] != nil)
         #expect(indexer.symbols["\(module)::DayOfWeek.saturday"] != nil)
         try #require(indexer.symbols["\(module)::DayOfWeek.recursive(_:)"]?.parameters.count == 1)
-        #expect(indexer.symbols["\(module)::DayOfWeek.recursive(_:)"]?.parameters[0].type == .external("Self"))
+        #expect(indexer.symbols["\(module)::DayOfWeek.recursive(_:)"]?.parameters[0].type == .external("DayOfWeek"))
     }
 }
 

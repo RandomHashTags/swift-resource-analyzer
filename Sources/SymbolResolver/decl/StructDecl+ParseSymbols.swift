@@ -5,7 +5,7 @@ import SwiftSyntax
 extension StructDeclSyntax {
     func parseSymbols(
         module: String,
-        typeScope: [String],
+        typeScope: ComplexSymbolTypeScope,
         generics: Set<LiteralGenericParameter>
     ) -> [ComplexSymbol] {
         var symbols = [ComplexSymbol]()

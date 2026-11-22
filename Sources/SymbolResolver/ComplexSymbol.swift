@@ -4,7 +4,7 @@ import SwiftSyntax
 
 public struct ComplexSymbol: Sendable {
     public let module:String
-    public let typeScope:[String]
+    public let typeScope:ComplexSymbolTypeScope
     public let name:String
     public let genericParameters:[String]?
     public let parameters:[LocalVariable]
@@ -16,19 +16,8 @@ public struct ComplexSymbol: Sendable {
 extension ComplexSymbol {
     private func moduleTypeScope() -> String {
         var string = "\(module)::"
-        for t in typeScope {
-            string += "\(t)."
-        }
-        return string
-    }
-}
-
-// MARK: type id
-extension ComplexSymbol {
-    func typeId() -> String {
-        var string = moduleTypeScope()
-        if !typeScope.isEmpty {
-            string.removeLast()
+        if let typeId = typeScope.id() {
+            string += typeId + "."
         }
         return string
     }

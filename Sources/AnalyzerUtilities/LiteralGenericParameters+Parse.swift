@@ -2,6 +2,7 @@
 import SwiftSyntax
 
 package func parseLiteralGenericParameters(
+    selfType: String?,
     generics: Set<LiteralGenericParameter> = [],
     parameterClause: GenericParameterClauseSyntax?,
     whereClause: GenericWhereClauseSyntax?
@@ -11,7 +12,10 @@ package func parseLiteralGenericParameters(
         for parameter in parameterClause.parameters {
             var conformances = Set<LiteralType>()
             if let inheritedType = parameter.inheritedType {
-                let inheritedLiteral = inheritedType.literalType(generics: generics)
+                let inheritedLiteral = inheritedType.literalType(
+                    selfType: selfType,
+                    generics: generics
+                )
                 if case let .composition(types) = inheritedLiteral {
                     conformances.formUnion(types)
                 } else {
@@ -36,7 +40,10 @@ package func parseLiteralGenericParameters(
                 guard parameters[parameterName] != nil else {
                     fatalError("generic parameter \(parameterName) not found for conformance")
                 }
-                let conformanceLiteral = conformance.rightType.literalType(generics: generics)
+                let conformanceLiteral = conformance.rightType.literalType(
+                    selfType: selfType,
+                    generics: generics
+                )
                 parameters[parameterName]!.conformances.insert(conformanceLiteral)
             default:
                 fatalError("unsupported: \(requirement.debugDescription)")

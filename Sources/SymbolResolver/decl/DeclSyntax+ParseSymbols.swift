@@ -5,7 +5,7 @@ import SwiftSyntax
 extension DeclSyntax {
     func parseSymbols(
         module: String,
-        typeScope: [String],
+        typeScope: ComplexSymbolTypeScope,
         generics: Set<LiteralGenericParameter>
     ) -> [ComplexSymbol] {
         switch kind {
