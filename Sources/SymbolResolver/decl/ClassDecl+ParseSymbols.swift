@@ -7,6 +7,15 @@ extension ClassDeclSyntax {
         typeScope: [String]
     ) -> [ComplexSymbol] {
         var symbols = [ComplexSymbol]()
+        symbols.append(.init(
+            module: module,
+            typeScope: typeScope,
+            name: name.text,
+            genericParameters: nil,
+            parameters: [],
+            syntax: Syntax(self)
+        ))
+
         var newTypeScope = typeScope
         newTypeScope.append(name.text)
         for member in memberBlock.members {

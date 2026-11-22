@@ -7,6 +7,10 @@ extension DeclSyntax {
         typeScope: [String]
     ) -> [ComplexSymbol] {
         switch kind {
+        case .enumDecl:
+            return self.as(EnumDeclSyntax.self)!.parseSymbols(module: module, typeScope: typeScope)
+        case .enumCaseDecl:
+            return self.as(EnumCaseDeclSyntax.self)!.parseSymbols(module: module, typeScope: typeScope)
         case .structDecl:
             return self.as(StructDeclSyntax.self)!.parseSymbols(module: module, typeScope: typeScope)
         case .classDecl:
@@ -20,7 +24,7 @@ extension DeclSyntax {
         case .initializerDecl:
             return [self.as(InitializerDeclSyntax.self)!.parseSymbol(module: module, typeScope: typeScope)]
         default:
-            fatalError("unsupported: \(trimmedDescription)")
+            fatalError("unsupported: \(debugDescription)")
         }
     }
 }

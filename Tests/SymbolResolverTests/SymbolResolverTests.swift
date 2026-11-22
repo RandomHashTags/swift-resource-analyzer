@@ -101,8 +101,9 @@ extension SymbolResolverTests {
         """)
         var indexer = SymbolResolver()
         try indexer.index(module: module, sourceFile: sourceFile)
-        try #require(indexer.symbols.count == 11)
+        try #require(indexer.symbols.count == 12)
 
+        #expect(indexer.symbols["\(module)::Hoopla"] != nil)
         #expect(indexer.symbols["\(module)::Hoopla.hooplaStaticFunction() -> String"] != nil)
         #expect(indexer.symbols["\(module)::Hoopla (value)._array1"] != nil)
         #expect(indexer.symbols["\(module)::Hoopla (value)._array2"] != nil)
@@ -114,6 +115,39 @@ extension SymbolResolverTests {
         #expect(indexer.symbols["\(module)::Hoopla (value).hooplaFunction() -> Int"] != nil)
         #expect(indexer.symbols["\(module)::Hoopla (value).hooplaFunctionWithGenerics(one:,two:,three:)"] != nil)
         #expect(indexer.symbols["\(module)::Hoopla (value).hooplaLazyComputedProperty"] != nil)
+    }
+}
+
+// MARK: enum
+extension SymbolResolverTests {
+    @Test
+    func enumDecl() throws {
+        let sourceFile = SourceFileSyntax("""
+        enum DayOfWeek: Sendable {
+            case sunday
+            case monday
+            case tuesday
+            case wednesday(isHumpDay: Bool)
+            case thursday, friday, saturday
+
+            func enumFunction1() {}
+            static func enumStaticFunction1() {}
+        }
+        """)
+        var indexer = SymbolResolver()
+        try indexer.index(module: module, sourceFile: sourceFile)
+        try #require(indexer.symbols.count == 10)
+
+        #expect(indexer.symbols["\(module)::DayOfWeek"] != nil)
+        #expect(indexer.symbols["\(module)::DayOfWeek (value).enumFunction1()"] != nil)
+        #expect(indexer.symbols["\(module)::DayOfWeek.enumStaticFunction1()"] != nil)
+        #expect(indexer.symbols["\(module)::DayOfWeek.sunday"] != nil)
+        #expect(indexer.symbols["\(module)::DayOfWeek.monday"] != nil)
+        #expect(indexer.symbols["\(module)::DayOfWeek.tuesday"] != nil)
+        #expect(indexer.symbols["\(module)::DayOfWeek.wednesday(isHumpDay:)"] != nil)
+        #expect(indexer.symbols["\(module)::DayOfWeek.thursday"] != nil)
+        #expect(indexer.symbols["\(module)::DayOfWeek.friday"] != nil)
+        #expect(indexer.symbols["\(module)::DayOfWeek.saturday"] != nil)
     }
 }
 
@@ -132,8 +166,9 @@ extension SymbolResolverTests {
         """)
         var indexer = SymbolResolver()
         try indexer.index(module: module, sourceFile: sourceFile)
-        try #require(indexer.symbols.count == 3)
+        try #require(indexer.symbols.count == 4)
 
+        #expect(indexer.symbols["\(module)::Critter"] != nil)
         #expect(indexer.symbols["\(module)::Critter.critterStaticFunction()"] != nil)
         #expect(indexer.symbols["\(module)::Critter.init()"] != nil)
         #expect(indexer.symbols["\(module)::Critter (value).critterFunction()"] != nil)
@@ -156,8 +191,9 @@ extension SymbolResolverTests {
         """)
         var indexer = SymbolResolver()
         try indexer.index(module: module, sourceFile: sourceFile)
-        try #require(indexer.symbols.count == 3)
+        try #require(indexer.symbols.count == 4)
 
+        #expect(indexer.symbols["\(module)::Hoopla.Doopla"] != nil)
         #expect(indexer.symbols["\(module)::Hoopla.Doopla.init()"] != nil)
         #expect(indexer.symbols["\(module)::Hoopla.Doopla (value).hooplaDooplaFunction()"] != nil)
         #expect(indexer.symbols["\(module)::Hoopla (value).hooplaExtensionFunction(_:)"] != nil)
