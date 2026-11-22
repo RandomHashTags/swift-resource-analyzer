@@ -376,15 +376,27 @@ extension SymbolResolverTests {
         protocol AbstractSet: Sendable, ~Copyable {
             associatedtype Element:Sendable & ~Copyable
 
+            static var isNoncopyable: String { get }
+
+            init(minimumCapacity: Int)
+
+            var isEmpty: Bool { get }
+
             func filter(where condition: (borrowing Element) -> Bool) -> UniqueArray<Element>
+
+            mutating func removeAll(where condition: (borrowing Element) -> Bool)
         }
         """)
         var indexer = SymbolResolver()
         try indexer.index(module: module, sourceFile: sourceFile)
-        try #require(indexer.symbols.count == 3)
+        try #require(indexer.symbols.count == 7)
 
         #expect(indexer.symbols["\(module)::AbstractSet"] != nil)
         #expect(indexer.symbols["\(module)::AbstractSet.Element"] != nil)
+        #expect(indexer.symbols["\(module)::AbstractSet.init(minimumCapacity:)"] != nil)
+        #expect(indexer.symbols["\(module)::AbstractSet.isNoncopyable"] != nil)
+        #expect(indexer.symbols["\(module)::AbstractSet (value).isEmpty"] != nil)
         #expect(indexer.symbols["\(module)::AbstractSet (value).filter(where:) -> UniqueArray<Element>"] != nil)
+        #expect(indexer.symbols["\(module)::AbstractSet (value).removeAll(where:)"] != nil)
     }
 }
