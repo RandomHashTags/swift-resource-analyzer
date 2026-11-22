@@ -292,3 +292,19 @@ extension SymbolResolverTests {
         ))
     }
 }
+
+// MARK: variadic parameters
+extension SymbolResolverTests {
+    @Test
+    func variadicParameters() throws {
+        let sourceFile = SourceFileSyntax("""
+        func say9ThreeTimes(_ numbers: UInt8...) {
+        }
+        """)
+        var indexer = SymbolResolver()
+        try indexer.index(module: module, sourceFile: sourceFile)
+        try #require(indexer.symbols.count == 1)
+
+        #expect(indexer.symbols["\(module)::say9ThreeTimes(_:)"]?.parameters[0].type == .variadicParameters(.uint8))
+    }
+}

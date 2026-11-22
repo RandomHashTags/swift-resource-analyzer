@@ -13,6 +13,9 @@ extension LiteralType {
         case .parameterPack(var literal):
             literal.upgradeExternalsToGenericsIfPossible(generics: generics)
             self = .parameterPack(literal)
+        case .variadicParameters(var literal):
+            literal.upgradeExternalsToGenericsIfPossible(generics: generics)
+            self = .variadicParameters(literal)
         case .tuple(var array):
             for i in array.indices {
                 array[i].upgradeExternalsToGenericsIfPossible(generics: generics)

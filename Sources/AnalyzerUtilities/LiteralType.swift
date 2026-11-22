@@ -91,6 +91,7 @@ public enum LiteralType: Sendable, Hashable {
     indirect case opaque(Self)
     indirect case optional(Self)
     indirect case parameterPack(Self)
+    indirect case variadicParameters(Self)
     indirect case tuple([Self])
     indirect case function(
         parameters: [Self],

@@ -10,9 +10,13 @@ extension FunctionParameterListSyntax {
 
         for parameter in self {
             let parameterName = parameter.secondName?.text ?? parameter.firstName.text
+            var parameterTypeLiteral = parameter.type.literalType(generics: generics)
+            if parameter.ellipsis != nil {
+                parameterTypeLiteral = .variadicParameters(parameterTypeLiteral)
+            }
             array.append(.init(
                 name: parameterName,
-                type: parameter.type.literalType(generics: generics)
+                type: parameterTypeLiteral
             ))
         }
         return array
