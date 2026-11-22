@@ -367,3 +367,24 @@ extension SymbolResolverTests {
         #expect(indexer.symbols["\(module)::IntegerArray"] != nil)
     }
 }
+
+// MARK: protocol
+extension SymbolResolverTests {
+    @Test
+    func protocolDecl() throws {
+        let sourceFile = SourceFileSyntax("""
+        protocol AbstractSet: Sendable, ~Copyable {
+            associatedtype Element:Sendable & ~Copyable
+
+            func filter(where condition: (borrowing Element) -> Bool) -> UniqueArray<Element>
+        }
+        """)
+        var indexer = SymbolResolver()
+        try indexer.index(module: module, sourceFile: sourceFile)
+        try #require(indexer.symbols.count == 3)
+
+        #expect(indexer.symbols["\(module)::AbstractSet"] != nil)
+        #expect(indexer.symbols["\(module)::AbstractSet.Element"] != nil)
+        #expect(indexer.symbols["\(module)::AbstractSet (value).filter(where:) -> UniqueArray<Element>"] != nil)
+    }
+}

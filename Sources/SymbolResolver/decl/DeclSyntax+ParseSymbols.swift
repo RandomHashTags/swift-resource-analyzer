@@ -27,6 +27,10 @@ extension DeclSyntax {
             return [self.as(InitializerDeclSyntax.self)!.parseSymbol(module: module, typeScope: typeScope, generics: generics)]
         case .typeAliasDecl:
             return [self.as(TypeAliasDeclSyntax.self)!.parseSymbol(module: module, typeScope: typeScope, generics: generics)]
+        case .protocolDecl:
+            return self.as(ProtocolDeclSyntax.self)!.parseSymbols(module: module, typeScope: typeScope, generics: generics)
+        case .associatedTypeDecl:
+            return [self.as(AssociatedTypeDeclSyntax.self)!.parseSymbol(module: module, typeScope: typeScope, generics: generics)]
         default:
             fatalError("unsupported: \(debugDescription)")
         }
