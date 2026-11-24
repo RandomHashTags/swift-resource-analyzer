@@ -1,17 +1,23 @@
 
-import FoundationEssentials
+import AnalyzerUtilities
 import SwiftSyntax
 
 extension FunctionDeclSyntax {
     func _analyzeComplexity(
         analyzer: inout Analyzer,
-        frame: inout CodeBlockFrame
+        frame: inout CodeBlockFrame,
+        selfType: String
     ) {
         var newFrame = frame.subFrame(
             visibility: modifiers.symbolVisibility ?? frame.visibility,
             label: "func decl \(name)'s body"
         )
-        newFrame.localVariables.append(contentsOf: signature.parameterClause.parameters.toLocalVariables())
+        let generics = parseLiteralGenericParameters(
+            selfType: selfType,
+            parameterClause: genericParameterClause,
+            whereClause: genericWhereClause
+        )
+        newFrame.localVariables.append(contentsOf: signature.parameterClause.parameters.toLocalVariables(selfType: selfType, generics: generics))
         if let body {
             if case let .item(parentType, parentItem, parentIsStatic) = frame.scope {
                 newFrame.scope = .item(
