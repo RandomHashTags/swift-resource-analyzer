@@ -3,7 +3,7 @@ import SwiftSyntax
 
 extension ExprSyntaxProtocol {
     func analyzeExprComplexity(
-        analyzer: inout Analyzer,
+        analyzer: inout ComplexityAnalyzer,
         frame: inout CodeBlockFrame
     ) {
         switch kind {

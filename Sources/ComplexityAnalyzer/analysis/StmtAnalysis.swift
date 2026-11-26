@@ -3,7 +3,7 @@ import SwiftSyntax
 
 extension StmtSyntaxProtocol {
     func analyzeStmtComplexity(
-        analyzer: inout Analyzer,
+        analyzer: inout ComplexityAnalyzer,
         frame: inout CodeBlockFrame
     ) {
         switch kind {

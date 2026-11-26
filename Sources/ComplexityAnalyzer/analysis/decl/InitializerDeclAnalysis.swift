@@ -4,7 +4,7 @@ import SwiftSyntax
 
 extension InitializerDeclSyntax {
     func analyzeComplexity(
-        analyzer: inout Analyzer,
+        analyzer: inout ComplexityAnalyzer,
         frame: inout CodeBlockFrame,
         selfType: String
     ) {

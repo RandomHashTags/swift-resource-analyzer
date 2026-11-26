@@ -2,9 +2,9 @@
 import AnalyzerUtilities
 import SwiftSyntax
 
-extension VariableDeclSyntax {
+extension VariableDeclSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
-        analyzer: inout Analyzer,
+        analyzer: inout ComplexityAnalyzer,
         frame: inout CodeBlockFrame
     ) {
         for binding in bindings {

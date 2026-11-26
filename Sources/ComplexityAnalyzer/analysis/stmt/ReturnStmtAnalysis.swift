@@ -1,9 +1,9 @@
 
 import SwiftSyntax
 
-extension ReturnStmtSyntax {
+extension ReturnStmtSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
-        analyzer: inout Analyzer,
+        analyzer: inout ComplexityAnalyzer,
         frame: inout CodeBlockFrame
     ) {
         if let expression {

@@ -13,7 +13,7 @@ struct AnalyzerTests {
 extension AnalyzerTests {
     @Test
     func example() throws {
-        var analyzer = Analyzer()
+        var analyzer = ComplexityAnalyzer()
         let sourceFile = SourceFileSyntax(statements: """
         func simple(a: Int, b: Int) -> Int {
             return (a + b) + thingOne() * Test().thingTwo()
@@ -39,7 +39,7 @@ extension AnalyzerTests {
 extension AnalyzerTests {
     @Test
     func testStruct() {
-        var analyzer = Analyzer()
+        var analyzer = ComplexityAnalyzer()
         let sourceFile = SourceFileSyntax(statements: """
         struct Test: Sendable {
             var _array:UniqueArray<UInt32>
@@ -59,7 +59,7 @@ extension AnalyzerTests {
 extension AnalyzerTests {
     @Test
     func testExtension() {
-        var analyzer = Analyzer()
+        var analyzer = ComplexityAnalyzer()
         let sourceFile = SourceFileSyntax(statements: """
         extension Test {
             public func thingTwo() -> Int {
@@ -78,7 +78,7 @@ extension AnalyzerTests {
 extension AnalyzerTests {
     @Test
     func testDefer() {
-        var analyzer = Analyzer()
+        var analyzer = ComplexityAnalyzer()
         let sourceFile = SourceFileSyntax(statements: """
         func dewieDefer() -> Int {
             var value = 0
@@ -102,7 +102,7 @@ extension AnalyzerTests {
 extension AnalyzerTests {
     @Test
     func testForLoop() {
-        var analyzer = Analyzer()
+        var analyzer = ComplexityAnalyzer()
         let sourceFile = SourceFileSyntax(statements: """
         func thingTwo(one: Int, two: Int, three: [Int]) -> Int {
             var item = 0
@@ -126,7 +126,7 @@ extension AnalyzerTests {
 extension AnalyzerTests {
     @Test
     func testWhileLoop() {
-        var analyzer = Analyzer()
+        var analyzer = ComplexityAnalyzer()
         let sourceFile = SourceFileSyntax(statements: """
         func whileIOughta() -> Int {
             var i = 0
@@ -153,7 +153,7 @@ extension AnalyzerTests {
 extension AnalyzerTests {
     @Test
     func testComments() {
-        var analyzer = Analyzer()
+        var analyzer = ComplexityAnalyzer()
         let sourceFile = SourceFileSyntax(statements: """
         func who() -> Bool {
             var _let = 0

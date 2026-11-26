@@ -3,7 +3,7 @@ import SwiftSyntax
 
 extension DeclSyntaxProtocol {
     func analyzeDeclComplexity(
-        analyzer: inout Analyzer,
+        analyzer: inout ComplexityAnalyzer,
         frame: inout CodeBlockFrame
     ) {
         switch kind {

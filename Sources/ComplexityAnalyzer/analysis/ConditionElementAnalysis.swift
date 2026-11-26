@@ -1,9 +1,9 @@
 
 import SwiftSyntax
 
-extension ConditionElementSyntax {
+extension ConditionElementSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
-        analyzer: inout Analyzer,
+        analyzer: inout ComplexityAnalyzer,
         frame: inout CodeBlockFrame
     ) {
         switch condition {

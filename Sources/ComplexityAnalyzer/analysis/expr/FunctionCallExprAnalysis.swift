@@ -1,10 +1,9 @@
 
-import FoundationEssentials
 import SwiftSyntax
 
-extension FunctionCallExprSyntax {
+extension FunctionCallExprSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
-        analyzer: inout Analyzer,
+        analyzer: inout ComplexityAnalyzer,
         frame: inout CodeBlockFrame
     ) {
         var newFrame = frame.subFrame(

@@ -1,6 +1,6 @@
 
 import FoundationEssentials
 
-package struct Analyzer: Sendable {
+package struct ComplexityAnalyzer: Sendable {
     var frames = [UUID:CodeBlockFrame]()
 }

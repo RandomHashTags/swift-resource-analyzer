@@ -1,10 +1,9 @@
 
-import FoundationEssentials
 import SwiftSyntax
 
-extension IntegerLiteralExprSyntax {
+extension IntegerLiteralExprSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
-        analyzer: inout Analyzer,
+        analyzer: inout ComplexityAnalyzer,
         frame: inout CodeBlockFrame
     ) {
         frame.complexities.append(.init(

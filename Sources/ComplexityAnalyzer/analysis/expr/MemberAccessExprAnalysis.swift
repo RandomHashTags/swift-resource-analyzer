@@ -1,9 +1,9 @@
 
 import SwiftSyntax
 
-extension MemberAccessExprSyntax {
+extension MemberAccessExprSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
-        analyzer: inout Analyzer,
+        analyzer: inout ComplexityAnalyzer,
         frame: inout CodeBlockFrame
     ) {
         var newFrame = frame.subFrame(

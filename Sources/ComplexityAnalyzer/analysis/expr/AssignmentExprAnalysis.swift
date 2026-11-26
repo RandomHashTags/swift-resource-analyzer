@@ -1,9 +1,9 @@
 
 import SwiftSyntax
 
-extension AssignmentExprSyntax {
+extension AssignmentExprSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
-        analyzer: inout Analyzer,
+        analyzer: inout ComplexityAnalyzer,
         frame: inout CodeBlockFrame
     ) {
         frame.complexities.append(.init(

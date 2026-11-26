@@ -1,9 +1,9 @@
 
 import SwiftSyntax
 
-extension CodeBlockItemListSyntax {
+extension CodeBlockItemListSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
-        analyzer: inout Analyzer,
+        analyzer: inout ComplexityAnalyzer,
         frame: inout CodeBlockFrame
     ) {
         for statement in self {

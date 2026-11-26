@@ -1,9 +1,9 @@
 
 import SwiftSyntax
 
-extension WhileStmtSyntax {
+extension WhileStmtSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
-        analyzer: inout Analyzer,
+        analyzer: inout ComplexityAnalyzer,
         frame: inout CodeBlockFrame
     ) {
         var conditionFrame = frame.subFrame(

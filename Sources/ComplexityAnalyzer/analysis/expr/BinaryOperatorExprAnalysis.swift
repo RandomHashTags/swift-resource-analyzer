@@ -1,9 +1,9 @@
 
 import SwiftSyntax
 
-extension BinaryOperatorExprSyntax {
+extension BinaryOperatorExprSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
-        analyzer: inout Analyzer,
+        analyzer: inout ComplexityAnalyzer,
         frame: inout CodeBlockFrame
     ) {
         switch self.operator.text {

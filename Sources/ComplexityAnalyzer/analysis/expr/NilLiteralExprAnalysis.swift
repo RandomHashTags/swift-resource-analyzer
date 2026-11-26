@@ -1,9 +1,9 @@
 
 import SwiftSyntax
 
-extension NilLiteralExprSyntax {
+extension NilLiteralExprSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
-        analyzer: inout Analyzer,
+        analyzer: inout ComplexityAnalyzer,
         frame: inout CodeBlockFrame
     ) {
         // TODO: do something?

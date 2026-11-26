@@ -8,7 +8,7 @@ struct FileAnalysis: Sendable {
 
 extension FileAnalysis {
     package func analyzeComplexity(
-        analyzer: inout Analyzer
+        analyzer: inout ComplexityAnalyzer
     ) {
         var frame = CodeBlockFrame(
             visibility: .internal,

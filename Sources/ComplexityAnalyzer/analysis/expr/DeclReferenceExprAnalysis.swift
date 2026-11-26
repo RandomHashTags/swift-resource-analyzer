@@ -2,9 +2,9 @@
 /*
 import SwiftSyntax
 
-extension DeclReferenceExprSyntax {
+extension DeclReferenceExprSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
-        analyzer: inout Analyzer,
+        analyzer: inout ComplexityAnalyzer,
         frame: inout CodeBlockFrame
     ) {
         let isStatic = baseFuncCall.leftParen == nil && baseFuncCall.rightParen == nil

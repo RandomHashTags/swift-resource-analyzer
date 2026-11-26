@@ -23,6 +23,7 @@ let package = Package(
             name: "ComplexityAnalyzer",
             dependencies: [
                 "AnalyzerUtilities",
+                "SymbolResolver",
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
                 .product(name: "SwiftParser", package: "swift-syntax")
@@ -56,6 +57,7 @@ let package = Package(
             name: "ComplexityAnalyzerTests",
             dependencies: [
                 "ComplexityAnalyzer",
+                "SymbolResolver",
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
                 .product(name: "SwiftParser", package: "swift-syntax")

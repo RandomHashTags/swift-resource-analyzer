@@ -1,9 +1,9 @@
 
 import SwiftSyntax
 
-extension StructDeclSyntax {
+extension StructDeclSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
-        analyzer: inout Analyzer,
+        analyzer: inout ComplexityAnalyzer,
         frame: inout CodeBlockFrame
     ) {
         var newFrame = CodeBlockFrame(

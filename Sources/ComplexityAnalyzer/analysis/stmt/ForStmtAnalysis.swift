@@ -1,9 +1,9 @@
 
 import SwiftSyntax
 
-extension ForStmtSyntax {
+extension ForStmtSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
-        analyzer: inout Analyzer,
+        analyzer: inout ComplexityAnalyzer,
         frame: inout CodeBlockFrame
     ) {
         var newFrame = frame.subFrame(

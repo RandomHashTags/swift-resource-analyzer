@@ -1,6 +1,5 @@
 
 import AnalyzerUtilities
-import FoundationEssentials
 import SwiftSyntax
 
 private func localVariableTypeIsSupported(type: LiteralType) -> Bool {
@@ -12,9 +11,9 @@ private func localVariableTypeIsSupported(type: LiteralType) -> Bool {
     }
 }
 
-extension SequenceExprSyntax {
+extension SequenceExprSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
-        analyzer: inout Analyzer,
+        analyzer: inout ComplexityAnalyzer,
         frame: inout CodeBlockFrame
     ) {
         var newFrame = frame.subFrame(
@@ -105,7 +104,7 @@ extension SequenceExprSyntax {
 // MARK: ternary
 extension SequenceExprSyntax {
     private func analyzeUnresolvedTernaryComplexity(
-        analyzer: inout Analyzer,
+        analyzer: inout ComplexityAnalyzer,
         frame: inout CodeBlockFrame,
         startIndex: SyntaxChildrenIndex, 
         ternaryIndex: SyntaxChildrenIndex
