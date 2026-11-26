@@ -3,7 +3,7 @@
 import PackageDescription
 
 let package = Package(
-    name: "swift-complexity-analyzer",
+    name: "swift-resource-analyzer",
     dependencies: [
         .package(url: "https://github.com/swiftlang/swift-syntax", from: "604.0.0"),
     ],
