@@ -1,5 +1,5 @@
 
-@testable import Analyzer
+@testable import ComplexityAnalyzer
 import SwiftSyntax
 import SwiftSyntaxMacros
 import SwiftParser
