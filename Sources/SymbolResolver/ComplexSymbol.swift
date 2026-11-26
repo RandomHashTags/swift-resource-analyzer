@@ -28,6 +28,7 @@ public struct ComplexSymbol: Sendable {
 // MARK: id
 extension ComplexSymbol {
     public func id() -> String {
-        return "\(typeScope.id())\(name)"
+        let a = typeScope.id()
+        return a + (a.last == ":" ? "" : ".") + name
     }
 }

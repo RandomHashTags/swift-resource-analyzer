@@ -10,4 +10,11 @@ public struct LocalVariable: Sendable, Equatable {
         self.name = name
         self.type = type
     }
+
+    public var standardType: StandardLibraryLiteralType? {
+        if case let .standardLibrary(t) = type {
+            return t
+        }
+        return nil
+    }
 }

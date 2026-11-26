@@ -13,7 +13,7 @@ extension ForStmtSyntax: SyntaxComplexityAnalyzerProtocol {
         if let identifier = pattern.as(IdentifierPatternSyntax.self) {
             scope.localVariables.append(.init(
                 name: identifier.identifier.text,
-                type: .any // TODO: fix
+                type: .standardLibrary(.any) // TODO: fix
             ))
         }
         body.statements.analyzeComplexity(
@@ -61,7 +61,7 @@ extension ForStmtSyntax: SyntaxComplexityAnalyzerProtocol {
         } else if let decl = sequence.declReferenceExpr {
             let referencedLocalVariables = currentScope.localVariables.filter({ $0.name == decl.baseName.text })
             if let referencedLocalVariable = referencedLocalVariables.first {
-                if referencedLocalVariable.type.isArray {
+                if referencedLocalVariable.standardType?.isArray ?? false {
                     scope.time.append(.init(
                         label: "iterate \(referencedLocalVariable.type)",
                         lowerBound: .localVariableElementCount(referencedLocalVariable.name),

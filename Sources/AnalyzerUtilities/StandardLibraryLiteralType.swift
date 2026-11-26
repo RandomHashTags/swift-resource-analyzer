@@ -1,0 +1,175 @@
+
+public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
+    case actor
+    case additiveArithmetic
+
+    case any
+
+    case anyCollection
+    case anyHashable
+    case anyIndex
+    case anyIterator
+    case anyKeyPath
+    case anyRandomAccessCollection
+    case anySequence
+    case binaryInteger
+    case bitwiseCopyable
+    case caseIterable
+    case collection
+    case comparable
+    case codable
+    case codingKey
+    case copyable
+    case customStringConvertible
+    case decodable
+    case decoder
+    case durationProtocol
+    case encodable
+    case encoder
+    case equatable
+    case escapable
+    case fixedWidthInteger
+    case globalActor
+    case hashable
+    case iterable
+    case iteratorProtocol
+    case lazyCollectionProtocol
+    case lazySequenceProtocol
+    case numeric
+    case randomAccessCollection
+    case sendable
+    case sequence
+    case signedNumeric
+
+    case boolean
+    case byteOrder
+    case codingUserInfoKey
+    case commandLine
+    case continuousClock
+    case discardingTaskGroup
+    case duration
+    case hasher
+    case objectIdentifier
+    case regexRepetitionBehavior
+    case regexSemanticLevel
+    case regexWordBoundaryKind
+    case suspendingClock
+    case systemRandomNumberGenerator
+    case void
+
+    case int
+    case int8
+    case int16
+    case int32
+    case int64
+    case int128
+    case uint
+    case uint8
+    case uint16
+    case uint32
+    case uint64
+    case uint128
+    case staticBigInt
+
+    case float
+    case float16
+    case float32
+    case float64
+    case float80
+    case double
+
+    case character
+    case string
+    case stringProtocol
+    case staticString
+    case substring
+
+    case error
+    case never
+
+    case optional(LiteralType)
+
+    case ref(LiteralType)
+    case mutableRef(LiteralType)
+
+    case simd2(LiteralType)
+    case simd4(LiteralType)
+    case simd8(LiteralType)
+    case simd16(LiteralType)
+    case simd32(LiteralType)
+    case simd64(LiteralType)
+
+    case array(LiteralType)
+    case arraySlice(LiteralType)
+    case contiguousArray(LiteralType)
+    case inlineArray(size: Int, LiteralType)
+    case uniqueArray(LiteralType)
+
+    case span(LiteralType)
+    case mutableSpan(LiteralType)
+    case outputSpan(LiteralType)
+    case rawSpan(LiteralType)
+
+    case set(LiteralType)
+
+    case dictionary(key: LiteralType, value: LiteralType)
+
+    case checkedContinuation(successType: LiteralType, errorType: LiteralType)
+    case continuation(successType: LiteralType, errorType: LiteralType)
+    case result(successType: LiteralType, errorType: LiteralType)
+    case task(successType: LiteralType, failureType: LiteralType)
+    case taskGroup(LiteralType)
+    case throwingTaskGroup(childTaskResult: LiteralType, failureError: LiteralType)
+    case throwingDiscardingTaskGroup(_ failureError: LiteralType)
+}
+
+// MARK: isIterable
+extension StandardLibraryLiteralType {
+    /// Whether or not the type is iterable (conforms to `Iterable` or `Iterator`).
+    package var isIterable: Bool {
+        return isArray || isSet || isSpan
+    }
+}
+
+// MARK: isArray
+extension StandardLibraryLiteralType {
+    package var isArray: Bool {
+        switch self {
+        case .array,
+                .arraySlice,
+                .contiguousArray,
+                .inlineArray,
+                .uniqueArray:
+            return true
+        default:
+            return false
+        }
+    }
+}
+
+// MARK: isSet
+extension StandardLibraryLiteralType {
+    package var isSet: Bool {
+        switch self {
+        case .set:
+            return true
+        default:
+            return false
+        }
+    }
+}
+
+// MARK: isSpan
+extension StandardLibraryLiteralType {
+    package var isSpan: Bool {
+        switch self {
+        case .span,
+                .mutableSpan,
+                .outputSpan,
+                .rawSpan:
+            return true
+        default:
+            return false
+        }
+    }
+}

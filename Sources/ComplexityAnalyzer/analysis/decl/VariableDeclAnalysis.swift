@@ -19,7 +19,7 @@ extension VariableDeclSyntax: SyntaxComplexityAnalyzerProtocol {
             } else {
                 fatalError("unsupported: \(debugDescription)")
             }
-            var localVariableType = LiteralType.any
+            var localVariableType = LiteralType.standardLibrary(.any)
             if let typeAnnotation = binding.typeAnnotation {
                 if let typeIdentifier = typeAnnotation.type.as(IdentifierTypeSyntax.self) {
                     var targetType = typeIdentifier.name.text
@@ -33,17 +33,17 @@ extension VariableDeclSyntax: SyntaxComplexityAnalyzerProtocol {
             }
 
             if let initalizer = binding.initializer {
-                if localVariableType == .any {
+                if localVariableType == .standardLibrary(.any) {
                     if let intLiteral = initalizer.value.integerLiteralExpr {
                         if let _ = Int(intLiteral.literal.text) {
-                            localVariableType = .int
+                            localVariableType = .standardLibrary(.int)
                         } else if let _ = UInt(intLiteral.literal.text) {
-                            localVariableType = .uint
+                            localVariableType = .standardLibrary(.uint)
                         } else {
-                            localVariableType = .opaque(.fixedWidthInteger)
+                            localVariableType = .opaque(.standardLibrary(.fixedWidthInteger))
                         }
                     } else if let _ = initalizer.value.as(FloatLiteralExprSyntax.self) {
-                        localVariableType = .float
+                        localVariableType = .standardLibrary(.float)
                     }
                 }
                 let declaredVariable = LocalVariable(

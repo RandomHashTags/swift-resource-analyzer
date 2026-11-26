@@ -1,5 +1,5 @@
 
-package enum ComplexityBound: Sendable {
+package enum ComplexityBound: Sendable, Equatable {
     case integerLiteral(Int)
     case floatLiteral(Float)
     case external(_ symbol: String)
@@ -32,6 +32,47 @@ package enum ComplexityBound: Sendable {
 }
 
 // MARK: simplify
+extension ComplexityBound {
+    package func takeHighest(other bound: Self) -> Self {
+        if self == .unknown || bound == .unknown {
+            return .unknown
+        }
+        if self == bound {
+            return self
+        }
+
+        if case let .integerLiteral(l) = self {
+            if case let .integerLiteral(r) = bound {
+                return .integerLiteral(max(l, r))
+            }
+            if case let .floatLiteral(r) = bound {
+                return .floatLiteral(max(Float(l), r))
+            }
+            return bound
+        }
+        if case let .floatLiteral(l) = self {
+            if case let .integerLiteral(r) = bound {
+                return .floatLiteral(max(l, Float(r)))
+            }
+            if case let .floatLiteral(r) = bound {
+                return .floatLiteral(max(l, r))
+            }
+            return bound
+        }
+        if case let .localVariableElementCount(l) = self {
+            if case .localVariable = bound {
+                return .maximum([self, bound])
+            }
+            if case let .localVariableElementCount(r) = bound {
+                if l == r {
+                    return self
+                }
+            }
+        }
+        return .maximum([self, bound])
+    }
+}
+
 extension [ComplexityBound] {
     package mutating func simplify() {
         removeAll(where: {

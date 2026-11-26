@@ -32,17 +32,39 @@ extension ComplexityScope {
     }
 }
 
-// MARK: CustomStringConvertible
-extension ComplexityScope: CustomStringConvertible {
-    public var description: String {
-        let localVariablesDescription = localVariables.isEmpty ? "" : "localVariables: [\(localVariables.map({ $0.name }).joined(separator: ", "))],\n"
-        let timeDescription = time.isEmpty ? "" : "time: [\n\(time.map({ "\($0)" }).joined(separator: "\n"))\n],\n"
-        let childrenDescription = children.isEmpty ? "" : "children: [\n\(children.map({ "\($0)" }).joined(separator: "\n"))\n]"
-        return """
-        ComplexityScope(
-            label: \(label),
-            \(localVariablesDescription)\(timeDescription)\(childrenDescription)
-        )
-        """
+// MARK: simplify
+extension ComplexityScope {
+    func simplifiedTimeComplexity() -> (lowerBound: ComplexityBound, upperBound: ComplexityBound) {
+        var timeLowerBounds = time.map({ $0.lowerBound })
+        var timeUpperBounds = time.map({ $0.upperBound })
+        timeLowerBounds.simplify()
+        timeUpperBounds.simplify()
+
+        var lowerBound:ComplexityBound? = nil
+        if timeLowerBounds.isEmpty {
+            lowerBound = .integerLiteral(1)
+        } else {
+            for b in timeLowerBounds {
+                if lowerBound == nil {
+                    lowerBound = b
+                } else {
+                    lowerBound = lowerBound!.takeHighest(other: b)
+                }
+            }
+        }
+
+        var upperBound:ComplexityBound? = nil
+        if timeUpperBounds.isEmpty {
+            upperBound = .integerLiteral(1)
+        } else {
+            for b in timeUpperBounds {
+                if upperBound == nil {
+                    upperBound = b
+                } else {
+                    upperBound = upperBound!.takeHighest(other: b)
+                }
+            }
+        }
+        return (lowerBound ?? .unknown, upperBound ?? .unknown)
     }
 }

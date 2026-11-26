@@ -5,7 +5,9 @@ import SymbolResolver
 
 private func localVariableTypeIsSupported(type: LiteralType) -> Bool {
     switch type {
-    case .array, .contiguousArray, .uniqueArray:
+    case .standardLibrary(.array),
+            .standardLibrary(.contiguousArray),
+            .standardLibrary(.uniqueArray):
         return true
     default:
         return false

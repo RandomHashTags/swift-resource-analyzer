@@ -101,7 +101,7 @@ extension TypeSyntax {
             case .expr(let expr):
                 if let integerLiteralExpr = expr.integerLiteralExpr {
                     if let size = Int(integerLiteralExpr.literal.text) {
-                        literal = .inlineArray(size: size, literal)
+                        literal = .standardLibrary(.inlineArray(size: size, literal))
                     } else {
                         fatalError("unsupported: \(integerLiteralExpr.debugDescription)")
                     }
@@ -118,7 +118,7 @@ extension TypeSyntax {
             }
             var throwsType:LiteralType? = nil
             if let throwsClause = function.effectSpecifiers?.throwsClause {
-                throwsType = throwsClause.type?.literalType(selfType: selfType, generics: generics) ?? .existential(.error)
+                throwsType = throwsClause.type?.literalType(selfType: selfType, generics: generics) ?? .existential(.standardLibrary(.error))
             }
             literal = .function(
                 parameters: parameters,

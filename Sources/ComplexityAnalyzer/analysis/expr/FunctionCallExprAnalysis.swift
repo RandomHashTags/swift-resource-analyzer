@@ -9,7 +9,7 @@ extension FunctionCallExprSyntax: SyntaxComplexityAnalyzerProtocol {
         symbol: ComplexSymbol,
         currentScope: inout ComplexityScope
     ) -> ComplexityScope? {
-        var scope = currentScope.newChild(label: "func call")
+        var scope = currentScope.newChild(label: "func call: \(trimmedDescription)")
         if let c = calledExpression.analyzeExprComplexity(
             symbolResolver: &symbolResolver,
             analyzer: &analyzer,
@@ -19,10 +19,13 @@ extension FunctionCallExprSyntax: SyntaxComplexityAnalyzerProtocol {
             scope.children.append(c)
         }
         currentScope.children.append(scope)
+
+        var symbolId = symbol.typeScope.id()
+        symbolId += (symbolId.last == ":" ? "" : ".") + trimmedDescription
         currentScope.time.append(.init(
-            label: "func call: \(trimmedDescription)",
-            lowerBound: .unknown,
-            upperBound: .unknown
+            label: scope.label,
+            lowerBound: .external(symbolId),
+            upperBound: .external(symbolId)
         ))
         return scope
     }

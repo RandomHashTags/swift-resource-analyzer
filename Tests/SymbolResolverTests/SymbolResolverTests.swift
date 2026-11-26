@@ -29,9 +29,9 @@ extension SymbolResolverTests {
         #expect(symbol.key == "\(module)::functionWithGenerics(one:,two:,three:)")
 
         try #require(symbol.value.parameters.count == 3)
-        #expect(symbol.value.parameters[0].type == .opaque(.stringProtocol))
-        #expect(symbol.value.parameters[1].type == .genericParameter(.init(name: "T", conformances: [.stringProtocol], equals: [])))
-        #expect(symbol.value.parameters[2].type == .borrowing(.genericParameter(.init(name: "U", conformances: [.suppressed(.copyable), .suppressed(.escapable), .sendable], equals: []))))
+        #expect(symbol.value.parameters[0].type == .opaque(.standardLibrary(.stringProtocol)))
+        #expect(symbol.value.parameters[1].type == .genericParameter(.init(name: "T", conformances: [.standardLibrary(.stringProtocol)], equals: [])))
+        #expect(symbol.value.parameters[2].type == .borrowing(.genericParameter(.init(name: "U", conformances: [.suppressed(.standardLibrary(.copyable)), .suppressed(.standardLibrary(.escapable)), .standardLibrary(.sendable)], equals: []))))
     }
 }
 
@@ -54,10 +54,10 @@ extension SymbolResolverTests {
         #expect(symbol.key == "\(module)::taskFunction(with:) async")
 
         try #require(symbol.value.parameters.count == 1)
-        #expect(symbol.value.parameters[0].type == .task(
+        #expect(symbol.value.parameters[0].type == .standardLibrary(.task(
             successType: .genericParameter(.init(name: "T", conformances: [], equals: [])),
-            failureType: .genericParameter(.init(name: "E", conformances: [.error], equals: []))
-        ))
+            failureType: .genericParameter(.init(name: "E", conformances: [.standardLibrary(.error)], equals: []))
+        )))
     }
 }
 
@@ -151,7 +151,7 @@ extension SymbolResolverTests {
         #expect(indexer.symbols["\(module)::DayOfWeek.friday"] != nil)
         #expect(indexer.symbols["\(module)::DayOfWeek.saturday"] != nil)
         try #require(indexer.symbols["\(module)::DayOfWeek.recursive(_:)"]?.parameters.count == 1)
-        #expect(indexer.symbols["\(module)::DayOfWeek.recursive(_:)"]?.parameters[0].type == .external("DayOfWeek"))
+        #expect(indexer.symbols["\(module)::DayOfWeek.recursive(_:)"]?.parameters[0].type == .external("\(module)::DayOfWeek"))
     }
 }
 
@@ -235,17 +235,17 @@ extension SymbolResolverTests {
         try #require(indexer.symbols.count == 1)
 
         #expect(indexer.symbols["\(module)::mario(_:,_:)"]?.parameters[0].type == .tuple([
-            .int,
-            .string,
-            .boolean,
+            .standardLibrary(.int),
+            .standardLibrary(.string),
+            .standardLibrary(.boolean),
             .tuple([
                 .genericParameter(.init(name: "Daisy", conformances: [], equals: [])),
                 .genericParameter(.init(name: "Peach", conformances: [], equals: []))
             ]),
         ]))
         #expect(indexer.symbols["\(module)::mario(_:,_:)"]?.parameters[1].type == .tuple([
-            .array(.int),
-            .inlineArray(size: 5, .boolean)
+            .standardLibrary(.array(.standardLibrary(.int))),
+            .standardLibrary(.inlineArray(size: 5, .standardLibrary(.boolean)))
         ]))
     }
 }
@@ -280,7 +280,7 @@ extension SymbolResolverTests {
         ]))
         #expect(indexer.symbols["\(module)::hawk2uh3(spitOnThatThang:)"]?.parameters[0].type == .tuple([
             .parameterPack(.genericParameter(.init(name: "T", conformances: [], equals: []))),
-            .parameterPack(.genericParameter(.init(name: "U", conformances: [.sendable], equals: [])))
+            .parameterPack(.genericParameter(.init(name: "U", conformances: [.standardLibrary(.sendable)], equals: [])))
         ]))
     }
 }
@@ -301,34 +301,34 @@ extension SymbolResolverTests {
         #expect(indexer.symbols["\(module)::functionWithClosure1(_:)"] != nil)
         #expect(indexer.symbols["\(module)::functionWithClosure1(_:)"]?.parameters[0].type == .function(
             parameters: [
-                .inout(.int),
-                .borrowing(.int)
+                .inout(.standardLibrary(.int)),
+                .borrowing(.standardLibrary(.int))
             ],
             isAsync: false,
             throwsType: nil,
-            returns: .void
+            returns: .standardLibrary(.void)
         ))
 
         #expect(indexer.symbols["\(module)::functionWithClosure2(_:)"] != nil)
         #expect(indexer.symbols["\(module)::functionWithClosure2(_:)"]?.parameters[0].type == .function(
             parameters: [
-                .inout(.int),
-                .borrowing(.int)
+                .inout(.standardLibrary(.int)),
+                .borrowing(.standardLibrary(.int))
             ],
             isAsync: false,
-            throwsType: .existential(.error),
-            returns: .void
+            throwsType: .existential(.standardLibrary(.error)),
+            returns: .standardLibrary(.void)
         ))
 
         #expect(indexer.symbols["\(module)::functionWithClosure3(_:)"] != nil)
         #expect(indexer.symbols["\(module)::functionWithClosure3(_:)"]?.parameters[0].type == .function(
             parameters: [
-                .inout(.int),
-                .borrowing(.int)
+                .inout(.standardLibrary(.int)),
+                .borrowing(.standardLibrary(.int))
             ],
             isAsync: false,
             throwsType: .external("ImaginaryError"),
-            returns: .result(successType: .boolean, errorType: .never)
+            returns: .standardLibrary(.result(successType: .standardLibrary(.boolean), errorType: .standardLibrary(.never)))
         ))
     }
 }
@@ -345,7 +345,7 @@ extension SymbolResolverTests {
         try indexer.index(module: module, sourceFile: sourceFile)
         try #require(indexer.symbols.count == 1)
 
-        #expect(indexer.symbols["\(module)::say9ThreeTimes(_:)"]?.parameters[0].type == .variadicParameters(.uint8))
+        #expect(indexer.symbols["\(module)::say9ThreeTimes(_:)"]?.parameters[0].type == .variadicParameters(.standardLibrary(.uint8)))
     }
 }
 

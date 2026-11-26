@@ -1,0 +1,206 @@
+
+// MARK: std lib
+extension StandardLibraryLiteralType {
+    static func parseStandardLibraryNoGenerics(
+        _ input: some StringProtocol
+    ) -> LiteralType? {
+        switch input {
+        case "Actor":                       return .standardLibrary(.actor)
+        case "AdditiveArithmetic":          return .standardLibrary(.additiveArithmetic)
+        case "Any":                         return .standardLibrary(.any)
+        case "AnyCollection":               return .standardLibrary(.anyCollection)
+        case "AnyHashable":                 return .standardLibrary(.anyHashable)
+        case "AnyIndex":                    return .standardLibrary(.anyIndex)
+        case "AnyIterator":                 return .standardLibrary(.anyIterator)
+        case "AnyKeyPath":                  return .standardLibrary(.anyKeyPath)
+        case "AnyRandomAccessCollection":   return .standardLibrary(.anyRandomAccessCollection)
+        case "AnySequence":                 return .standardLibrary(.anySequence)
+        case "BinaryInteger":               return .standardLibrary(.binaryInteger)
+        case "BitwiseCopyable":             return .standardLibrary(.bitwiseCopyable)
+        case "CaseIterable":                return .standardLibrary(.caseIterable)
+        case "Codable":                     return .standardLibrary(.codable)
+        case "CodingKey":                   return .standardLibrary(.codingKey)
+        case "Collection":                  return .standardLibrary(.collection)
+        case "Comparable":                  return .standardLibrary(.comparable)
+        case "Copyable":                    return .standardLibrary(.copyable)
+        case "CustomStringConvertible":     return .standardLibrary(.customStringConvertible)
+        case "Decodable":                   return .standardLibrary(.decodable)
+        case "Decoder":                     return .standardLibrary(.decoder)
+        case "DurationProtocol":            return .standardLibrary(.durationProtocol)
+        case "Encodable":                   return .standardLibrary(.encodable)
+        case "Encoder":                     return .standardLibrary(.encoder)
+        case "Escapable":                   return .standardLibrary(.escapable)
+        case "Equatable":                   return .standardLibrary(.equatable)
+        case "FixedWidthInteger":           return .standardLibrary(.fixedWidthInteger)
+        case "GlobalActor":                 return .standardLibrary(.globalActor)
+        case "Hashable":                    return .standardLibrary(.hashable)
+        case "Iterable":                    return .standardLibrary(.iterable)
+        case "IteratorProtocol":            return .standardLibrary(.iteratorProtocol)
+        case "LazyCollectionProtocol":      return .standardLibrary(.lazyCollectionProtocol)
+        case "LazySequenceProtocol":        return .standardLibrary(.lazySequenceProtocol)
+        case "Numeric":                     return .standardLibrary(.numeric)
+        case "RandomAccessCollection":      return .standardLibrary(.randomAccessCollection)
+        case "Sendable":                    return .standardLibrary(.sendable)
+        case "Sequence":                    return .standardLibrary(.sequence)
+        case "SignedNumeric":               return .standardLibrary(.signedNumeric)
+
+        case "Bool":                        return .standardLibrary(.boolean)
+        case "ByteOrder":                   return .standardLibrary(.byteOrder)
+        case "CodingUserInfoKey":           return .standardLibrary(.codingUserInfoKey)
+        case "CommandLine":                 return .standardLibrary(.commandLine)
+        case "ContinuousClock":             return .standardLibrary(.continuousClock)
+        case "DiscardingTaskGroup":         return .standardLibrary(.discardingTaskGroup)
+        case "Duration":                    return .standardLibrary(.duration)
+        case "Hasher":                      return .standardLibrary(.hasher)
+        case "ObjectIdentifier":            return .standardLibrary(.objectIdentifier)
+        case "RegexRepetitionBehavior":     return .standardLibrary(.regexRepetitionBehavior)
+        case "RegexSemanticLevel":          return .standardLibrary(.regexSemanticLevel)
+        case "RegexWordBoundaryKind":       return .standardLibrary(.regexWordBoundaryKind)
+        case "SuspendingClock":             return .standardLibrary(.suspendingClock)
+        case "SystemRandomNumberGenerator": return .standardLibrary(.systemRandomNumberGenerator)
+        case "Void":                        return .standardLibrary(.void)
+
+        case "Int":                         return .standardLibrary(.int)
+        case "Int8":                        return .standardLibrary(.int8)
+        case "Int16":                       return .standardLibrary(.int16)
+        case "Int32":                       return .standardLibrary(.int32)
+        case "Int64":                       return .standardLibrary(.int64)
+        case "Int128":                      return .standardLibrary(.int128)
+        case "UInt":                        return .standardLibrary(.uint)
+        case "UInt8":                       return .standardLibrary(.uint8)
+        case "UInt16":                      return .standardLibrary(.uint16)
+        case "UInt32":                      return .standardLibrary(.uint32)
+        case "UInt64":                      return .standardLibrary(.uint64)
+        case "UInt128":                     return .standardLibrary(.uint128)
+        case "StaticBigInt":                return .standardLibrary(.staticBigInt)
+
+        case "Float":                       return .standardLibrary(.float)
+        case "Float16":                     return .standardLibrary(.float16)
+        case "Float32":                     return .standardLibrary(.float32)
+        case "Float64":                     return .standardLibrary(.float64)
+        case "Float80":                     return .standardLibrary(.float80)
+        case "Double":                      return .standardLibrary(.double)
+
+        case "Character":                   return .standardLibrary(.character)
+        case "String":                      return .standardLibrary(.string)
+        case "StringProtocol":              return .standardLibrary(.stringProtocol)
+        case "StaticString":                return .standardLibrary(.staticString)
+        case "Substring":                   return .standardLibrary(.substring)
+
+        case "Error":                       return .standardLibrary(.error)
+        case "Never":                       return .standardLibrary(.never)
+        default:
+            if input.starts(with: "some ") {
+                let nestedType = parseLiteralType(input[
+                    input.index(input.startIndex, offsetBy: 5)..<input.endIndex
+                ])
+                return .opaque(nestedType)
+            } else if input.starts(with: "any ") {
+                let nestedType = parseLiteralType(input[
+                    input.index(input.startIndex, offsetBy: 4)..<input.endIndex
+                ])
+                return .existential(nestedType)
+            }
+            return nil
+        }
+    }
+}
+
+// MARK: std lib + generics
+extension StandardLibraryLiteralType {
+    static func parseStandardLibraryWithGenerics(_ input: some StringProtocol) -> LiteralType? {
+        let degeneric = input.split(separator: "<")[0]
+        switch degeneric {
+
+        // single generic
+        case "Array",
+                "ArraySlice",
+                "ContiguousArray",
+                "UniqueArray",
+                "Span",
+                "MutableSpan",
+                "OutputSpan",
+                "RawSpan",
+                "Set",
+                "Ref",
+                "MutableRef",
+                "Optional",
+                "SIMD2",
+                "SIMD4",
+                "SIMD8",
+                "SIMD16",
+                "SIMD32",
+                "SIMD64",
+                "TaskGroup",
+                "ThrowingDiscardingTaskGroup":
+            let nestedType = parseLiteralType(input[
+                input.index(after: input.firstIndex(of: "<")!)..<input.index(before: input.endIndex)
+            ])
+            switch degeneric {
+            case "Array":                       return .standardLibrary(.array(nestedType))
+            case "ArraySlice":                  return .standardLibrary(.arraySlice(nestedType))
+            case "ContiguousArray":             return .standardLibrary(.contiguousArray(nestedType))
+            case "UniqueArray":                 return .standardLibrary(.uniqueArray(nestedType))
+            case "Span":                        return .standardLibrary(.span(nestedType))
+            case "MutableSpan":                 return .standardLibrary(.mutableSpan(nestedType))
+            case "OutputSpan":                  return .standardLibrary(.outputSpan(nestedType))
+            case "RawSpan":                     return .standardLibrary(.rawSpan(nestedType))
+            case "Set":                         return .standardLibrary(.set(nestedType))
+            case "Ref":                         return .standardLibrary(.ref(nestedType))
+            case "MutableRef":                  return .standardLibrary(.mutableRef(nestedType))
+            case "Optional":                    return .standardLibrary(.optional(nestedType))
+            case "SIMD2":                       return .standardLibrary(.simd2(nestedType))
+            case "SIMD4":                       return .standardLibrary(.simd4(nestedType))
+            case "SIMD8":                       return .standardLibrary(.simd8(nestedType))
+            case "SIMD16":                      return .standardLibrary(.simd16(nestedType))
+            case "SIMD32":                      return .standardLibrary(.simd32(nestedType))
+            case "SIMD64":                      return .standardLibrary(.simd64(nestedType))
+            case "TaskGroup":                   return .standardLibrary(.taskGroup(nestedType))
+            case "ThrowingDiscardingTaskGroup": return .standardLibrary(.throwingDiscardingTaskGroup(nestedType))
+            default:                            fatalError("unsupported: \(degeneric)")
+            }
+        case "InlineArray":
+            break // TODO: fixme
+        
+        // multiple generics
+        case "CheckedContinuation",
+                "Continuation",
+                "Dictionary",
+                "Result",
+                "Task",
+                "ThrowingTaskGroup":
+            let generics = parseGenerics(input[input.index(after: input.firstIndex(of: "<")!)..<input.index(before: input.endIndex)])
+            switch degeneric {
+            case "CheckedContinuation": return .standardLibrary(.checkedContinuation(successType: generics[0], errorType: generics[1]))
+            case "Continuation":        return .standardLibrary(.continuation(successType: generics[0], errorType: generics[1]))
+            case "Dictionary":          return .standardLibrary(.dictionary(key: generics[0], value: generics[1]))
+            case "Result":              return .standardLibrary(.result(successType: generics[0], errorType: generics[1]))
+            case "Task":                return .standardLibrary(.task(successType: generics[0], failureType: generics[1]))
+            case "ThrowingTaskGroup":   return .standardLibrary(.throwingTaskGroup(childTaskResult: generics[0], failureError: generics[1]))
+            default:                    fatalError("unsupported: \(degeneric)")
+            }
+        default:
+            if input.first == "[" && input.last == "]" {
+                if input.contains(":") {
+                    // dictionary
+                } else if input.contains(" of ") {
+                    let slices = input[input.index(after: input.startIndex)..<input.index(before: input.endIndex)].split(separator: " of ")
+                    let sizeSlice = slices[0]
+                    let elementSlice = slices[1]
+                    if let size = Int(sizeSlice) {
+                        let elementType = parseLiteralType(elementSlice)
+                        return .standardLibrary(.inlineArray(size: size, elementType))
+                    } else {
+                        fatalError("unsupported: \(input)")
+                    }
+                } else {
+                    let nestedType = parseLiteralType(input[
+                        input.index(after: input.startIndex)..<input.index(before: input.endIndex)
+                    ])
+                    return .standardLibrary(.array(nestedType))
+                }
+            }
+        }
+        return nil
+    }
+}

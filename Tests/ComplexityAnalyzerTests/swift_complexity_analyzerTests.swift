@@ -1,4 +1,5 @@
 
+import AnalyzerUtilities
 @testable import ComplexityAnalyzer
 import SwiftSyntax
 import SwiftSyntaxMacros
@@ -26,8 +27,12 @@ extension AnalyzerTests {
             true ? 6 : 7
         }
 
+        func thingTwo() -> Int {
+            999
+        }
+
         func thingThree() -> Int {
-            false || true && true ? 0 : Bool.random() ? thingOne() : Test().thingTwo()
+            false || true && true ? 0 : Bool.random() ? thingOne() : thingTwo()
         }
         """)
         let scopes = FileAnalysis(file: sourceFile, fileName: "testExample").analyzeComplexity(
@@ -35,9 +40,24 @@ extension AnalyzerTests {
             analyzer: &analyzer,
             module: module
         )
-        for scope in scopes {
-            print(scope)
-        }
+        try #require(scopes.count == 4)
+        var (lower, upper) = (ComplexityBound.unknown, ComplexityBound.unknown)
+        (lower, upper) = scopes[0].simplifiedTimeComplexity() // simple
+        #expect(lower == .maximum([.external("\(module)::thingOne()"), .external("\(module)::Test().thingTwo()")]))
+        #expect(upper == .maximum([.external("\(module)::thingOne()"), .external("\(module)::Test().thingTwo()")]))
+
+        (lower, upper) = scopes[1].simplifiedTimeComplexity() // thingOne
+        #expect(lower == .integerLiteral(1))
+        #expect(upper == .integerLiteral(1))
+
+        (lower, upper) = scopes[2].simplifiedTimeComplexity() // thingTwo
+        #expect(lower == .integerLiteral(1))
+        #expect(upper == .integerLiteral(1))
+
+        (lower, upper) = scopes[3].simplifiedTimeComplexity() // thingThree
+        #expect(lower == .maximum([.external("Swift::Bool.random()"), .external("\(module)::thingOne()"), .external("\(module)::thingTwo()")]))
+        #expect(upper == .maximum([.external("Swift::Bool.random()"), .external("\(module)::thingOne()"), .external("\(module)::thingTwo()")]))
+        
     }
 }
 
