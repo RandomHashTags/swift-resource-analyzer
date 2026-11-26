@@ -1,5 +1,6 @@
 
 import SwiftSyntax
+import SymbolResolver
 
 struct FileAnalysis: Sendable {
     let file:SourceFileSyntax
@@ -8,13 +9,20 @@ struct FileAnalysis: Sendable {
 
 extension FileAnalysis {
     package func analyzeComplexity(
-        analyzer: inout ComplexityAnalyzer
+        symbolResolver: inout SymbolResolver,
+        analyzer: inout ComplexityAnalyzer,
+        selfType: String
     ) {
         var frame = CodeBlockFrame(
             visibility: .internal,
             label: fileName,
             scope: .global
         )
-        file.statements.analyzeComplexity(analyzer: &analyzer, frame: &frame)
+        file.statements.analyzeComplexity(
+            symbolResolver: &symbolResolver,
+            analyzer: &analyzer,
+            frame: &frame,
+            selfType: selfType
+        )
     }
 }

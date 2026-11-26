@@ -1,9 +1,11 @@
 
 import AnalyzerUtilities
 import SwiftSyntax
+import SymbolResolver
 
-extension InitializerDeclSyntax {
+extension InitializerDeclSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
+        symbolResolver: inout SymbolResolver,
         analyzer: inout ComplexityAnalyzer,
         frame: inout CodeBlockFrame,
         selfType: String
@@ -21,7 +23,12 @@ extension InitializerDeclSyntax {
         newFrame.localVariables.append(contentsOf: signature.parameterClause.parameters.toLocalVariables(selfType: selfType, generics: generics))
         if let body {
             newFrame.scope = .frameID(newFrame.uuid)
-            body.statements.analyzeComplexity(analyzer: &analyzer, frame: &newFrame)
+            body.statements.analyzeComplexity(
+                symbolResolver: &symbolResolver,
+                analyzer: &analyzer,
+                frame: &newFrame,
+                selfType: selfType
+            )
         }
         newFrame.scope = originalScope
         frame.childFrames.append(.local(newFrame))

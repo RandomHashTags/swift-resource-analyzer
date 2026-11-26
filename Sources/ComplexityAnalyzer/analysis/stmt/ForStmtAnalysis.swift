@@ -1,10 +1,13 @@
 
 import SwiftSyntax
+import SymbolResolver
 
 extension ForStmtSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
+        symbolResolver: inout SymbolResolver,
         analyzer: inout ComplexityAnalyzer,
-        frame: inout CodeBlockFrame
+        frame: inout CodeBlockFrame,
+        selfType: String
     ) {
         var newFrame = frame.subFrame(
             visibility: frame.visibility,
@@ -16,7 +19,12 @@ extension ForStmtSyntax: SyntaxComplexityAnalyzerProtocol {
                 type: .any // TODO: fix
             ))
         }
-        body.statements.analyzeComplexity(analyzer: &analyzer, frame: &newFrame)
+        body.statements.analyzeComplexity(
+            symbolResolver: &symbolResolver,
+            analyzer: &analyzer,
+            frame: &newFrame,
+            selfType: selfType
+        )
 
         if let list = sequence.sequenceExpr {
             let children = list.elements.children(viewMode: .all)

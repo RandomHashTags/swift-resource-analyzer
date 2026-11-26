@@ -1,10 +1,13 @@
 
 import SwiftSyntax
+import SymbolResolver
 
 extension BinaryOperatorExprSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
+        symbolResolver: inout SymbolResolver,
         analyzer: inout ComplexityAnalyzer,
-        frame: inout CodeBlockFrame
+        frame: inout CodeBlockFrame,
+        selfType: String
     ) {
         switch self.operator.text {
         case "+",

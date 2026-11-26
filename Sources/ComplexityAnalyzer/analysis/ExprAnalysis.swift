@@ -1,23 +1,38 @@
 
 import SwiftSyntax
+import SymbolResolver
 
 extension ExprSyntaxProtocol {
     func analyzeExprComplexity(
+        symbolResolver: inout SymbolResolver,
         analyzer: inout ComplexityAnalyzer,
-        frame: inout CodeBlockFrame
+        frame: inout CodeBlockFrame,
+        selfType: String
     ) {
+        let selfType = "// TODO: fixme?"
         switch kind {
-        case .assignmentExpr:     self.assignmentExpr!.analyzeComplexity(analyzer: &analyzer, frame: &frame)
-        case .booleanLiteralExpr: self.booleanLiteralExpr!.analyzeComplexity(analyzer: &analyzer, frame: &frame)
-        case .declReferenceExpr:  break
-        case .integerLiteralExpr: self.integerLiteralExpr!.analyzeComplexity(analyzer: &analyzer, frame: &frame)
-        case .binaryOperatorExpr: self.binaryOperatorExpr!.analyzeComplexity(analyzer: &analyzer, frame: &frame)
-        case .memberAccessExpr:   self.memberAccessExpr!.analyzeComplexity(analyzer: &analyzer, frame: &frame)
-        case .nilLiteralExpr:     self.nilLiteralExpr!.analyzeComplexity(analyzer: &analyzer, frame: &frame)
-        case .sequenceExpr:       self.sequenceExpr!.analyzeComplexity(analyzer: &analyzer, frame: &frame)
-        case .functionCallExpr:   self.functionCallExpr!.analyzeComplexity(analyzer: &analyzer, frame: &frame)
-        case .tupleExpr:          self.tupleExpr!.analyzeComplexity(analyzer: &analyzer, frame: &frame)
-        default:                  fatalError("unsupported: \(debugDescription)")
+        case .assignmentExpr:
+            self.assignmentExpr!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, frame: &frame, selfType: selfType)
+        case .booleanLiteralExpr:
+            self.booleanLiteralExpr!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, frame: &frame, selfType: selfType)
+        case .declReferenceExpr:
+            break
+        case .integerLiteralExpr:
+            self.integerLiteralExpr!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, frame: &frame, selfType: selfType)
+        case .binaryOperatorExpr:
+            self.binaryOperatorExpr!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, frame: &frame, selfType: selfType)
+        case .memberAccessExpr:
+            self.memberAccessExpr!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, frame: &frame, selfType: selfType)
+        case .nilLiteralExpr:
+            self.nilLiteralExpr!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, frame: &frame, selfType: selfType)
+        case .sequenceExpr:
+            self.sequenceExpr!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, frame: &frame, selfType: selfType)
+        case .functionCallExpr:
+            self.functionCallExpr!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, frame: &frame, selfType: selfType)
+        case .tupleExpr:
+            self.tupleExpr!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, frame: &frame, selfType: selfType)
+        default:
+            fatalError("unsupported: \(debugDescription)")
         }
     }
 }

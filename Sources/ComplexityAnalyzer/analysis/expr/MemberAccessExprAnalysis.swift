@@ -1,10 +1,13 @@
 
 import SwiftSyntax
+import SymbolResolver
 
 extension MemberAccessExprSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
+        symbolResolver: inout SymbolResolver,
         analyzer: inout ComplexityAnalyzer,
-        frame: inout CodeBlockFrame
+        frame: inout CodeBlockFrame,
+        selfType: String
     ) {
         var newFrame = frame.subFrame(
             visibility: frame.visibility,

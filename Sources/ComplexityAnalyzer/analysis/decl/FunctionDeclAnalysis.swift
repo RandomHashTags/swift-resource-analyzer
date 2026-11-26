@@ -1,9 +1,11 @@
 
 import AnalyzerUtilities
 import SwiftSyntax
+import SymbolResolver
 
-extension FunctionDeclSyntax {
-    func _analyzeComplexity(
+extension FunctionDeclSyntax: SyntaxComplexityAnalyzerProtocol {
+    func analyzeComplexity(
+        symbolResolver: inout SymbolResolver,
         analyzer: inout ComplexityAnalyzer,
         frame: inout CodeBlockFrame,
         selfType: String
@@ -32,7 +34,12 @@ extension FunctionDeclSyntax {
                     isStatic: modifiers.contains(.init(name: .keyword(.static)))
                 )
             }
-            body.statements.analyzeComplexity(analyzer: &analyzer, frame: &newFrame)
+            body.statements.analyzeComplexity(
+                symbolResolver: &symbolResolver,
+                analyzer: &analyzer,
+                frame: &newFrame,
+                selfType: selfType
+            )
             frame.childFrames.append(.external(symbol: "\(name)", label: newFrame.label))
             analyzer.frames[newFrame.uuid] = newFrame
         }

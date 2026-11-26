@@ -1,10 +1,13 @@
 
 import SwiftSyntax
+import SymbolResolver
 
 extension StructDeclSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
+        symbolResolver: inout SymbolResolver,
         analyzer: inout ComplexityAnalyzer,
-        frame: inout CodeBlockFrame
+        frame: inout CodeBlockFrame,
+        selfType: String
     ) {
         var newFrame = CodeBlockFrame(
             visibility: modifiers.symbolVisibility ?? frame.visibility,
@@ -12,7 +15,12 @@ extension StructDeclSyntax: SyntaxComplexityAnalyzerProtocol {
             scope: .item(type: name.text, item: "", isStatic: false)
         )
         for member in self.memberBlock.members {
-            member.decl.analyzeDeclComplexity(analyzer: &analyzer, frame: &newFrame)
+            member.decl.analyzeDeclComplexity(
+                symbolResolver: &symbolResolver,
+                analyzer: &analyzer,
+                frame: &newFrame,
+                selfType: selfType
+            )
         }
         analyzer.frames[newFrame.uuid] = newFrame
     }

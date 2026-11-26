@@ -1,11 +1,14 @@
 
 import AnalyzerUtilities
 import SwiftSyntax
+import SymbolResolver
 
 extension VariableDeclSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
+        symbolResolver: inout SymbolResolver,
         analyzer: inout ComplexityAnalyzer,
-        frame: inout CodeBlockFrame
+        frame: inout CodeBlockFrame,
+        selfType: String
     ) {
         for binding in bindings {
             let localVariableName:String
@@ -46,7 +49,12 @@ extension VariableDeclSyntax: SyntaxComplexityAnalyzerProtocol {
                     type: localVariableType
                 ))
 
-                initalizer.value.analyzeExprComplexity(analyzer: &analyzer, frame: &frame)
+                initalizer.value.analyzeExprComplexity(
+                    symbolResolver: &symbolResolver,
+                    analyzer: &analyzer,
+                    frame: &frame,
+                    selfType: selfType
+                )
             } else {
                 frame.localVariables.append(.init(
                     name: localVariableName,

@@ -3,16 +3,19 @@
 import SwiftSyntax
 import SwiftSyntaxMacros
 import SwiftParser
+import SymbolResolver
 import Testing
 
 @Suite
 struct AnalyzerTests {
+    let selfType = "// TODO: fixme?"
 }
 
 // MARK: globals
 extension AnalyzerTests {
     @Test
     func example() throws {
+        var symbolResolver = SymbolResolver()
         var analyzer = ComplexityAnalyzer()
         let sourceFile = SourceFileSyntax(statements: """
         func simple(a: Int, b: Int) -> Int {
@@ -27,7 +30,11 @@ extension AnalyzerTests {
             false || true && true ? 0 : Bool.random() ? thingOne() : Test().thingTwo()
         }
         """)
-        FileAnalysis(file: sourceFile, fileName: "testExample").analyzeComplexity(analyzer: &analyzer)
+        FileAnalysis(file: sourceFile, fileName: "testExample").analyzeComplexity(
+            symbolResolver: &symbolResolver,
+            analyzer: &analyzer,
+            selfType: selfType
+        )
         for frame in analyzer.frames {
             print(frame.value)
         }
@@ -39,6 +46,7 @@ extension AnalyzerTests {
 extension AnalyzerTests {
     @Test
     func testStruct() {
+        var symbolResolver = SymbolResolver()
         var analyzer = ComplexityAnalyzer()
         let sourceFile = SourceFileSyntax(statements: """
         struct Test: Sendable {
@@ -48,7 +56,11 @@ extension AnalyzerTests {
             }
         }
         """)
-        FileAnalysis(file: sourceFile, fileName: "testStruct").analyzeComplexity(analyzer: &analyzer)
+        FileAnalysis(file: sourceFile, fileName: "testStruct").analyzeComplexity(
+            symbolResolver: &symbolResolver,
+            analyzer: &analyzer,
+            selfType: selfType
+        )
         for frame in analyzer.frames {
             print(frame.value)
         }
@@ -59,6 +71,7 @@ extension AnalyzerTests {
 extension AnalyzerTests {
     @Test
     func testExtension() {
+        var symbolResolver = SymbolResolver()
         var analyzer = ComplexityAnalyzer()
         let sourceFile = SourceFileSyntax(statements: """
         extension Test {
@@ -67,7 +80,11 @@ extension AnalyzerTests {
             }
         }
         """)
-        FileAnalysis(file: sourceFile, fileName: "testExtension").analyzeComplexity(analyzer: &analyzer)
+        FileAnalysis(file: sourceFile, fileName: "testExtension").analyzeComplexity(
+            symbolResolver: &symbolResolver,
+            analyzer: &analyzer,
+            selfType: selfType
+        )
         for frame in analyzer.frames {
             print(frame.value)
         }
@@ -78,6 +95,7 @@ extension AnalyzerTests {
 extension AnalyzerTests {
     @Test
     func testDefer() {
+        var symbolResolver = SymbolResolver()
         var analyzer = ComplexityAnalyzer()
         let sourceFile = SourceFileSyntax(statements: """
         func dewieDefer() -> Int {
@@ -91,7 +109,11 @@ extension AnalyzerTests {
             return value
         }
         """)
-        FileAnalysis(file: sourceFile, fileName: "testDefer").analyzeComplexity(analyzer: &analyzer)
+        FileAnalysis(file: sourceFile, fileName: "testDefer").analyzeComplexity(
+            symbolResolver: &symbolResolver,
+            analyzer: &analyzer,
+            selfType: selfType
+        )
         for frame in analyzer.frames {
             print(frame.value)
         }
@@ -102,6 +124,7 @@ extension AnalyzerTests {
 extension AnalyzerTests {
     @Test
     func testForLoop() {
+        var symbolResolver = SymbolResolver()
         var analyzer = ComplexityAnalyzer()
         let sourceFile = SourceFileSyntax(statements: """
         func thingTwo(one: Int, two: Int, three: [Int]) -> Int {
@@ -115,7 +138,11 @@ extension AnalyzerTests {
             return one + item + two
         }
         """)
-        FileAnalysis(file: sourceFile, fileName: "testForLoop").analyzeComplexity(analyzer: &analyzer)
+        FileAnalysis(file: sourceFile, fileName: "testForLoop").analyzeComplexity(
+            symbolResolver: &symbolResolver,
+            analyzer: &analyzer,
+            selfType: selfType
+        )
         for frame in analyzer.frames {
             print(frame.value)
         }
@@ -126,6 +153,7 @@ extension AnalyzerTests {
 extension AnalyzerTests {
     @Test
     func testWhileLoop() {
+        var symbolResolver = SymbolResolver()
         var analyzer = ComplexityAnalyzer()
         let sourceFile = SourceFileSyntax(statements: """
         func whileIOughta() -> Int {
@@ -142,7 +170,11 @@ extension AnalyzerTests {
             return i
         }
         """)
-        FileAnalysis(file: sourceFile, fileName: "testWhileLoop").analyzeComplexity(analyzer: &analyzer)
+        FileAnalysis(file: sourceFile, fileName: "testWhileLoop").analyzeComplexity(
+            symbolResolver: &symbolResolver,
+            analyzer: &analyzer,
+            selfType: selfType
+        )
         for frame in analyzer.frames {
             print(frame.value)
         }
@@ -153,6 +185,7 @@ extension AnalyzerTests {
 extension AnalyzerTests {
     @Test
     func testComments() {
+        var symbolResolver = SymbolResolver()
         var analyzer = ComplexityAnalyzer()
         let sourceFile = SourceFileSyntax(statements: """
         func who() -> Bool {
@@ -164,7 +197,11 @@ extension AnalyzerTests {
             return true
         }
         """)
-        FileAnalysis(file: sourceFile, fileName: "testComments").analyzeComplexity(analyzer: &analyzer)
+        FileAnalysis(file: sourceFile, fileName: "testComments").analyzeComplexity(
+            symbolResolver: &symbolResolver,
+            analyzer: &analyzer,
+            selfType: selfType
+        )
         #expect(analyzer.frames.count == 2)
     }
 }

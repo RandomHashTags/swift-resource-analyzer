@@ -1,6 +1,7 @@
 
 import AnalyzerUtilities
 import SwiftSyntax
+import SymbolResolver
 
 private func localVariableTypeIsSupported(type: LiteralType) -> Bool {
     switch type {
@@ -13,8 +14,10 @@ private func localVariableTypeIsSupported(type: LiteralType) -> Bool {
 
 extension SequenceExprSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
+        symbolResolver: inout SymbolResolver,
         analyzer: inout ComplexityAnalyzer,
-        frame: inout CodeBlockFrame
+        frame: inout CodeBlockFrame,
+        selfType: String
     ) {
         var newFrame = frame.subFrame(
             visibility: frame.visibility,
@@ -24,14 +27,21 @@ extension SequenceExprSyntax: SyntaxComplexityAnalyzerProtocol {
             analyzeAssignmentComplexity(frame: &newFrame, index: index)
         } else if let index = elements.firstIndex(where: { $0.kind == .unresolvedTernaryExpr }) {
             analyzeUnresolvedTernaryComplexity(
+                symbolResolver: &symbolResolver,
                 analyzer: &analyzer,
                 frame: &newFrame,
+                selfType: selfType,
                 startIndex: elements.startIndex,
                 ternaryIndex: index
             )
         } else {
             for element in elements {
-                element.analyzeExprComplexity(analyzer: &analyzer, frame: &newFrame)
+                element.analyzeExprComplexity(
+                    symbolResolver: &symbolResolver,
+                    analyzer: &analyzer,
+                    frame: &newFrame,
+                    selfType: selfType
+                )
             }
         }
         frame.siblingFrames.append(.local(newFrame))
@@ -104,18 +114,30 @@ extension SequenceExprSyntax {
 // MARK: ternary
 extension SequenceExprSyntax {
     private func analyzeUnresolvedTernaryComplexity(
+        symbolResolver: inout SymbolResolver,
         analyzer: inout ComplexityAnalyzer,
         frame: inout CodeBlockFrame,
+        selfType: String,
         startIndex: SyntaxChildrenIndex, 
         ternaryIndex: SyntaxChildrenIndex
     ) {
         let conditionItems = elements[startIndex..<ternaryIndex]
         for conditionItem in conditionItems {
-            conditionItem.analyzeExprComplexity(analyzer: &analyzer, frame: &frame)
+            conditionItem.analyzeExprComplexity(
+                symbolResolver: &symbolResolver,
+                analyzer: &analyzer,
+                frame: &frame,
+                selfType: selfType
+            )
         }
 
         let ternary = elements[ternaryIndex].unresolvedTernaryExpr!
-        ternary.thenExpression.analyzeExprComplexity(analyzer: &analyzer, frame: &frame)
+        ternary.thenExpression.analyzeExprComplexity(
+            symbolResolver: &symbolResolver,
+            analyzer: &analyzer,
+            frame: &frame,
+            selfType: selfType
+        )
 
         let unresolvedTernaryIndexes = elements[elements.index(after: ternaryIndex)...].compactMap({
             $0.is(UnresolvedTernaryExprSyntax.self) ? elements.index(of: $0) : nil
@@ -124,7 +146,12 @@ extension SequenceExprSyntax {
         if unresolvedTernaryIndexes.isEmpty {
             let elseItems = elements[elements.index(after: ternaryIndex)...]
             for elseItem in elseItems {
-                elseItem.analyzeExprComplexity(analyzer: &analyzer, frame: &frame)
+                elseItem.analyzeExprComplexity(
+                    symbolResolver: &symbolResolver,
+                    analyzer: &analyzer,
+                    frame: &frame,
+                    selfType: selfType
+                )
             }
         } else {
             for (i, otherTernaryIndex) in unresolvedTernaryIndexes.enumerated() {
@@ -135,8 +162,10 @@ extension SequenceExprSyntax {
                     label: "ternary expr: \(elements[otherStartIndex..<endIndex].map({ $0.trimmedDescription }).joined(separator: " "))"
                 )
                 analyzeUnresolvedTernaryComplexity(
+                    symbolResolver: &symbolResolver,
                     analyzer: &analyzer,
                     frame: &newFrame,
+                    selfType: selfType,
                     startIndex: elements.index(before: otherTernaryIndex),
                     ternaryIndex: otherTernaryIndex
                 )
