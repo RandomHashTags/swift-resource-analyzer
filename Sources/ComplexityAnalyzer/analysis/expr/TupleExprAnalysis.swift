@@ -6,22 +6,19 @@ extension TupleExprSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
         symbolResolver: inout SymbolResolver,
         analyzer: inout ComplexityAnalyzer,
-        frame: inout CodeBlockFrame,
-        selfType: String
-    ) {
-        var newFrame = frame.subFrame(
-            visibility: frame.visibility,
-            label: "tuple expr: \(trimmedDescription)"
-        )
-        newFrame.scope = .frameID(frame.uuid)
+        symbol: ComplexSymbol,
+        currentScope: inout ComplexityScope
+    ) -> ComplexityScope? {
         for element in elements {
-            element.expression.analyzeExprComplexity(
+            if let c = element.expression.analyzeExprComplexity(
                 symbolResolver: &symbolResolver,
                 analyzer: &analyzer,
-                frame: &newFrame,
-                selfType: selfType
-            )
+                symbol: symbol,
+                currentScope: &currentScope
+            ) {
+                currentScope.children.append(c)
+            }
         }
-        frame.siblingFrames.append(.local(newFrame))
+        return nil
     }
 }

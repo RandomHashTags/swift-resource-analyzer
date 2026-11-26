@@ -4,7 +4,6 @@ import SwiftSyntax
 
 extension TypeAliasDeclSyntax {
     func parseSymbol(
-        module: String,
         typeScope: ComplexSymbolTypeScope,
         generics: Set<LiteralGenericParameter>
     ) -> ComplexSymbol {
@@ -16,10 +15,9 @@ extension TypeAliasDeclSyntax {
             whereClause: genericWhereClause
         ))
         return .init(
-            module: module,
             typeScope: typeScope,
             name: name.text,
-            genericParameters: nil,
+            genericParameters: [],
             parameters: [],
             syntax: Syntax.init(self)
         )

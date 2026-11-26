@@ -6,34 +6,36 @@ extension WhileStmtSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
         symbolResolver: inout SymbolResolver,
         analyzer: inout ComplexityAnalyzer,
-        frame: inout CodeBlockFrame,
-        selfType: String
-    ) {
-        var conditionFrame = frame.subFrame(
-            visibility: frame.visibility,
-            label: "while loop: \(conditions.trimmedDescription)"
-        )
+        symbol: ComplexSymbol,
+        currentScope: inout ComplexityScope
+    ) -> ComplexityScope? {
+        var scope = currentScope.newChild(label: "while stmt")
         for condition in conditions {
-            condition.analyzeComplexity(
+            if let c = condition.analyzeComplexity(
                 symbolResolver: &symbolResolver,
                 analyzer: &analyzer,
-                frame: &conditionFrame,
-                selfType: selfType
-            )
+                symbol: symbol,
+                currentScope: &scope
+            ) {
+                scope.children.append(c)
+            }
         }
 
-        var loopFrame = conditionFrame.subFrame(
-            visibility: frame.visibility,
-            label: "while loop body"
-        )
+        var bodyScope = scope.newChild(label: "while body")
         body.statements.analyzeComplexity(
             symbolResolver: &symbolResolver,
             analyzer: &analyzer,
-            frame: &loopFrame,
-            selfType: selfType
+            symbol: symbol,
+            currentScope: &bodyScope
         )
 
-        conditionFrame.subFrames.append(.local(loopFrame))
-        frame.subFrames.append(.local(conditionFrame))
+        scope.children.append(bodyScope)
+
+        currentScope.time.append(.init(
+            label: "while loop: \(conditions.trimmedDescription)",
+            lowerBound: .unknown,
+            upperBound: .unknown
+        ))
+        return scope
     }
 }

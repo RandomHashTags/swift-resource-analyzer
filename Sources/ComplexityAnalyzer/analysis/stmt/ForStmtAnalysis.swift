@@ -6,15 +6,12 @@ extension ForStmtSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
         symbolResolver: inout SymbolResolver,
         analyzer: inout ComplexityAnalyzer,
-        frame: inout CodeBlockFrame,
-        selfType: String
-    ) {
-        var newFrame = frame.subFrame(
-            visibility: frame.visibility,
-            label: "for iteration: \(sequence.trimmedDescription)"
-        )
+        symbol: ComplexSymbol,
+        currentScope: inout ComplexityScope
+    ) -> ComplexityScope? {
+        var scope = currentScope.newChild(label: "for stmt")
         if let identifier = pattern.as(IdentifierPatternSyntax.self) {
-            newFrame.localVariables.append(.init(
+            scope.localVariables.append(.init(
                 name: identifier.identifier.text,
                 type: .any // TODO: fix
             ))
@@ -22,8 +19,8 @@ extension ForStmtSyntax: SyntaxComplexityAnalyzerProtocol {
         body.statements.analyzeComplexity(
             symbolResolver: &symbolResolver,
             analyzer: &analyzer,
-            frame: &newFrame,
-            selfType: selfType
+            symbol: symbol,
+            currentScope: &scope
         )
 
         if let list = sequence.sequenceExpr {
@@ -34,9 +31,17 @@ extension ForStmtSyntax: SyntaxComplexityAnalyzerProtocol {
                 if let binaryOpExpr = expr.binaryOperatorExpr {
                     switch binaryOpExpr.operator.text {
                     case "..<":
-                        timeComplexity = .init(label: "iterate ClosedRange")
+                        timeComplexity = .init(
+                            label: "iterate ClosedRange",
+                            lowerBound: .unknown,
+                            upperBound: .unknown
+                        )
                     case "...":
-                        timeComplexity = .init(label: "iterate Range")
+                        timeComplexity = .init(
+                            label: "iterate Range",
+                            lowerBound: .unknown,
+                            upperBound: .unknown
+                        )
                     default:
                         fatalError("unsupported: \(binaryOpExpr.debugDescription)")
                     }
@@ -51,30 +56,31 @@ extension ForStmtSyntax: SyntaxComplexityAnalyzerProtocol {
                 }
             }
             if let timeComplexity {
-                newFrame.complexities.append(.init(
-                    time: timeComplexity
-                ))
+                scope.time.append(timeComplexity)
             }
         } else if let decl = sequence.declReferenceExpr {
-            let referencedLocalVariables = frame.localVariables.filter({ $0.name == decl.baseName.text })
+            let referencedLocalVariables = currentScope.localVariables.filter({ $0.name == decl.baseName.text })
             if let referencedLocalVariable = referencedLocalVariables.first {
                 if referencedLocalVariable.type.isArray {
-                    newFrame.complexities.append(.init(
-                        time: .init(
-                            label: "iterate \(referencedLocalVariable.type)",
-                            lowerBound: .localVariableElementCount(referencedLocalVariable.name),
-                            upperBound: .localVariableElementCount(referencedLocalVariable.name)
-                        )
+                    scope.time.append(.init(
+                        label: "iterate \(referencedLocalVariable.type)",
+                        lowerBound: .localVariableElementCount(referencedLocalVariable.name),
+                        upperBound: .localVariableElementCount(referencedLocalVariable.name)
                     ))
                 } else {
-                    fatalError("unsupported: \(sequence.debugDescription)")
+                    fatalError("unsupported: \(decl.debugDescription)")
                 }
             } else {
-                fatalError("unsupported: \(sequence.debugDescription)")
+                fatalError("unsupported: \(decl.debugDescription)")
             }
         } else {
             fatalError("unsupported: \(sequence.debugDescription)")
         }
-        frame.subFrames.append(.local(newFrame))
+        currentScope.time.append(.init(
+            label: "for loop: \(sequence.trimmedDescription)",
+            lowerBound: .unknown,
+            upperBound: .unknown
+        ))
+        return scope
     }
 }

@@ -4,7 +4,6 @@ import SwiftSyntax
 
 extension InitializerDeclSyntax {
     func parseSymbol(
-        module: String,
         typeScope: ComplexSymbolTypeScope,
         generics: Set<LiteralGenericParameter>
     ) -> ComplexSymbol {
@@ -19,10 +18,9 @@ extension InitializerDeclSyntax {
             whereClause: genericWhereClause
         ))
         return .init(
-            module: module,
             typeScope: typeScope,
             name: "init\(self.optionalMark == nil ? "" : "?")(\(argumentsId))",
-            genericParameters: nil,
+            genericParameters: [],
             parameters: signature.parameterClause.parameters.toLocalVariables(selfType: selfType, generics: generics),
             syntax: Syntax.init(self)
         )

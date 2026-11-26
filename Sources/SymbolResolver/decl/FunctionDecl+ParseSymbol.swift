@@ -4,7 +4,6 @@ import SwiftSyntax
 
 extension FunctionDeclSyntax {
     func parseSymbol(
-        module: String,
         typeScope: ComplexSymbolTypeScope,
         generics: Set<LiteralGenericParameter>
     ) -> ComplexSymbol {
@@ -39,10 +38,9 @@ extension FunctionDeclSyntax {
             newTypeScope[newTypeScope.count-1] += " (value)"
         }
         return .init(
-            module: module,
             typeScope: newTypeScope,
             name: "\(name.text)(\(argumentsId))\(asyncSignature)\(returnSignature)",
-            genericParameters: nil,
+            genericParameters: [],
             parameters: signature.parameterClause.parameters.toLocalVariables(selfType: selfType, generics: generics),
             syntax: Syntax(self)
         )

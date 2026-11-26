@@ -11,18 +11,22 @@ extension FileAnalysis {
     package func analyzeComplexity(
         symbolResolver: inout SymbolResolver,
         analyzer: inout ComplexityAnalyzer,
-        selfType: String
-    ) {
-        var frame = CodeBlockFrame(
-            visibility: .internal,
-            label: fileName,
-            scope: .global
+        module: String
+    ) -> [ComplexityScope] {
+        let symbol = ComplexSymbol(
+            typeScope: .init(module: module),
+            name: "",
+            genericParameters: [],
+            parameters: [],
+            syntax: Syntax(file)
         )
+        var globalScope = ComplexityScope(label: fileName)
         file.statements.analyzeComplexity(
             symbolResolver: &symbolResolver,
             analyzer: &analyzer,
-            frame: &frame,
-            selfType: selfType
+            symbol: symbol,
+            currentScope: &globalScope
         )
+        return globalScope.children
     }
 }

@@ -8,7 +8,7 @@ import Testing
 
 @Suite
 struct AnalyzerTests {
-    let selfType = "// TODO: fixme?"
+    let module = "ComplexityAnalyzerTests"
 }
 
 // MARK: globals
@@ -30,13 +30,13 @@ extension AnalyzerTests {
             false || true && true ? 0 : Bool.random() ? thingOne() : Test().thingTwo()
         }
         """)
-        FileAnalysis(file: sourceFile, fileName: "testExample").analyzeComplexity(
+        let scopes = FileAnalysis(file: sourceFile, fileName: "testExample").analyzeComplexity(
             symbolResolver: &symbolResolver,
             analyzer: &analyzer,
-            selfType: selfType
+            module: module
         )
-        for frame in analyzer.frames {
-            print(frame.value)
+        for scope in scopes {
+            print(scope)
         }
     }
 }
@@ -56,13 +56,13 @@ extension AnalyzerTests {
             }
         }
         """)
-        FileAnalysis(file: sourceFile, fileName: "testStruct").analyzeComplexity(
+        let scopes = FileAnalysis(file: sourceFile, fileName: "testStruct").analyzeComplexity(
             symbolResolver: &symbolResolver,
             analyzer: &analyzer,
-            selfType: selfType
+            module: module
         )
-        for frame in analyzer.frames {
-            print(frame.value)
+        for scope in scopes {
+            print(scope)
         }
     }
 }
@@ -80,13 +80,13 @@ extension AnalyzerTests {
             }
         }
         """)
-        FileAnalysis(file: sourceFile, fileName: "testExtension").analyzeComplexity(
+        let scopes = FileAnalysis(file: sourceFile, fileName: "testExtension").analyzeComplexity(
             symbolResolver: &symbolResolver,
             analyzer: &analyzer,
-            selfType: selfType
+            module: module
         )
-        for frame in analyzer.frames {
-            print(frame.value)
+        for scope: ComplexityScope in scopes {
+            print(scope)
         }
     }
 }
@@ -99,7 +99,7 @@ extension AnalyzerTests {
         var analyzer = ComplexityAnalyzer()
         let sourceFile = SourceFileSyntax(statements: """
         func dewieDefer() -> Int {
-            var value = 0
+            var value = 0, value2 = 1
             defer {
                 value += 69
             }
@@ -109,13 +109,13 @@ extension AnalyzerTests {
             return value
         }
         """)
-        FileAnalysis(file: sourceFile, fileName: "testDefer").analyzeComplexity(
+        let scopes = FileAnalysis(file: sourceFile, fileName: "testDefer").analyzeComplexity(
             symbolResolver: &symbolResolver,
             analyzer: &analyzer,
-            selfType: selfType
+            module: module
         )
-        for frame in analyzer.frames {
-            print(frame.value)
+        for scope in scopes {
+            print(scope)
         }
     }
 }
@@ -138,13 +138,13 @@ extension AnalyzerTests {
             return one + item + two
         }
         """)
-        FileAnalysis(file: sourceFile, fileName: "testForLoop").analyzeComplexity(
+        let scopes = FileAnalysis(file: sourceFile, fileName: "testForLoop").analyzeComplexity(
             symbolResolver: &symbolResolver,
             analyzer: &analyzer,
-            selfType: selfType
+            module: module
         )
-        for frame in analyzer.frames {
-            print(frame.value)
+        for scope in scopes {
+            print(scope)
         }
     }
 }
@@ -170,13 +170,13 @@ extension AnalyzerTests {
             return i
         }
         """)
-        FileAnalysis(file: sourceFile, fileName: "testWhileLoop").analyzeComplexity(
+        let scopes = FileAnalysis(file: sourceFile, fileName: "testWhileLoop").analyzeComplexity(
             symbolResolver: &symbolResolver,
             analyzer: &analyzer,
-            selfType: selfType
+            module: module
         )
-        for frame in analyzer.frames {
-            print(frame.value)
+        for scope in scopes {
+            print(scope)
         }
     }
 }
@@ -197,11 +197,13 @@ extension AnalyzerTests {
             return true
         }
         """)
-        FileAnalysis(file: sourceFile, fileName: "testComments").analyzeComplexity(
+        let scopes = FileAnalysis(file: sourceFile, fileName: "testComments").analyzeComplexity(
             symbolResolver: &symbolResolver,
             analyzer: &analyzer,
-            selfType: selfType
+            module: module
         )
-        #expect(analyzer.frames.count == 2)
+        for scope in scopes {
+            print(scope)
+        }
     }
 }

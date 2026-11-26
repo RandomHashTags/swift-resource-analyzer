@@ -2,36 +2,42 @@
 import SwiftSyntax
 import SymbolResolver
 
-extension CodeBlockItemListSyntax: SyntaxComplexityAnalyzerProtocol {
+extension CodeBlockItemListSyntax {
     func analyzeComplexity(
         symbolResolver: inout SymbolResolver,
         analyzer: inout ComplexityAnalyzer,
-        frame: inout CodeBlockFrame,
-        selfType: String
+        symbol: ComplexSymbol,
+        currentScope: inout ComplexityScope
     ) {
         for statement in self {
             switch statement.item {
             case .decl(let decl):
-                decl.analyzeDeclComplexity(
+                if let c = decl.analyzeDeclComplexity(
                     symbolResolver: &symbolResolver,
                     analyzer: &analyzer,
-                    frame: &frame,
-                    selfType: selfType
-                )
+                    symbol: symbol,
+                    currentScope: &currentScope
+                ) {
+                    currentScope.children.append(c)
+                }
             case .expr(let expr):
-                expr.analyzeExprComplexity(
+                if let c = expr.analyzeExprComplexity(
                     symbolResolver: &symbolResolver,
                     analyzer: &analyzer,
-                    frame: &frame,
-                    selfType: selfType
-                )
+                    symbol: symbol,
+                    currentScope: &currentScope
+                ) {
+                    currentScope.children.append(c)
+                }
             case .stmt(let stmt):
-                stmt.analyzeStmtComplexity(
+                if let c = stmt.analyzeStmtComplexity(
                     symbolResolver: &symbolResolver,
                     analyzer: &analyzer,
-                    frame: &frame,
-                    selfType: selfType
-                )
+                    symbol: symbol,
+                    currentScope: &currentScope
+                ) {
+                    currentScope.children.append(c)
+                }
             }
         }
     }

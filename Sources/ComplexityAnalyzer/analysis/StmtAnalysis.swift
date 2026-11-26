@@ -6,19 +6,38 @@ extension StmtSyntaxProtocol {
     func analyzeStmtComplexity(
         symbolResolver: inout SymbolResolver,
         analyzer: inout ComplexityAnalyzer,
-        frame: inout CodeBlockFrame,
-        selfType: String
-    ) {
-        let selfType = "// TODO: fixme?"
+        symbol: ComplexSymbol,
+        currentScope: inout ComplexityScope
+    ) -> ComplexityScope? {
         switch kind {
         case .deferStmt:
-            self.as(DeferStmtSyntax.self)!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, frame: &frame, selfType: selfType)
+            return self.as(DeferStmtSyntax.self)!.analyzeComplexity(
+                symbolResolver: &symbolResolver,
+                analyzer: &analyzer,
+                symbol: symbol,
+                currentScope: &currentScope
+            )
         case .forStmt:
-            self.as(ForStmtSyntax.self)!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, frame: &frame, selfType: selfType)
+            return self.as(ForStmtSyntax.self)!.analyzeComplexity(
+                symbolResolver: &symbolResolver,
+                analyzer: &analyzer,
+                symbol: symbol,
+                currentScope: &currentScope
+            )
         case .returnStmt:
-            self.as(ReturnStmtSyntax.self)!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, frame: &frame, selfType: selfType)
+            return self.as(ReturnStmtSyntax.self)!.analyzeComplexity(
+                symbolResolver: &symbolResolver,
+                analyzer: &analyzer,
+                symbol: symbol,
+                currentScope: &currentScope
+            )
         case .whileStmt:
-            self.as(WhileStmtSyntax.self)!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, frame: &frame, selfType: selfType)
+            return self.as(WhileStmtSyntax.self)!.analyzeComplexity(
+                symbolResolver: &symbolResolver,
+                analyzer: &analyzer,
+                symbol: symbol,
+                currentScope: &currentScope
+            )
         default:
             fatalError("unsupported: \(debugDescription)")
         }

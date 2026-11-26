@@ -1,5 +1,4 @@
 
-/*
 import SwiftSyntax
 import SymbolResolver
 
@@ -7,14 +6,18 @@ extension DeclReferenceExprSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
         symbolResolver: inout SymbolResolver,
         analyzer: inout ComplexityAnalyzer,
-        frame: inout CodeBlockFrame,
-        selfType: String
-    ) {
-        let isStatic = baseFuncCall.leftParen == nil && baseFuncCall.rightParen == nil
-            frame.scope = .item(
-                type: declRef.baseName.text,
-                item: declName.baseName.text,
-                isStatic: isStatic
-            )
+        symbol: ComplexSymbol,
+        currentScope: inout ComplexityScope
+    ) -> ComplexityScope? {
+        let timeComplexity = TimeComplexity(
+            label: "decl reference: \(baseName.text)",
+            lowerBound: .integerLiteral(1),
+            upperBound: .integerLiteral(1)
+        )
+        currentScope.time.append(timeComplexity)
+        return .init(
+            label: timeComplexity.label,
+            time: [timeComplexity]
+        )
     }
-}*/
+}

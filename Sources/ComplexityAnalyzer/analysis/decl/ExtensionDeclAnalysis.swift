@@ -6,26 +6,20 @@ extension ExtensionDeclSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
         symbolResolver: inout SymbolResolver,
         analyzer: inout ComplexityAnalyzer,
-        frame: inout CodeBlockFrame,
-        selfType: String
-    ) {
-        var newFrame = CodeBlockFrame(
-            visibility: modifiers.symbolVisibility ?? frame.visibility,
-            label: "extension decl: \(extendedType.trimmedDescription)",
-            scope: .item(
-                type: extendedType.trimmedDescription,
-                item: "",
-                isStatic: false
-            )
-        )
+        symbol: ComplexSymbol,
+        currentScope: inout ComplexityScope
+    ) -> ComplexityScope? {
+        var scope = currentScope.newChild(label: "extension declared")
         for member in memberBlock.members {
-            member.decl.analyzeDeclComplexity(
+            if let c = member.decl.analyzeDeclComplexity(
                 symbolResolver: &symbolResolver,
                 analyzer: &analyzer,
-                frame: &newFrame,
-                selfType: selfType
-            )
+                symbol: symbol,
+                currentScope: &scope
+            ) {
+                scope.children.append(c)
+            }
         }
-        frame.childFrames.append(.local(newFrame))
+        return scope
     }
 }

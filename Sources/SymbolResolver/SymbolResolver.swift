@@ -14,13 +14,13 @@ extension SymbolResolver {
         module: String,
         sourceFile: SourceFileSyntax
     ) throws(ResolveError) {
+        let typeScope = ComplexSymbolTypeScope(module: module)
         for stmt in sourceFile.statements {
             var symbols = [ComplexSymbol]()
             switch stmt.item {
             case .decl(let decl):
                 symbols = decl.parseSymbols(
-                    module: module,
-                    typeScope: .init(),
+                    typeScope: typeScope,
                     generics: []
                 )
 

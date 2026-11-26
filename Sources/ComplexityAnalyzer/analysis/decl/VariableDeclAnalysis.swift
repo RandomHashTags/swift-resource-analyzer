@@ -7,9 +7,11 @@ extension VariableDeclSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
         symbolResolver: inout SymbolResolver,
         analyzer: inout ComplexityAnalyzer,
-        frame: inout CodeBlockFrame,
-        selfType: String
-    ) {
+        symbol: ComplexSymbol,
+        currentScope: inout ComplexityScope
+    ) -> ComplexityScope? {
+        var scope = currentScope.newChild(label: "variables declared")
+        var declaredVariables = [LocalVariable]()
         for binding in bindings {
             let localVariableName:String
             if let variableIdentifier = binding.pattern.as(IdentifierPatternSyntax.self) {
@@ -44,23 +46,36 @@ extension VariableDeclSyntax: SyntaxComplexityAnalyzerProtocol {
                         localVariableType = .float
                     }
                 }
-                frame.localVariables.append(.init(
+                let declaredVariable = LocalVariable(
                     name: localVariableName,
                     type: localVariableType
-                ))
+                )
+                scope.localVariables.append(declaredVariable)
+                declaredVariables.append(declaredVariable)
 
-                initalizer.value.analyzeExprComplexity(
+                if let c = initalizer.value.analyzeExprComplexity(
                     symbolResolver: &symbolResolver,
                     analyzer: &analyzer,
-                    frame: &frame,
-                    selfType: selfType
-                )
+                    symbol: symbol,
+                    currentScope: &scope
+                ) {
+                    scope.children.append(c)
+                }
             } else {
-                frame.localVariables.append(.init(
+                let declaredVariable = LocalVariable(
                     name: localVariableName,
                     type: localVariableType
-                ))
+                )
+                scope.localVariables.append(declaredVariable)
+                declaredVariables.append(declaredVariable)
             }
         }
+        currentScope.time.append(.init(
+            label: "variable declarations: \(declaredVariables.map({ $0.name }).joined(separator: ", "))",
+            lowerBound: .unknown,
+            upperBound: .unknown
+        ))
+        currentScope.localVariables.append(contentsOf: declaredVariables)
+        return scope
     }
 }

@@ -4,7 +4,6 @@ import SwiftSyntax
 
 extension EnumCaseDeclSyntax {
     func parseSymbols(
-        module: String,
         typeScope: ComplexSymbolTypeScope,
         generics: Set<LiteralGenericParameter>
     ) -> [ComplexSymbol] {
@@ -18,10 +17,9 @@ extension EnumCaseDeclSyntax {
                 argumentsId = ""
             }
             symbols.append(.init(
-                module: module,
                 typeScope: typeScope,
                 name: "\(element.name.text)\(argumentsId)",
-                genericParameters: nil,
+                genericParameters: [],
                 parameters: element.parameterClause?.parameters.toLocalVariables(selfType: selfType, generics: generics) ?? [],
                 syntax: Syntax(element)
             ))

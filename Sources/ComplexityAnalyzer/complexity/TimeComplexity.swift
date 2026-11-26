@@ -6,10 +6,10 @@ package struct TimeComplexity: Sendable {
     package internal(set) var lowerBound:ComplexityBound
     package internal(set) var upperBound:ComplexityBound
 
-    init(
+    package init(
         label: String,
-        lowerBound: ComplexityBound = .unknown,
-        upperBound: ComplexityBound = .unknown
+        lowerBound: ComplexityBound,
+        upperBound: ComplexityBound
     ) {
         self.label = label
         self.lowerBound = lowerBound

@@ -1,9 +1,15 @@
 
 public struct ComplexSymbolTypeScope: Sendable {
+
+    let module:String
+
     @usableFromInline
     var _storage:[String]
 
-    init() {
+    package init(
+        module: String
+    ) {
+        self.module = module
         _storage = []
     }
 
@@ -27,8 +33,8 @@ public struct ComplexSymbolTypeScope: Sendable {
         }
     }
 
-    public func id() -> String? {
-        return _storage.isEmpty ? nil : "\(_storage.joined(separator: "."))"
+    public func id() -> String {
+        return "\(module)::\(_storage.joined(separator: "."))"
     }
 
     @inlinable

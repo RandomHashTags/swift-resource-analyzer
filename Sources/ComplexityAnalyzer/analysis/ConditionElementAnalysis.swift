@@ -6,16 +6,16 @@ extension ConditionElementSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
         symbolResolver: inout SymbolResolver,
         analyzer: inout ComplexityAnalyzer,
-        frame: inout CodeBlockFrame,
-        selfType: String
-    ) {
+        symbol: ComplexSymbol,
+        currentScope: inout ComplexityScope
+    ) -> ComplexityScope? {
         switch condition {
         case .expression(let expr):
-            expr.analyzeExprComplexity(
+            return expr.analyzeExprComplexity(
                 symbolResolver: &symbolResolver,
                 analyzer: &analyzer,
-                frame: &frame,
-                selfType: selfType
+                symbol: symbol,
+                currentScope: &currentScope
             )
         default:
             fatalError("unsupported: \(debugDescription)")

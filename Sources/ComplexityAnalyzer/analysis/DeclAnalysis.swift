@@ -6,21 +6,20 @@ extension DeclSyntaxProtocol {
     func analyzeDeclComplexity(
         symbolResolver: inout SymbolResolver,
         analyzer: inout ComplexityAnalyzer,
-        frame: inout CodeBlockFrame,
-        selfType: String
-    ) {
-        let selfType = "// TODO: fixme?"
+        symbol: ComplexSymbol,
+        currentScope: inout ComplexityScope
+    ) -> ComplexityScope? {
         switch kind {
         case .variableDecl:
-            self.as(VariableDeclSyntax.self)!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, frame: &frame, selfType: selfType)
+            return self.as(VariableDeclSyntax.self)!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, symbol: symbol, currentScope: &currentScope)
         case .functionDecl:
-            self.as(FunctionDeclSyntax.self)!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, frame: &frame, selfType: selfType)
+            return self.as(FunctionDeclSyntax.self)!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, symbol: symbol, currentScope: &currentScope)
         case .structDecl:
-            self.as(StructDeclSyntax.self)!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, frame: &frame, selfType: selfType)
+            return self.as(StructDeclSyntax.self)!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, symbol: symbol, currentScope: &currentScope)
         case .extensionDecl:
-            self.as(ExtensionDeclSyntax.self)!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, frame: &frame, selfType: selfType)
+            return self.as(ExtensionDeclSyntax.self)!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, symbol: symbol, currentScope: &currentScope)
         case .initializerDecl:
-            self.as(InitializerDeclSyntax.self)!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, frame: &frame, selfType: selfType)
+            return self.as(InitializerDeclSyntax.self)!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, symbol: symbol, currentScope: &currentScope)
         default:
             fatalError("unsupported: \(debugDescription)")
         }

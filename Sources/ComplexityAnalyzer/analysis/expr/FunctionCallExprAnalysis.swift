@@ -6,22 +6,24 @@ extension FunctionCallExprSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
         symbolResolver: inout SymbolResolver,
         analyzer: inout ComplexityAnalyzer,
-        frame: inout CodeBlockFrame,
-        selfType: String
-    ) {
-        var newFrame = frame.subFrame(
-            visibility: frame.visibility,
-            label: "\(calledExpression)"
-        )
-        calledExpression.analyzeExprComplexity(
+        symbol: ComplexSymbol,
+        currentScope: inout ComplexityScope
+    ) -> ComplexityScope? {
+        var scope = currentScope.newChild(label: "func call")
+        if let c = calledExpression.analyzeExprComplexity(
             symbolResolver: &symbolResolver,
             analyzer: &analyzer,
-            frame: &newFrame,
-            selfType: selfType
-        )
-        frame.siblingFrames.append(.external(
-            symbol: "\(trimmedDescription)",
-            label: newFrame.label
+            symbol: symbol,
+            currentScope: &scope
+        ) {
+            scope.children.append(c)
+        }
+        currentScope.children.append(scope)
+        currentScope.time.append(.init(
+            label: "func call: \(trimmedDescription)",
+            lowerBound: .unknown,
+            upperBound: .unknown
         ))
+        return scope
     }
 }

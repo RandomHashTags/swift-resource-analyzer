@@ -7,42 +7,20 @@ extension FunctionDeclSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
         symbolResolver: inout SymbolResolver,
         analyzer: inout ComplexityAnalyzer,
-        frame: inout CodeBlockFrame,
-        selfType: String
-    ) {
-        var newFrame = frame.subFrame(
-            visibility: modifiers.symbolVisibility ?? frame.visibility,
-            label: "func decl \(name)'s body"
+        symbol: ComplexSymbol,
+        currentScope: inout ComplexityScope
+    ) -> ComplexityScope? {
+        var scope = currentScope.newChild(label: "function \(name.text)")
+        scope.localVariables.append(contentsOf: signature.parameterClause.parameters.toLocalVariables(
+            selfType: symbol.name,
+            generics: symbol.genericParameters
+        ))
+        body?.statements.analyzeComplexity(
+            symbolResolver: &symbolResolver,
+            analyzer: &analyzer,
+            symbol: symbol,
+            currentScope: &scope
         )
-        let generics = parseLiteralGenericParameters(
-            selfType: selfType,
-            parameterClause: genericParameterClause,
-            whereClause: genericWhereClause
-        )
-        newFrame.localVariables.append(contentsOf: signature.parameterClause.parameters.toLocalVariables(selfType: selfType, generics: generics))
-        if let body {
-            if case let .item(parentType, parentItem, parentIsStatic) = frame.scope {
-                newFrame.scope = .item(
-                    type: parentType,
-                    item: name.text,
-                    isStatic: modifiers.contains(.init(name: .keyword(.static)))
-                )
-            } else if case .global = frame.scope {
-                newFrame.scope = .item(
-                    type: "",
-                    item: name.text,
-                    isStatic: modifiers.contains(.init(name: .keyword(.static)))
-                )
-            }
-            body.statements.analyzeComplexity(
-                symbolResolver: &symbolResolver,
-                analyzer: &analyzer,
-                frame: &newFrame,
-                selfType: selfType
-            )
-            frame.childFrames.append(.external(symbol: "\(name)", label: newFrame.label))
-            analyzer.frames[newFrame.uuid] = newFrame
-        }
-        analyzer.frames[frame.uuid] = frame
+        return scope
     }
 }

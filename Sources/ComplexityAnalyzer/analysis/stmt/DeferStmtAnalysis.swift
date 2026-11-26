@@ -6,19 +6,21 @@ extension DeferStmtSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
         symbolResolver: inout SymbolResolver,
         analyzer: inout ComplexityAnalyzer,
-        frame: inout CodeBlockFrame,
-        selfType: String
-    ) {
-        var newFrame = frame.subFrame(
-            visibility: frame.visibility,
-            label: "defer stmt: \(trimmedDescription)"
-        )
+        symbol: ComplexSymbol,
+        currentScope: inout ComplexityScope
+    ) -> ComplexityScope? {
+        var scope = currentScope.newChild(label: "defer stmt")
         body.statements.analyzeComplexity(
             symbolResolver: &symbolResolver,
             analyzer: &analyzer,
-            frame: &newFrame,
-            selfType: selfType
+            symbol: symbol,
+            currentScope: &scope
         )
-        frame.siblingFrames.append(.local(newFrame))
+        currentScope.time.append(.init(
+            label: "defer stmt",
+            lowerBound: .unknown,
+            upperBound: .unknown
+        ))
+        return scope
     }
 }

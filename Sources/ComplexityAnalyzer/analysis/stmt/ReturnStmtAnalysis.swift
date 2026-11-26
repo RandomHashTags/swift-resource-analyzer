@@ -6,16 +6,24 @@ extension ReturnStmtSyntax: SyntaxComplexityAnalyzerProtocol {
     func analyzeComplexity(
         symbolResolver: inout SymbolResolver,
         analyzer: inout ComplexityAnalyzer,
-        frame: inout CodeBlockFrame,
-        selfType: String
-    ) {
+        symbol: ComplexSymbol,
+        currentScope: inout ComplexityScope
+    ) -> ComplexityScope? {
         if let expression {
-            expression.analyzeExprComplexity(
+            if let c = expression.analyzeExprComplexity(
                 symbolResolver: &symbolResolver,
                 analyzer: &analyzer,
-                frame: &frame,
-                selfType: selfType
-            )
+                symbol: symbol,
+                currentScope: &currentScope
+            ) {
+                currentScope.time.append(.init(
+                    label: "return stmt: \(trimmedDescription)",
+                    lowerBound: .unknown,
+                    upperBound: .unknown
+                ))
+                return c
+            }
         }
+        return nil
     }
 }

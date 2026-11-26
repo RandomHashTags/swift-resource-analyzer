@@ -6,31 +6,81 @@ extension ExprSyntaxProtocol {
     func analyzeExprComplexity(
         symbolResolver: inout SymbolResolver,
         analyzer: inout ComplexityAnalyzer,
-        frame: inout CodeBlockFrame,
-        selfType: String
-    ) {
-        let selfType = "// TODO: fixme?"
+        symbol: ComplexSymbol,
+        currentScope: inout ComplexityScope
+    ) -> ComplexityScope? {
         switch kind {
         case .assignmentExpr:
-            self.assignmentExpr!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, frame: &frame, selfType: selfType)
+            return self.assignmentExpr!.analyzeComplexity(
+                symbolResolver: &symbolResolver,
+                analyzer: &analyzer,
+                symbol: symbol,
+                currentScope: &currentScope
+            )
         case .booleanLiteralExpr:
-            self.booleanLiteralExpr!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, frame: &frame, selfType: selfType)
+            return self.booleanLiteralExpr!.analyzeComplexity(
+                symbolResolver: &symbolResolver,
+                analyzer: &analyzer,
+                symbol: symbol,
+                currentScope: &currentScope
+            )
         case .declReferenceExpr:
-            break
+            return self.as(DeclReferenceExprSyntax.self)!.analyzeComplexity(
+                symbolResolver: &symbolResolver,
+                analyzer: &analyzer,
+                symbol: symbol,
+                currentScope: &currentScope
+            )
+
         case .integerLiteralExpr:
-            self.integerLiteralExpr!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, frame: &frame, selfType: selfType)
+            return self.integerLiteralExpr!.analyzeComplexity(
+                symbolResolver: &symbolResolver,
+                analyzer: &analyzer,
+                symbol: symbol,
+                currentScope: &currentScope
+            )
         case .binaryOperatorExpr:
-            self.binaryOperatorExpr!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, frame: &frame, selfType: selfType)
+            return self.binaryOperatorExpr!.analyzeComplexity(
+                symbolResolver: &symbolResolver,
+                analyzer: &analyzer,
+                symbol: symbol,
+                currentScope: &currentScope
+            )
         case .memberAccessExpr:
-            self.memberAccessExpr!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, frame: &frame, selfType: selfType)
+            return self.memberAccessExpr!.analyzeComplexity(
+                symbolResolver: &symbolResolver,
+                analyzer: &analyzer,
+                symbol: symbol,
+                currentScope: &currentScope
+            )
         case .nilLiteralExpr:
-            self.nilLiteralExpr!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, frame: &frame, selfType: selfType)
+            return self.nilLiteralExpr!.analyzeComplexity(
+                symbolResolver: &symbolResolver,
+                analyzer: &analyzer,
+                symbol: symbol,
+                currentScope: &currentScope
+            )
         case .sequenceExpr:
-            self.sequenceExpr!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, frame: &frame, selfType: selfType)
+            return self.sequenceExpr!.analyzeComplexity(
+                symbolResolver: &symbolResolver,
+                analyzer: &analyzer,
+                symbol: symbol,
+                currentScope: &currentScope
+            )
         case .functionCallExpr:
-            self.functionCallExpr!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, frame: &frame, selfType: selfType)
+            return self.functionCallExpr!.analyzeComplexity(
+                symbolResolver: &symbolResolver,
+                analyzer: &analyzer,
+                symbol: symbol,
+                currentScope: &currentScope
+            )
         case .tupleExpr:
-            self.tupleExpr!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, frame: &frame, selfType: selfType)
+            return self.tupleExpr!.analyzeComplexity(
+                symbolResolver: &symbolResolver,
+                analyzer: &analyzer,
+                symbol: symbol,
+                currentScope: &currentScope
+            )
         default:
             fatalError("unsupported: \(debugDescription)")
         }
