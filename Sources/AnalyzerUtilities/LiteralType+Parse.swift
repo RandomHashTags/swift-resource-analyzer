@@ -9,16 +9,22 @@ extension StringProtocol {
 func parseLiteralType(
     _ input: some StringProtocol
 ) -> LiteralType {
-    if input.last == "?" {
-        return parseLiteralType(input[input.startIndex..<input.index(before: input.endIndex)])
-    } else if input.hasPrefix("Swift.") {
-        return parseLiteralType(input[input.index(input.startIndex, offsetBy: 6)...])
-    } else if input.hasPrefix("Swift::") {
-        return parseLiteralType(input[input.index(input.startIndex, offsetBy: 7)...])
+    if let type = StandardLibraryLiteralType.parse(String(input)) {
+        return type
     }
-    return StandardLibraryLiteralType.parseStandardLibraryNoGenerics(input)
-        ?? StandardLibraryLiteralType.parseStandardLibraryWithGenerics(input)
-        ?? .external(String(input))
+    if input.starts(with: "some ") {
+        let nestedType = parseLiteralType(String(input[
+            input.index(input.startIndex, offsetBy: 5)..<input.endIndex
+        ]))
+        return .opaque(nestedType)
+    }
+    if input.starts(with: "any ") {
+        let nestedType = parseLiteralType(String(input[
+            input.index(input.startIndex, offsetBy: 4)..<input.endIndex
+        ]))
+        return .existential(nestedType)
+    }
+    return .external(String(input))
 }
 
 // MARK: generics

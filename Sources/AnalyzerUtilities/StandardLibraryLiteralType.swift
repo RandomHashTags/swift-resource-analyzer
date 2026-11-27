@@ -41,7 +41,7 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case sequence
     case signedNumeric
 
-    case boolean
+    case bool
     case byteOrder
     case codingUserInfoKey
     case commandLine

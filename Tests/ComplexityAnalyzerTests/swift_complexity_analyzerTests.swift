@@ -28,7 +28,7 @@ extension AnalyzerTests {
         }
 
         func thingTwo() -> Int {
-            999
+            Swift::Int(999) + Swift.Int(truncatingIfNeeded: 0)
         }
 
         func thingThree() -> Int {

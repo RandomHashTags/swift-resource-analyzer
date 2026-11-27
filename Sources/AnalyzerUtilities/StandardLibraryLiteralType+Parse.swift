@@ -1,8 +1,40 @@
 
-// MARK: std lib
+// MARK: parse
 extension StandardLibraryLiteralType {
-    static func parseStandardLibraryNoGenerics(
-        _ input: some StringProtocol
+    static func parse(_ input: String) -> LiteralType? {
+        if input.last == "?" {
+            return .standardLibrary(.optional(parseLiteralType(String(input[input.startIndex..<input.index(before: input.endIndex)]))))
+        }
+        if input.hasPrefix("Swift.") {
+            if let type = parse(String(input[input.index(input.startIndex, offsetBy: 6)...])) {
+                return type
+            }
+            fatalError("unsupported: \(input)")
+        }
+        if input.hasPrefix("Swift::") {
+            if let type = parse(String(input[input.index(input.startIndex, offsetBy: 7)...])) {
+                return type
+            }
+            fatalError("unsupported: \(input)")
+        }
+        if input.starts(with: "some "), let nestedType = parse(String(input[
+            input.index(input.startIndex, offsetBy: 5)..<input.endIndex
+        ])) {
+            return .opaque(nestedType)
+        }
+        if input.starts(with: "any "), let nestedType = parse(String(input[
+            input.index(input.startIndex, offsetBy: 4)..<input.endIndex
+        ])) {
+            return .existential(nestedType)
+        }
+        return parseNoGenerics(input) ?? parseWithGenerics(input)
+    }
+}
+
+// MARK: no generics
+extension StandardLibraryLiteralType {
+    static func parseNoGenerics(
+        _ input: String
     ) -> LiteralType? {
         switch input {
         case "Actor":                       return .standardLibrary(.actor)
@@ -44,7 +76,7 @@ extension StandardLibraryLiteralType {
         case "Sequence":                    return .standardLibrary(.sequence)
         case "SignedNumeric":               return .standardLibrary(.signedNumeric)
 
-        case "Bool":                        return .standardLibrary(.boolean)
+        case "Bool":                        return .standardLibrary(.bool)
         case "ByteOrder":                   return .standardLibrary(.byteOrder)
         case "CodingUserInfoKey":           return .standardLibrary(.codingUserInfoKey)
         case "CommandLine":                 return .standardLibrary(.commandLine)
@@ -89,26 +121,14 @@ extension StandardLibraryLiteralType {
 
         case "Error":                       return .standardLibrary(.error)
         case "Never":                       return .standardLibrary(.never)
-        default:
-            if input.starts(with: "some ") {
-                let nestedType = parseLiteralType(input[
-                    input.index(input.startIndex, offsetBy: 5)..<input.endIndex
-                ])
-                return .opaque(nestedType)
-            } else if input.starts(with: "any ") {
-                let nestedType = parseLiteralType(input[
-                    input.index(input.startIndex, offsetBy: 4)..<input.endIndex
-                ])
-                return .existential(nestedType)
-            }
-            return nil
+        default:                            return nil
         }
     }
 }
 
-// MARK: std lib + generics
+// MARK: generics
 extension StandardLibraryLiteralType {
-    static func parseStandardLibraryWithGenerics(_ input: some StringProtocol) -> LiteralType? {
+    static func parseWithGenerics(_ input: some StringProtocol) -> LiteralType? {
         let degeneric = input.split(separator: "<")[0]
         switch degeneric {
 

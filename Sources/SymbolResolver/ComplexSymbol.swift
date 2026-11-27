@@ -3,7 +3,7 @@ import AnalyzerUtilities
 import SwiftSyntax
 
 public struct ComplexSymbol: Sendable {
-    public let typeScope:ComplexSymbolTypeScope
+    public package(set) var typeScope:ComplexSymbolTypeScope
     public let name:String
     public let genericParameters:Set<LiteralGenericParameter>
     public let parameters:[LocalVariable]

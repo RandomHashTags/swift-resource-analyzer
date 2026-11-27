@@ -28,3 +28,17 @@ public enum LiteralType: Sendable, Hashable {
     case genericParameter(LiteralGenericParameter)
     case external(String)
 }
+
+// MARK: namespace
+extension LiteralType {
+    package var namespace: String? {
+        switch self {
+        case .standardLibrary(let type):
+            return type.namespace
+        case .external(let s):
+            return s
+        default:
+            return nil
+        }
+    }
+}

@@ -237,7 +237,7 @@ extension SymbolResolverTests {
         #expect(indexer.symbols["\(module)::mario(_:,_:)"]?.parameters[0].type == .tuple([
             .standardLibrary(.int),
             .standardLibrary(.string),
-            .standardLibrary(.boolean),
+            .standardLibrary(.bool),
             .tuple([
                 .genericParameter(.init(name: "Daisy", conformances: [], equals: [])),
                 .genericParameter(.init(name: "Peach", conformances: [], equals: []))
@@ -245,7 +245,7 @@ extension SymbolResolverTests {
         ]))
         #expect(indexer.symbols["\(module)::mario(_:,_:)"]?.parameters[1].type == .tuple([
             .standardLibrary(.array(.standardLibrary(.int))),
-            .standardLibrary(.inlineArray(size: 5, .standardLibrary(.boolean)))
+            .standardLibrary(.inlineArray(size: 5, .standardLibrary(.bool)))
         ]))
     }
 }
@@ -328,7 +328,7 @@ extension SymbolResolverTests {
             ],
             isAsync: false,
             throwsType: .external("ImaginaryError"),
-            returns: .standardLibrary(.result(successType: .standardLibrary(.boolean), errorType: .standardLibrary(.never)))
+            returns: .standardLibrary(.result(successType: .standardLibrary(.bool), errorType: .standardLibrary(.never)))
         ))
     }
 }
