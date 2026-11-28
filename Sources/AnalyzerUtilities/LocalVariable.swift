@@ -2,6 +2,7 @@
 public struct LocalVariable: Sendable, Equatable {
     public let name:String
     public let type:LiteralType
+    package var value:String? = nil
 
     public init(
         name: String,

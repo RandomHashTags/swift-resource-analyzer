@@ -3,7 +3,7 @@ import AnalyzerUtilities
 import SwiftSyntax
 
 extension FunctionDeclSyntax {
-    func parseSymbol(
+    package func parseSymbol(
         typeScope: ComplexSymbolTypeScope,
         generics: Set<LiteralGenericParameter>
     ) -> ComplexSymbol {

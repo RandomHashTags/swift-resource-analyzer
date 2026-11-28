@@ -11,20 +11,14 @@ extension MemberAccessExprSyntax: SyntaxComplexityAnalyzerProtocol {
         currentScope: inout ComplexityScope
     ) -> ComplexityScope? {
         var scope = currentScope.newChild(label: "member access")
-        if let base {
-            if let baseFuncCall = base.functionCallExpr {
-                if let c = baseFuncCall.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, symbol: symbol, currentScope: &scope) {
-                    scope.children.append(c)
-                }
-            } else if let baseDeclRef = base.declReferenceExpr {
-                if let c = baseDeclRef.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, symbol: symbol, currentScope: &scope) {
-                    scope.children.append(c)
-                }
-            } else {
-                fatalError("unsupported: \(debugDescription)")
-            }
-        } else {
-            fatalError("unsupported: \(debugDescription)")
+        let reference = ComplexSymbolReference.parse(symbol: symbol, expr: ExprSyntax(self))
+        if let c = base?.analyzeExprComplexity(
+            symbolResolver: &symbolResolver,
+            analyzer: &analyzer,
+            symbol: symbol,
+            currentScope: &scope
+        ) {
+            scope.children.append(c)
         }
         currentScope.time.append(.init(
             label: "member access: \(trimmedDescription)",

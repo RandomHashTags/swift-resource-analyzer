@@ -1,7 +1,7 @@
 
 // MARK: parse
 extension StandardLibraryLiteralType {
-    static func parse(_ input: String) -> LiteralType? {
+    package static func parse(_ input: String) -> LiteralType? {
         if input.last == "?" {
             return .standardLibrary(.optional(parseLiteralType(String(input[input.startIndex..<input.index(before: input.endIndex)]))))
         }
@@ -33,7 +33,7 @@ extension StandardLibraryLiteralType {
 
 // MARK: no generics
 extension StandardLibraryLiteralType {
-    static func parseNoGenerics(
+    package static func parseNoGenerics(
         _ input: String
     ) -> LiteralType? {
         switch input {
@@ -128,7 +128,7 @@ extension StandardLibraryLiteralType {
 
 // MARK: generics
 extension StandardLibraryLiteralType {
-    static func parseWithGenerics(_ input: some StringProtocol) -> LiteralType? {
+    package static func parseWithGenerics(_ input: some StringProtocol) -> LiteralType? {
         let degeneric = input.split(separator: "<")[0]
         switch degeneric {
 

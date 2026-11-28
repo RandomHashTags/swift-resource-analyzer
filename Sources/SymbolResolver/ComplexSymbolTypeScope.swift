@@ -4,7 +4,7 @@ public struct ComplexSymbolTypeScope: Sendable {
     package var module:String
 
     @usableFromInline
-    var _storage:[String]
+    package var _storage:[String]
 
     package init(
         module: String

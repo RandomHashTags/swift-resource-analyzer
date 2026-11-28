@@ -11,15 +11,19 @@ extension InitializerDeclSyntax: SyntaxComplexityAnalyzerProtocol {
         currentScope: inout ComplexityScope
     ) -> ComplexityScope? {
         var scope = currentScope.newChild(label: "initializer declared")
-        scope.localVariables.append(contentsOf: signature.parameterClause.parameters.toLocalVariables(
-            selfType: symbol.name,
+        let newSymbol = parseSymbol(
+            typeScope: .init(module: symbol.typeScope.module),
             generics: symbol.genericParameters
+        )
+        scope.localVariables.append(contentsOf: signature.parameterClause.parameters.toLocalVariables(
+            selfType: newSymbol.name,
+            generics: newSymbol.genericParameters
         ))
         if let body {
             body.statements.analyzeComplexity(
                 symbolResolver: &symbolResolver,
                 analyzer: &analyzer,
-                symbol: symbol,
+                symbol: newSymbol,
                 currentScope: &scope
             )
         }

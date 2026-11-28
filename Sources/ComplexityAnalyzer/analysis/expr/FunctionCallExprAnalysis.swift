@@ -21,13 +21,14 @@ extension FunctionCallExprSyntax: SyntaxComplexityAnalyzerProtocol {
         }
         currentScope.children.append(scope)
 
+        //print("FunctionCallExprSyntax;symbol=\(symbol)")
+
         let targetArgs = "(\(arguments.map({ ($0.label?.text ?? "_") + ":" }).joined(separator: ",")))"
 
         var targetSymbol = symbol
         var lowerBound:ComplexityBound! = nil
         var upperBound:ComplexityBound! = nil
         if let member = calledExpression.memberAccessExpr {
-            
             if let base = member.base?.functionCallExpr?.calledExpression.declReferenceExpr {
                 update(
                     args: targetArgs,
@@ -57,7 +58,7 @@ extension FunctionCallExprSyntax: SyntaxComplexityAnalyzerProtocol {
                     upperBound: &upperBound
                 )
             } else {
-                // TODO: do something?
+                let reference = ComplexSymbolReference.parse(symbol: symbol, expr: calledExpression)
             }
         } else {
             fatalError("unsupported: \(calledExpression.debugDescription)")
@@ -80,6 +81,7 @@ extension FunctionCallExprSyntax: SyntaxComplexityAnalyzerProtocol {
     }
 }
 
+// MARK: update
 private func update(
     args: String,
     literalType: LiteralType,
