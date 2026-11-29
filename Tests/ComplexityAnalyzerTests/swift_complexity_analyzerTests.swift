@@ -43,8 +43,16 @@ extension AnalyzerTests {
         try #require(scopes.count == 4)
         var (lower, upper) = (ComplexityBound.unknown, ComplexityBound.unknown)
         (lower, upper) = scopes[0].simplifiedTimeComplexity() // simple
-        #expect(lower == .maximum([.external("\(module)::thingOne()"), .external("\(module)::Test().thingTwo()")]))
-        #expect(upper == .maximum([.external("\(module)::thingOne()"), .external("\(module)::Test().thingTwo()")]))
+        #expect(lower == .maximum([
+            .external("\(module)::thingOne()"),
+            .external("\(module)::Test()"),
+            .external("\(module)::Test (value).thingTwo()")
+        ]))
+        #expect(upper == .maximum([
+            .external("\(module)::thingOne()"),
+            .external("\(module)::Test()"),
+            .external("\(module)::Test (value).thingTwo()")
+        ]))
 
         (lower, upper) = scopes[1].simplifiedTimeComplexity() // thingOne
         #expect(lower == .integerLiteral(1))
@@ -54,9 +62,44 @@ extension AnalyzerTests {
         #expect(lower == .integerLiteral(1))
         #expect(upper == .integerLiteral(1))
 
+        var lowerBounds = [ComplexityBound]()
+        var upperBounds = [ComplexityBound]()
+
+        for time in scopes[3].time { // thingThree
+            lowerBounds.append(time.lowerBound)
+            upperBounds.append(time.upperBound)
+        }
+        #expect(lowerBounds == [
+            .integerLiteral(1), // false
+            .integerLiteral(1), // ||
+            .integerLiteral(1), // true
+            .integerLiteral(1), // &&
+            .integerLiteral(1), // true
+            .integerLiteral(1), // 0
+            .integerLiteral(1), // Bool.random()
+            .external("\(module)::thingOne()"),
+            .external("\(module)::thingTwo()")
+        ])
+        #expect(upperBounds == [
+            .integerLiteral(1), // false
+            .integerLiteral(1), // ||
+            .integerLiteral(1), // true
+            .integerLiteral(1), // &&
+            .integerLiteral(1), // true
+            .integerLiteral(1), // 0
+            .integerLiteral(1), // Bool.random()
+            .external("\(module)::thingOne()"),
+            .external("\(module)::thingTwo()")
+        ])
         (lower, upper) = scopes[3].simplifiedTimeComplexity() // thingThree
-        #expect(lower == .maximum([.external("Swift::Bool.random()"), .external("\(module)::thingOne()"), .external("\(module)::thingTwo()")]))
-        #expect(upper == .maximum([.external("Swift::Bool.random()"), .external("\(module)::thingOne()"), .external("\(module)::thingTwo()")]))
+        #expect(lower == .maximum([
+            .external("\(module)::thingOne()"),
+            .external("\(module)::thingTwo()")
+        ]))
+        #expect(upper == .maximum([
+            .external("\(module)::thingOne()"),
+            .external("\(module)::thingTwo()")
+        ]))
         
     }
 }

@@ -1,45 +1,60 @@
 
 extension StandardLibraryLiteralType {
-    package func timeComplexity(args: String) -> (lowerBound: ComplexityBound, upperBound: ComplexityBound) {
-        //print("StandardLibraryLiteralType.\(self).timeComplexity;args=\(args)")
+    package func timeComplexity(
+        name: String,
+        args: String
+    ) -> (lowerBound: ComplexityBound, upperBound: ComplexityBound)? {
+        //print("StandardLibraryLiteralType.\(self).timeComplexity;name=\(name);args=\(args)")
         switch self {
-        case .bool: return bool(args: args)
-        case .int:  return int(args: args)
-        default:    return unknown()
+        case .bool: return bool(name: name, args: args)
+        case .int:  return int(name: name, args: args)
+        default:    return nil
         }
     }
 
     private func one() -> (lowerBound: ComplexityBound, upperBound: ComplexityBound) {
         return (.integerLiteral(1), .integerLiteral(1))
     }
-    private func unknown() -> (lowerBound: ComplexityBound, upperBound: ComplexityBound) {
-        return (.unknown, .unknown)
-    }
 }
 
 // MARK: bool
 extension StandardLibraryLiteralType {
-    func bool(args: String) -> (lowerBound: ComplexityBound, upperBound: ComplexityBound) {
-        switch args {
+    func bool(
+        name: String,
+        args: String
+    ) -> (lowerBound: ComplexityBound, upperBound: ComplexityBound)? {
+        switch name {
         case "random":
-            return one()
+            switch args {
+            case "()":
+                return one()
+            default:
+                return nil
+            }
         default:
-            return unknown()
+            return nil
         }
     }
 }
 
 // MARK: int
 extension StandardLibraryLiteralType {
-    func int(args: String) -> (lowerBound: ComplexityBound, upperBound: ComplexityBound) {
-        switch args {
-
-        // init
-        case "(_:)",
+    func int(
+        name: String,
+        args: String
+    ) -> (lowerBound: ComplexityBound, upperBound: ComplexityBound)? {
+        switch name {
+        case "":
+            switch args {
+            // init
+            case "(_:)",
                 "(truncatingIfNeeded:)": 
-            return one()
+                    return one()
+            default:
+                return nil
+            }
         default:
-            return unknown()
+            return nil
         }
     }
 }

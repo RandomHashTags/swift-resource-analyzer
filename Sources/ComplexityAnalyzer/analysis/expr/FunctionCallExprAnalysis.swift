@@ -25,50 +25,23 @@ extension FunctionCallExprSyntax: SyntaxComplexityAnalyzerProtocol {
 
         let targetArgs = "(\(arguments.map({ ($0.label?.text ?? "_") + ":" }).joined(separator: ",")))"
 
-        var targetSymbol = symbol
-        var lowerBound:ComplexityBound! = nil
-        var upperBound:ComplexityBound! = nil
-        if let member = calledExpression.memberAccessExpr {
-            if let base = member.base?.functionCallExpr?.calledExpression.declReferenceExpr {
-                update(
-                    args: targetArgs,
-                    literalType: base.baseName.text.literalType,
-                    symbol: &targetSymbol,
-                    lowerBound: &lowerBound,
-                    upperBound: &upperBound
-                )
-            } else if let base = member.base?.declReferenceExpr {
-                update(
-                    args: targetArgs,
-                    literalType: base.baseName.text.literalType,
-                    symbol: &targetSymbol,
-                    lowerBound: &lowerBound,
-                    upperBound: &upperBound
-                )
+        let lowerBound:ComplexityBound
+        var upperBound:ComplexityBound
+        let symbolReference = ComplexSymbolReference.parse(symbol: symbol, expr: calledExpression)
+        let symbolReferenceTypeScopeId = symbolReference.typeScope.id()
+        //print("symbolReferenceTypeScopeId=\(symbolReferenceTypeScopeId)")
+        if let stdLibComplexity = StandardLibraryLiteralType.parse(symbolReferenceTypeScopeId),
+            case let .standardLibrary(stdLibLiteralType) = stdLibComplexity
+        {
+            if let (l, u) = stdLibLiteralType.timeComplexity(name: symbolReference.name, args: targetArgs) {
+                (lowerBound, upperBound) = (l, u)
             } else {
-                fatalError("unsupported: \(member.debugDescription)")
-            }
-        } else if let decl = calledExpression.declReferenceExpr {
-            if decl.moduleSelector?.moduleName.text == "Swift" {
-                update(
-                    args: targetArgs,
-                    literalType: decl.baseName.text.literalType,
-                    symbol: &targetSymbol,
-                    lowerBound: &lowerBound,
-                    upperBound: &upperBound
-                )
-            } else {
-                let reference = ComplexSymbolReference.parse(symbol: symbol, expr: calledExpression)
+                let symbolId = symbolReference.id()
+                (lowerBound, upperBound) = (.missingStandardLibrary(symbolId), .missingStandardLibrary(symbolReferenceTypeScopeId))
             }
         } else {
-            fatalError("unsupported: \(calledExpression.debugDescription)")
-        }
-        var symbolId = targetSymbol.typeScope.id()
-        symbolId += (symbolId.last == ":" ? "" : ".") + trimmedDescription
-        if lowerBound == nil {
+            let symbolId = symbolReference.id()
             lowerBound = .external(symbolId)
-        }
-        if upperBound == nil {
             upperBound = .external(symbolId)
         }
 
@@ -78,24 +51,5 @@ extension FunctionCallExprSyntax: SyntaxComplexityAnalyzerProtocol {
             upperBound: upperBound
         ))
         return scope
-    }
-}
-
-// MARK: update
-private func update(
-    args: String,
-    literalType: LiteralType,
-    symbol: inout ComplexSymbol,
-    lowerBound: inout ComplexityBound?,
-    upperBound: inout ComplexityBound?
-) {
-    switch literalType {
-    case .external:
-        break
-    case .standardLibrary(let type):
-        symbol.typeScope.module = "Swift"
-        (lowerBound, upperBound) = type.timeComplexity(args: args)
-    default:
-        break
     }
 }

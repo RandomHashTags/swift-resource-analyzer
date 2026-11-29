@@ -3,6 +3,7 @@ package enum ComplexityBound: Sendable, Equatable {
     case integerLiteral(Int)
     case floatLiteral(Float)
     case external(_ symbol: String)
+    case missingStandardLibrary(_ symbol: String)
     case localVariable(String)
     case localVariableElementCount(String)
     indirect case maximum([Self])
@@ -15,7 +16,7 @@ package enum ComplexityBound: Sendable, Equatable {
             return "O(\(i))"
         case .floatLiteral(let f):
             return "O(\(f))"
-        case .external(let symbol):
+        case .external(let symbol), .missingStandardLibrary(let symbol):
             return "O(`\(symbol)`)"
         case .localVariable(let lv):
             return "O(\(lv))"

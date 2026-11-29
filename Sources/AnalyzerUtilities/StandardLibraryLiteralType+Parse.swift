@@ -129,7 +129,7 @@ extension StandardLibraryLiteralType {
 // MARK: generics
 extension StandardLibraryLiteralType {
     package static func parseWithGenerics(_ input: some StringProtocol) -> LiteralType? {
-        let degeneric = input.split(separator: "<")[0]
+        guard let degeneric = input.split(separator: "<").first else { return nil }
         switch degeneric {
 
         // single generic

@@ -6,7 +6,21 @@ import SwiftSyntax
 struct ComplexSymbolReference: Sendable {
     let typeScope:ComplexSymbolTypeScope
     let name:String
-    let parameters:[String]
+    let parameters:[String]?
+}
+
+extension ComplexSymbolReference {
+    func id() -> String {
+        var string = typeScope.id()
+        if string.last != ":" {
+            string += "."
+        }
+        string += name
+        if let parameters {
+            string += "()" // TODO: finish
+        }
+        return string
+    }
 }
 
 extension ComplexSymbolReference {
@@ -17,12 +31,21 @@ extension ComplexSymbolReference {
         var newTypeScope = ComplexSymbolTypeScope(module: symbol.typeScope.module)
 
         update(typeScope: &newTypeScope, expr: expr)
-        let name = newTypeScope._storage.removeLast()
+        var name = newTypeScope._storage.removeLast()
+        var params:[String]? = nil
+        if expr.declReferenceExpr != nil || expr.memberAccessExpr != nil,
+            case .standardLibrary = StandardLibraryLiteralType.parse(name)
+        {
+            newTypeScope.append(name)
+            name = "" // TODO: fix?
+        } else if expr.declReferenceExpr != nil || expr.memberAccessExpr != nil {
+            params = []
+        }
         //print("ComplexSymbolReference;\(newTypeScope);name=\(name);\(expr.debugDescription)")
         return .init(
             typeScope: newTypeScope,
             name: name,
-            parameters: []
+            parameters: params
         )
     }
 
