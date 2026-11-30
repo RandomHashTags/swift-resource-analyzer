@@ -14,6 +14,7 @@ extension FunctionCallExprSyntax: SyntaxComplexityAnalyzerProtocol {
 
         let (lowerBound, upperBound) = __computeExprTimeComplexity(
             symbol: symbol,
+            localVariables: currentScope.localVariables,
             expr: calledExpression,
             args: "(\(arguments.symbolId()))"
         )
@@ -30,28 +31,40 @@ extension FunctionCallExprSyntax: SyntaxComplexityAnalyzerProtocol {
 // TODO: rename & move somewhere
 func __computeExprTimeComplexity(
     symbol: ComplexSymbol,
+    localVariables: [LocalVariable],
     expr: ExprSyntax,
     args: String
 ) -> (lowerBound: ComplexityBound, upperBound: ComplexityBound) {
     var targetModule = symbol.typeScope.module
     var targetTypeScope = [String]()
-    __loadSymbol(expr: expr, module: &targetModule, typeScope: &targetTypeScope)
+    __loadSymbol(
+        expr: expr,
+        module: &targetModule,
+        typeScope: &targetTypeScope,
+        localVariables: localVariables
+    )
 
     let targetSymbol = "\(targetModule)::\(targetTypeScope.joined(separator: "."))\(args)"
-    //print("FunctionCallExprSyntax.analyzeComplexity;targetSymbol=\(targetSymbol);self=\(debugDescription)")
+    //print("FunctionCallExprSyntax.analyzeComplexity;targetSymbol=\(targetSymbol);localVariables=\(localVariables);expr=\(expr.debugDescription)")
     var lowerBound:ComplexityBound
     var upperBound:ComplexityBound
     if case let .standardLibrary(stdlibLit) = StandardLibraryLiteralType.parse(targetSymbol) {
-        if let bounds = stdlibLit.timeComplexity(
+        (lowerBound, upperBound) = stdlibLit.timeComplexity(
+            symbolId: targetSymbol,
             name: targetTypeScope.last == stdlibLit.namespace ? "" : targetTypeScope.last!,
             args: args
-        ) {
-            (lowerBound, upperBound) = bounds
-        } else {
-            (lowerBound, upperBound) = (
-                .missingStandardLibrary(targetSymbol),
-                .missingStandardLibrary(targetSymbol)
+        )
+    } else if let variable = localVariables.first(where: { $0.name == targetTypeScope.first }) {
+        let variableType = variable.type.variableType(variableName: targetTypeScope.last!)
+        if let variableType, case let .standardLibrary(stdlibLit) = variableType {
+            (lowerBound, upperBound) = stdlibLit.timeComplexity(
+                symbolId: targetSymbol,
+                name: targetTypeScope.last == stdlibLit.namespace ? "" : targetTypeScope.last!,
+                args: args
             )
+        } else {
+            lowerBound = .localVariable(targetSymbol)
+            upperBound = .localVariable(targetSymbol)
         }
     } else {
         lowerBound = .external(targetSymbol)
@@ -63,27 +76,67 @@ func __computeExprTimeComplexity(
 private func __loadSymbol(
     expr: ExprSyntax?,
     module: inout String,
-    typeScope: inout [String]
+    typeScope: inout [String],
+    localVariables: [LocalVariable]
 ) {
     guard let expr else { return }
+    //print("__loadSymbol;localVariables=\(localVariables);expr=\(expr.trimmedDescription);\(expr.debugDescription)")
     if let member = expr.memberAccessExpr {
         if member.declName.baseName.text == "Swift" {
             module = "Swift"
         }
-        __loadSymbol(expr: member.base, module: &module, typeScope: &typeScope)
+        __loadSymbol(
+            expr: member.base,
+            module: &module,
+            typeScope: &typeScope,
+            localVariables: localVariables
+        )
         if member.declName.baseName.text != "Swift" {
-            typeScope.append(member.declName.baseName.text)
+            if let variableRef = localVariables.first(where:{ $0.name == member.declName.baseName.text }) {
+                typeScope.append(variableRef.type.namespace ?? member.declName.baseName.text)
+            } else {
+                typeScope.append(member.declName.baseName.text)
+            }
         }
     } else if let decl = expr.declReferenceExpr {
         if let mod = decl.moduleSelector?.moduleName.text {
             module = mod
         }
         if decl.baseName.text != "Swift" {
-            typeScope.append(decl.baseName.text)
+            if let variableRef = localVariables.first(where:{ $0.name == decl.baseName.text }) {
+                typeScope.append(variableRef.type.namespace ?? decl.baseName.text)
+            } else {
+                typeScope.append(decl.baseName.text)
+            }
         }
     } else if let funcCall = expr.functionCallExpr {
-        __loadSymbol(expr: funcCall.calledExpression, module: &module, typeScope: &typeScope)
+        __loadSymbol(
+            expr: funcCall.calledExpression,
+            module: &module,
+            typeScope: &typeScope,
+            localVariables: localVariables
+        )
         typeScope[typeScope.count-1] += "(\(funcCall.arguments.symbolId()))"
+    } else if let tuple = expr.tupleExpr {
+        for element in tuple.elements {
+            __loadSymbol(
+                expr: element.expression,
+                module: &module,
+                typeScope: &typeScope,
+                localVariables: localVariables
+            )
+        }
+    } else if let seq = expr.sequenceExpr {
+        for element in seq.elements {
+            __loadSymbol(
+                expr: element,
+                module: &module,
+                typeScope: &typeScope,
+                localVariables: localVariables
+            )
+        }
+    } else if let binaryOp = expr.binaryOperatorExpr {
+        // TODO: do something?
     } else {
         fatalError("unsupported: \(expr.debugDescription)")
     }

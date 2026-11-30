@@ -24,14 +24,14 @@ extension AnalyzerTests {
         }
 
         func thingTwo() -> Int {
-            Swift::Int(999) + Swift.Int(truncatingIfNeeded: 0)
+            Swift::Int(999) + Swift.Int(truncatingIfNeeded: Int.max)
         }
 
         func thingThree() -> Int {
-            Bool.init(booleanLiteral: false) || true && true ? 0 : Bool.random() ? thingOne() : thingTwo()
+            Bool.init(booleanLiteral: false) || true && true ? Int.min : Bool.random() ? thingOne() : thingTwo()
         }
         """)
-        let scopes = FileAnalysis(file: sourceFile, fileName: "testExample").analyzeComplexity(
+        let scopes = FileAnalysis(file: sourceFile, fileName: "globals").analyzeComplexity(
             symbolResolver: &symbolResolver,
             analyzer: &analyzer,
             module: module
@@ -60,7 +60,7 @@ extension AnalyzerTests {
             .integerLiteral(1), // true
             .integerLiteral(1), // &&
             .integerLiteral(1), // true
-            .integerLiteral(1), // 0
+            .integerLiteral(1), // Int.min
             .integerLiteral(1), // Bool.random()
             .external("\(module)::thingOne()"),
             .external("\(module)::thingTwo()")
@@ -71,7 +71,7 @@ extension AnalyzerTests {
             .integerLiteral(1), // true
             .integerLiteral(1), // &&
             .integerLiteral(1), // true
-            .integerLiteral(1), // 0
+            .integerLiteral(1), // Int.min
             .integerLiteral(1), // Bool.random()
             .external("\(module)::thingOne()"),
             .external("\(module)::thingTwo()")
@@ -104,7 +104,7 @@ extension AnalyzerTests {
         try #require(scopes.count == 1)
         var (lower, upper) = (ComplexityBound.unknown, ComplexityBound.unknown)
 
-        (lower, upper) = scopes[0].simplifiedTimeComplexity() // simple
+        (lower, upper) = scopes[0].simplifiedTimeComplexity()
         #expect(lower == .maximum([
             .external("\(module)::thingOne()"),
             .external("\(module)::Test(bruh:).thingTwo()")
@@ -113,6 +113,32 @@ extension AnalyzerTests {
             .external("\(module)::thingOne()"),
             .external("\(module)::Test(bruh:).thingTwo()")
         ]))
+    }
+}
+
+// MARK: instance properties
+extension AnalyzerTests {
+    @Test
+    func instanceProperties() throws {
+        var symbolResolver = SymbolResolver()
+        var analyzer = ComplexityAnalyzer()
+        let sourceFile = SourceFileSyntax(statements: """
+        func thingTwo() -> Int {
+            var value = (Swift::Int(999) + Swift.Int(truncatingIfNeeded: Int.max)).subtractingReportingOverflow(1)
+            return value.overflow ? value.partialValue : value
+        }
+        """)
+        let scopes = FileAnalysis(file: sourceFile, fileName: "instanceProperties").analyzeComplexity(
+            symbolResolver: &symbolResolver,
+            analyzer: &analyzer,
+            module: module
+        )
+        try #require(scopes.count == 1)
+        var (lower, upper) = (ComplexityBound.unknown, ComplexityBound.unknown)
+
+        (lower, upper) = scopes[0].simplifiedTimeComplexity()
+        #expect(lower == .integerLiteral(1))
+        #expect(upper == .integerLiteral(1))
     }
 }
 

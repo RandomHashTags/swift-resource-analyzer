@@ -19,11 +19,10 @@ public enum LiteralType: Sendable, Hashable {
     indirect case sending(Self)
     indirect case composition([Self])
 
-    case standardLibrary(StandardLibraryLiteralType)
+    case binaryOperation(String)
+    indirect case labeled(label: String, Self)
 
-    // foundation essentials
-    case foundationEssentialsDate
-    case foundationEssentialsUUID
+    case standardLibrary(StandardLibraryLiteralType)
 
     case genericParameter(LiteralGenericParameter)
     case external(String)
@@ -40,5 +39,24 @@ extension LiteralType {
         default:
             return nil
         }
+    }
+}
+
+// MARK: variable type
+extension LiteralType {
+    package func variableType(variableName: String) -> LiteralType? {
+        switch self {
+        case .tuple(let array), .composition(let array):
+            for type in array {
+                if let v = type.variableType(variableName: variableName) {
+                    return v
+                }
+            }
+        case .labeled(let label, let type):
+            return variableName == label ? type : nil
+        default:
+            break
+        }
+        return nil
     }
 }

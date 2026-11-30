@@ -14,6 +14,7 @@ extension StandardLibraryLiteralType {
         case .anyKeyPath:                   return "AnyKeyPath"
         case .anyRandomAccessCollection:    return "AnyRandomAccessCollection"
         case .anySequence:                  return "AnySequence"
+        case .binaryFloatingPoint:          return "BinaryFloatingPoint"
         case .binaryInteger:                return "BinaryInteger"
         case .bitwiseCopyable:              return "BitwiseCopyable"
         case .caseIterable:                 return "CaseIterable"

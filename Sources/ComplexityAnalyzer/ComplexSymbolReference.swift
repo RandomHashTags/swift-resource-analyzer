@@ -59,6 +59,18 @@ extension ComplexSymbolReference {
         } else if let decl = expr.functionCallExpr {
             _ = update(typeScope: &typeScope, expr: decl.calledExpression)
             return decl.arguments.map({ "\($0.label?.text ?? "_"):" })
+        } else if let tuple = expr.tupleExpr {
+            for element in tuple.elements {
+                _ = update(typeScope: &typeScope, expr: element.expression)
+            }
+            return nil
+        } else if let seq = expr.sequenceExpr {
+            for element in seq.elements {
+                _ = update(typeScope: &typeScope, expr: element)
+            }
+            return nil
+        } else if let binaryOp = expr.binaryOperatorExpr {
+            return nil
         } else {
             fatalError("unsupported: \(expr.debugDescription)")
         }

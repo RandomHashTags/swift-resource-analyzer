@@ -26,6 +26,10 @@ extension ExprSyntaxProtocol {
         self.as(IntegerLiteralExprSyntax.self)
     }
 
+    package var floatLiteralExpr: FloatLiteralExprSyntax? {
+        self.as(FloatLiteralExprSyntax.self)
+    }
+
     package var memberAccessExpr: MemberAccessExprSyntax? {
         self.as(MemberAccessExprSyntax.self)
     }

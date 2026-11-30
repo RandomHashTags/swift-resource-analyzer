@@ -14,6 +14,10 @@ extension LiteralType {
                 }
                 self = .external(selfType)
             }
+        
+        case .labeled(let label, var literal):
+            literal.upgradeExternals(selfType: selfType, generics: generics)
+            self = .labeled(label: label, literal)
 
         case .parameterPack(var literal):
             literal.upgradeExternals(selfType: selfType, generics: generics)
@@ -46,12 +50,21 @@ extension LiteralType {
         case .sending(var literal):
             literal.upgradeExternals(selfType: selfType, generics: generics)
             self = .sending(literal)
+        case .composition(var array):
+            for i in array.indices {
+                array[i].upgradeExternals(selfType: selfType, generics: generics)
+            }
+            self = .composition(array)
 
         case .standardLibrary(var literal):
             literal.upgradeExternals(selfType: selfType, generics: generics)
             self = .standardLibrary(literal)
-
-        default:
+        
+        case .existential,
+                .opaque,
+                .suppressed,
+                .binaryOperation,
+                .genericParameter:
             break
         }
     }

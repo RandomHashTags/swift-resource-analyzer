@@ -13,6 +13,7 @@ extension MemberAccessExprSyntax: SyntaxComplexityAnalyzerProtocol {
         var scope = currentScope.newChild(label: "member access: \(trimmedDescription)")
         let (lowerBound, upperBound) = __computeExprTimeComplexity(
             symbol: symbol,
+            localVariables: currentScope.localVariables,
             expr: ExprSyntax(self),
             args: "" // TODO: fix?
         )

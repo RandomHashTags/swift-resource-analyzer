@@ -21,6 +21,7 @@ extension FunctionParameterListSyntax {
                 type: parameterTypeLiteral
             ))
         }
+        //print("FunctionParameterListSyntax;toLocalVariables;array=\(array);trimmedDescription=\(trimmedDescription)")
         return array
     }
 }
@@ -42,6 +43,7 @@ extension EnumCaseParameterListSyntax {
                 type: parameterTypeLiteral
             ))
         }
+        //print("EnumCaseParameterListSyntax;toLocalVariables;array=\(array);trimmedDescription=\(trimmedDescription)")
         return array
     }
 }

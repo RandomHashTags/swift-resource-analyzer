@@ -34,16 +34,8 @@ extension VariableDeclSyntax: SyntaxComplexityAnalyzerProtocol {
 
             if let initalizer = binding.initializer {
                 if localVariableType == .standardLibrary(.any) {
-                    if let intLiteral = initalizer.value.integerLiteralExpr {
-                        if let _ = Int(intLiteral.literal.text) {
-                            localVariableType = .standardLibrary(.int)
-                        } else if let _ = UInt(intLiteral.literal.text) {
-                            localVariableType = .standardLibrary(.uint)
-                        } else {
-                            localVariableType = .opaque(.standardLibrary(.fixedWidthInteger))
-                        }
-                    } else if let _ = initalizer.value.as(FloatLiteralExprSyntax.self) {
-                        localVariableType = .standardLibrary(.float)
+                    if let v = initalizer.value.toLiteralType() {
+                        localVariableType = v
                     }
                 }
                 let declaredVariable = LocalVariable(
@@ -70,6 +62,7 @@ extension VariableDeclSyntax: SyntaxComplexityAnalyzerProtocol {
                 declaredVariables.append(declaredVariable)
             }
         }
+        //print("VariableDeclAnalysis;declaredVariables=\(declaredVariables)")
         currentScope.localVariables.append(contentsOf: declaredVariables)
         return scope
     }

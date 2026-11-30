@@ -12,6 +12,7 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case anyKeyPath
     case anyRandomAccessCollection
     case anySequence
+    case binaryFloatingPoint
     case binaryInteger
     case bitwiseCopyable
     case caseIterable

@@ -3,28 +3,35 @@
 extension StandardLibraryLiteralType {
     package static func parse(_ input: String) -> LiteralType? {
         guard let key = input.split(separator: "(").first?.split(separator: ".").first else { return nil }
-        let input = String(key)
+        let trimmed = String(key)
+        //print("StandardLibraryLiteralType.parse;input=\(input)")
 
-        if input.last == "?" {
-            return .standardLibrary(.optional(parseLiteralType(String(input[input.startIndex..<input.index(before: input.endIndex)]))))
+        if trimmed.last == "?" {
+            return .standardLibrary(.optional(parseLiteralType(String(trimmed[trimmed.startIndex..<trimmed.index(before: trimmed.endIndex)]))))
         }
-        if input.hasPrefix("Swift::") {
-            if let type = parse(String(input[input.index(input.startIndex, offsetBy: 7)...])) {
+        if trimmed == "Swift", input.hasPrefix("Swift.") {
+            if let type = parse(String(input[input.index(trimmed.startIndex, offsetBy: 6)...])) {
                 return type
             }
             fatalError("unsupported: \(input)")
         }
-        if input.starts(with: "some "), let nestedType = parse(String(input[
-            input.index(input.startIndex, offsetBy: 5)..<input.endIndex
+        if trimmed.hasPrefix("Swift::") {
+            if let type = parse(String(trimmed[trimmed.index(trimmed.startIndex, offsetBy: 7)...])) {
+                return type
+            }
+            fatalError("unsupported: \(trimmed)")
+        }
+        if trimmed.starts(with: "some "), let nestedType = parse(String(trimmed[
+            trimmed.index(trimmed.startIndex, offsetBy: 5)..<trimmed.endIndex
         ])) {
             return .opaque(nestedType)
         }
-        if input.starts(with: "any "), let nestedType = parse(String(input[
-            input.index(input.startIndex, offsetBy: 4)..<input.endIndex
+        if trimmed.starts(with: "any "), let nestedType = parse(String(trimmed[
+            trimmed.index(trimmed.startIndex, offsetBy: 4)..<trimmed.endIndex
         ])) {
             return .existential(nestedType)
         }
-        return parseNoGenerics(input) ?? parseWithGenerics(input)
+        return parseNoGenerics(trimmed) ?? parseWithGenerics(trimmed)
     }
 }
 
