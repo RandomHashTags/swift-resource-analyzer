@@ -8,12 +8,6 @@ extension StandardLibraryLiteralType {
         if input.last == "?" {
             return .standardLibrary(.optional(parseLiteralType(String(input[input.startIndex..<input.index(before: input.endIndex)]))))
         }
-        if input.hasPrefix("Swift.") {
-            if let type = parse(String(input[input.index(input.startIndex, offsetBy: 6)...])) {
-                return type
-            }
-            fatalError("unsupported: \(input)")
-        }
         if input.hasPrefix("Swift::") {
             if let type = parse(String(input[input.index(input.startIndex, offsetBy: 7)...])) {
                 return type

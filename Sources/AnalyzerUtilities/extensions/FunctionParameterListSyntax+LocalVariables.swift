@@ -140,42 +140,44 @@ extension AttributedTypeSyntax {
         generics: Set<LiteralGenericParameter>
     ) -> LiteralType {
         var literalType:LiteralType? = nil
-        var baseLiteralType = baseType.trimmedDescription.literalType
+        var trimmedDesc = baseType.trimmedDescription
+        if trimmedDesc.hasPrefix("Swift.") {
+            trimmedDesc.removeFirst(6)
+        }
+        var baseLiteralType = trimmedDesc.literalType
+        //print("AttributedTypeSyntax;literalType;baseLiteralType=\(baseLiteralType);self=\(debugDescription)")
         if case let .external(s) = baseLiteralType, let generic = generics.first(where: { $0.name == s }) {
             baseLiteralType = .genericParameter(generic)
         }
         for specifier in specifiers.reversed() {
-            if literalType == nil {
-                switch specifier {
-                case .simpleTypeSpecifier(let simpleSpecifier):
-                    switch simpleSpecifier.specifier.text {
-                    case "borrowing": literalType = .borrowing(baseLiteralType)
-                    case "consuming": literalType = .consuming(baseLiteralType)
-                    case "inout":     literalType = .inout(baseLiteralType)
-                    case "sending":   literalType = .sending(baseLiteralType)
-                    default:          fatalError("unsupported: \(simpleSpecifier.debugDescription)")
-                    }
-                default:
-                    fatalError("unsupported: \(specifier.debugDescription)")
-                }
-            } else {
-                switch specifier {
-                case .simpleTypeSpecifier(let simpleSpecifier):
-                    switch simpleSpecifier.specifier.text {
-                    case "borrowing": literalType = .borrowing(literalType!)
-                    case "consuming": literalType = .consuming(literalType!)
-                    case "inout":     literalType = .inout(literalType!)
-                    case "sending":   literalType = .sending(literalType!)
-                    default:          fatalError("unsupported: \(simpleSpecifier.debugDescription)")
-                    }
-                default:
-                    fatalError("unsupported: \(specifier.debugDescription)")
-                }
-            }
+            literalType = specifier.literalType(literalType ?? baseLiteralType)
         }
         guard let literalType else {
             fatalError("unsupported: \(debugDescription)")
         }
         return literalType
+    }
+}
+
+extension TypeSpecifierListSyntax.Element {
+    fileprivate func literalType(_ base: LiteralType) -> LiteralType {
+        switch self {
+        case .simpleTypeSpecifier(let simpleSpecifier):
+            return simpleSpecifier.literalType(base)
+        default:
+            fatalError("unsupported: \(debugDescription)")
+        }
+    }
+}
+
+extension SimpleTypeSpecifierSyntax {
+    fileprivate func literalType(_ base: LiteralType) -> LiteralType {
+        switch specifier.text {
+        case "borrowing": return .borrowing(base)
+        case "consuming": return .consuming(base)
+        case "inout":     return .inout(base)
+        case "sending":   return .sending(base)
+        default:          fatalError("unsupported: \(debugDescription)")
+        }
     }
 }
