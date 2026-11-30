@@ -17,7 +17,7 @@ extension WhileStmtSyntax: SyntaxComplexityAnalyzerProtocol {
                 symbol: symbol,
                 currentScope: &scope
             ) {
-                scope.children.append(c)
+                scope.appendChild(c)
             }
         }
 
@@ -29,7 +29,7 @@ extension WhileStmtSyntax: SyntaxComplexityAnalyzerProtocol {
             currentScope: &bodyScope
         )
 
-        scope.children.append(bodyScope)
+        scope.appendChild(bodyScope)
 
         currentScope.time.append(.init(
             label: "while loop: \(conditions.trimmedDescription)",

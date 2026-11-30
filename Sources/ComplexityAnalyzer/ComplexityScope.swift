@@ -7,7 +7,7 @@ struct ComplexityScope: Sendable {
     var localVariables:[LocalVariable]
     var time:[TimeComplexity]
 
-    var children:[ComplexityScope]
+    private(set) var children:[ComplexityScope]
 
     init(
         label: String,
@@ -29,6 +29,11 @@ extension ComplexityScope {
             label: label,
             localVariables: localVariables
         )
+    }
+
+    mutating func appendChild(_ childScope: Self) {
+        children.append(childScope)
+        time.append(contentsOf: childScope.time)
     }
 }
 

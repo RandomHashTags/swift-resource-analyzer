@@ -47,10 +47,16 @@ extension ExprSyntaxProtocol {
                 currentScope: &currentScope
             )
         case .memberAccessExpr:
+            let reference = ComplexSymbolReference.parse(
+                module: symbol.typeScope.module,
+                expr: ExprSyntax(self)
+            )
+            var newSymbol = symbol
+            newSymbol.typeScope = reference.typeScope
             return self.memberAccessExpr!.analyzeComplexity(
                 symbolResolver: &symbolResolver,
                 analyzer: &analyzer,
-                symbol: symbol,
+                symbol: newSymbol,
                 currentScope: &currentScope
             )
         case .nilLiteralExpr:
@@ -68,10 +74,16 @@ extension ExprSyntaxProtocol {
                 currentScope: &currentScope
             )
         case .functionCallExpr:
+            let reference = ComplexSymbolReference.parse(
+                module: symbol.typeScope.module,
+                expr: ExprSyntax(self)
+            )
+            var newSymbol = symbol
+            newSymbol.typeScope = reference.typeScope
             return self.functionCallExpr!.analyzeComplexity(
                 symbolResolver: &symbolResolver,
                 analyzer: &analyzer,
-                symbol: symbol,
+                symbol: newSymbol,
                 currentScope: &currentScope
             )
         case .tupleExpr:

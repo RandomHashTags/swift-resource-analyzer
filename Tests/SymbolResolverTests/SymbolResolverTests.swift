@@ -105,16 +105,16 @@ extension SymbolResolverTests {
 
         #expect(indexer.symbols["\(module)::Hoopla"] != nil)
         #expect(indexer.symbols["\(module)::Hoopla.hooplaStaticFunction() -> String"] != nil)
-        #expect(indexer.symbols["\(module)::Hoopla (value)._array1"] != nil)
-        #expect(indexer.symbols["\(module)::Hoopla (value)._array2"] != nil)
-        #expect(indexer.symbols["\(module)::Hoopla (value)._array3"] != nil)
+        #expect(indexer.symbols["\(module)::Hoopla()._array1"] != nil)
+        #expect(indexer.symbols["\(module)::Hoopla()._array2"] != nil)
+        #expect(indexer.symbols["\(module)::Hoopla()._array3"] != nil)
         #expect(indexer.symbols["\(module)::Hoopla.init(one:,two:)"] != nil)
         #expect(indexer.symbols["\(module)::Hoopla.init(three:,four:,five:)"] != nil)
         #expect(indexer.symbols["\(module)::Hoopla.init?(random:)"] != nil)
-        #expect(indexer.symbols["\(module)::Hoopla (value).hooplaFunction() -> Bool"] != nil)
-        #expect(indexer.symbols["\(module)::Hoopla (value).hooplaFunction() -> Int"] != nil)
-        #expect(indexer.symbols["\(module)::Hoopla (value).hooplaFunctionWithGenerics(one:,two:,three:)"] != nil)
-        #expect(indexer.symbols["\(module)::Hoopla (value).hooplaLazyComputedProperty"] != nil)
+        #expect(indexer.symbols["\(module)::Hoopla().hooplaFunction() -> Bool"] != nil)
+        #expect(indexer.symbols["\(module)::Hoopla().hooplaFunction() -> Int"] != nil)
+        #expect(indexer.symbols["\(module)::Hoopla().hooplaFunctionWithGenerics(one:,two:,three:)"] != nil)
+        #expect(indexer.symbols["\(module)::Hoopla().hooplaLazyComputedProperty"] != nil)
     }
 }
 
@@ -141,7 +141,7 @@ extension SymbolResolverTests {
         try #require(indexer.symbols.count == 11)
 
         #expect(indexer.symbols["\(module)::DayOfWeek"] != nil)
-        #expect(indexer.symbols["\(module)::DayOfWeek (value).enumFunction1()"] != nil)
+        #expect(indexer.symbols["\(module)::DayOfWeek().enumFunction1()"] != nil)
         #expect(indexer.symbols["\(module)::DayOfWeek.enumStaticFunction1()"] != nil)
         #expect(indexer.symbols["\(module)::DayOfWeek.sunday"] != nil)
         #expect(indexer.symbols["\(module)::DayOfWeek.monday"] != nil)
@@ -175,7 +175,7 @@ extension SymbolResolverTests {
         #expect(indexer.symbols["\(module)::Critter"] != nil)
         #expect(indexer.symbols["\(module)::Critter.critterStaticFunction()"] != nil)
         #expect(indexer.symbols["\(module)::Critter.init()"] != nil)
-        #expect(indexer.symbols["\(module)::Critter (value).critterFunction()"] != nil)
+        #expect(indexer.symbols["\(module)::Critter().critterFunction()"] != nil)
     }
 }
 
@@ -199,8 +199,8 @@ extension SymbolResolverTests {
 
         #expect(indexer.symbols["\(module)::Hoopla.Doopla"] != nil)
         #expect(indexer.symbols["\(module)::Hoopla.Doopla.init()"] != nil)
-        #expect(indexer.symbols["\(module)::Hoopla.Doopla (value).hooplaDooplaFunction()"] != nil)
-        #expect(indexer.symbols["\(module)::Hoopla (value).hooplaExtensionFunction(_:)"] != nil)
+        #expect(indexer.symbols["\(module)::Hoopla.Doopla().hooplaDooplaFunction()"] != nil)
+        #expect(indexer.symbols["\(module)::Hoopla().hooplaExtensionFunction(_:)"] != nil)
     }
 }
 
@@ -395,8 +395,8 @@ extension SymbolResolverTests {
         #expect(indexer.symbols["\(module)::AbstractSet.Element"] != nil)
         #expect(indexer.symbols["\(module)::AbstractSet.init(minimumCapacity:)"] != nil)
         #expect(indexer.symbols["\(module)::AbstractSet.isNoncopyable"] != nil)
-        #expect(indexer.symbols["\(module)::AbstractSet (value).isEmpty"] != nil)
-        #expect(indexer.symbols["\(module)::AbstractSet (value).filter(where:) -> UniqueArray<Element>"] != nil)
-        #expect(indexer.symbols["\(module)::AbstractSet (value).removeAll(where:)"] != nil)
+        #expect(indexer.symbols["\(module)::AbstractSet().isEmpty"] != nil)
+        #expect(indexer.symbols["\(module)::AbstractSet().filter(where:) -> UniqueArray<Element>"] != nil)
+        #expect(indexer.symbols["\(module)::AbstractSet().removeAll(where:)"] != nil)
     }
 }

@@ -16,7 +16,7 @@ extension TupleExprSyntax: SyntaxComplexityAnalyzerProtocol {
                 symbol: symbol,
                 currentScope: &currentScope
             ) {
-                currentScope.children.append(c)
+                currentScope.appendChild(c)
             }
         }
         return nil

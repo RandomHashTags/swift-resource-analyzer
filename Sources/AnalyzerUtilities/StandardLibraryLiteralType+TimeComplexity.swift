@@ -6,9 +6,22 @@ extension StandardLibraryLiteralType {
     ) -> (lowerBound: ComplexityBound, upperBound: ComplexityBound)? {
         //print("StandardLibraryLiteralType.\(self).timeComplexity;name=\(name);args=\(args)")
         switch self {
-        case .bool: return bool(name: name, args: args)
-        case .int:  return int(name: name, args: args)
-        default:    return nil
+        case .bool:
+            return bool(name: name, args: args)
+        case .int,
+                .int8,
+                .int16,
+                .int32,
+                .int64,
+                .int128,
+                .uint16,
+                .uint32,
+                .uint64,
+                .uint128:
+            return int(name: name, args: args)
+
+        default:
+            return nil
         }
     }
 
@@ -24,6 +37,17 @@ extension StandardLibraryLiteralType {
         args: String
     ) -> (lowerBound: ComplexityBound, upperBound: ComplexityBound)? {
         switch name {
+        // init
+        case "", "init":
+            switch args {
+            case "(_:)",
+                    "(booleanLiteral:)":
+                return one()
+            default:
+                return nil
+            }
+
+        // static functions
         case "random":
             switch args {
             case "()":
@@ -44,15 +68,32 @@ extension StandardLibraryLiteralType {
         args: String
     ) -> (lowerBound: ComplexityBound, upperBound: ComplexityBound)? {
         switch name {
-        case "":
+        
+        // init
+        case "", "init":
             switch args {
-            // init
             case "(_:)",
-                "(truncatingIfNeeded:)": 
-                    return one()
+                    "(bigEndian:)",
+                    "(bitPattern:)",
+                    "(clamping:)",
+                    "(littleEndian:)",
+                    "(exactly:)",
+                    "(integerLiteral:)",
+                    "(truncatingIfNeeded:)": 
+                return one()
             default:
                 return nil
             }
+        
+        // static functions
+        case "bitWidth":
+            switch args {
+            case "":
+                return one()
+            default:
+                return nil
+            }
+
         default:
             return nil
         }

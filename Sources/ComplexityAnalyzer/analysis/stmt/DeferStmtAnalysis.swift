@@ -16,11 +16,6 @@ extension DeferStmtSyntax: SyntaxComplexityAnalyzerProtocol {
             symbol: symbol,
             currentScope: &scope
         )
-        currentScope.time.append(.init(
-            label: "defer stmt",
-            lowerBound: .unknown,
-            upperBound: .unknown
-        ))
         return scope
     }
 }

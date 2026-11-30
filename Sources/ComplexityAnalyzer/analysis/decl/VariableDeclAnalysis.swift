@@ -59,7 +59,7 @@ extension VariableDeclSyntax: SyntaxComplexityAnalyzerProtocol {
                     symbol: symbol,
                     currentScope: &scope
                 ) {
-                    scope.children.append(c)
+                    scope.appendChild(c)
                 }
             } else {
                 let declaredVariable = LocalVariable(
@@ -70,11 +70,6 @@ extension VariableDeclSyntax: SyntaxComplexityAnalyzerProtocol {
                 declaredVariables.append(declaredVariable)
             }
         }
-        currentScope.time.append(.init(
-            label: "variable declarations: \(declaredVariables.map({ $0.name }).joined(separator: ", "))",
-            lowerBound: .unknown,
-            upperBound: .unknown
-        ))
         currentScope.localVariables.append(contentsOf: declaredVariables)
         return scope
     }

@@ -15,16 +15,12 @@ struct AnalyzerTests {
 // MARK: globals
 extension AnalyzerTests {
     @Test
-    func example() throws {
+    func globals() throws {
         var symbolResolver = SymbolResolver()
         var analyzer = ComplexityAnalyzer()
         let sourceFile = SourceFileSyntax(statements: """
-        func simple(a: Int, b: Int) -> Int {
-            return (a + b) + thingOne() * Test().thingTwo()
-        }
-
         func thingOne() -> Int {
-            true ? 6 : 7
+            Bool(true) ? 6 : Int.init(7) * Int.bitWidth
         }
 
         func thingTwo() -> Int {
@@ -32,7 +28,7 @@ extension AnalyzerTests {
         }
 
         func thingThree() -> Int {
-            false || true && true ? 0 : Bool.random() ? thingOne() : thingTwo()
+            Bool.init(booleanLiteral: false) || true && true ? 0 : Bool.random() ? thingOne() : thingTwo()
         }
         """)
         let scopes = FileAnalysis(file: sourceFile, fileName: "testExample").analyzeComplexity(
@@ -40,37 +36,26 @@ extension AnalyzerTests {
             analyzer: &analyzer,
             module: module
         )
-        try #require(scopes.count == 4)
+        try #require(scopes.count == 3)
         var (lower, upper) = (ComplexityBound.unknown, ComplexityBound.unknown)
-        (lower, upper) = scopes[0].simplifiedTimeComplexity() // simple
-        #expect(lower == .maximum([
-            .external("\(module)::thingOne()"),
-            .external("\(module)::Test()"),
-            .external("\(module)::Test (value).thingTwo()")
-        ]))
-        #expect(upper == .maximum([
-            .external("\(module)::thingOne()"),
-            .external("\(module)::Test()"),
-            .external("\(module)::Test (value).thingTwo()")
-        ]))
 
-        (lower, upper) = scopes[1].simplifiedTimeComplexity() // thingOne
+        (lower, upper) = scopes[0].simplifiedTimeComplexity() // thingOne
         #expect(lower == .integerLiteral(1))
         #expect(upper == .integerLiteral(1))
 
-        (lower, upper) = scopes[2].simplifiedTimeComplexity() // thingTwo
+        (lower, upper) = scopes[1].simplifiedTimeComplexity() // thingTwo
         #expect(lower == .integerLiteral(1))
         #expect(upper == .integerLiteral(1))
 
         var lowerBounds = [ComplexityBound]()
         var upperBounds = [ComplexityBound]()
 
-        for time in scopes[3].time { // thingThree
+        for time in scopes[2].time { // thingThree
             lowerBounds.append(time.lowerBound)
             upperBounds.append(time.upperBound)
         }
         #expect(lowerBounds == [
-            .integerLiteral(1), // false
+            .integerLiteral(1), // Bool.init(booleanLiteral: false)
             .integerLiteral(1), // ||
             .integerLiteral(1), // true
             .integerLiteral(1), // &&
@@ -81,7 +66,7 @@ extension AnalyzerTests {
             .external("\(module)::thingTwo()")
         ])
         #expect(upperBounds == [
-            .integerLiteral(1), // false
+            .integerLiteral(1), // Bool.init(booleanLiteral: false)
             .integerLiteral(1), // ||
             .integerLiteral(1), // true
             .integerLiteral(1), // &&
@@ -91,7 +76,7 @@ extension AnalyzerTests {
             .external("\(module)::thingOne()"),
             .external("\(module)::thingTwo()")
         ])
-        (lower, upper) = scopes[3].simplifiedTimeComplexity() // thingThree
+        (lower, upper) = scopes[2].simplifiedTimeComplexity() // thingThree
         #expect(lower == .maximum([
             .external("\(module)::thingOne()"),
             .external("\(module)::thingTwo()")
@@ -100,7 +85,34 @@ extension AnalyzerTests {
             .external("\(module)::thingOne()"),
             .external("\(module)::thingTwo()")
         ]))
-        
+    }
+
+    @Test
+    func globalFunctionWithParameters() throws {
+        var symbolResolver = SymbolResolver()
+        var analyzer = ComplexityAnalyzer()
+        let sourceFile = SourceFileSyntax(statements: """
+        func simple(a: Int, b: Int) -> Int {
+            return (a + b) + thingOne() * Test(bruh: 6).thingTwo()
+        }
+        """)
+        let scopes = FileAnalysis(file: sourceFile, fileName: "testExample").analyzeComplexity(
+            symbolResolver: &symbolResolver,
+            analyzer: &analyzer,
+            module: module
+        )
+        try #require(scopes.count == 1)
+        var (lower, upper) = (ComplexityBound.unknown, ComplexityBound.unknown)
+
+        (lower, upper) = scopes[0].simplifiedTimeComplexity() // simple
+        #expect(lower == .maximum([
+            .external("\(module)::thingOne()"),
+            .external("\(module)::Test(bruh:).thingTwo()")
+        ]))
+        #expect(upper == .maximum([
+            .external("\(module)::thingOne()"),
+            .external("\(module)::Test(bruh:).thingTwo()")
+        ]))
     }
 }
 

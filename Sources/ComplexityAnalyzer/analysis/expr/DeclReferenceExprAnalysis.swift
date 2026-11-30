@@ -14,7 +14,6 @@ extension DeclReferenceExprSyntax: SyntaxComplexityAnalyzerProtocol {
             lowerBound: .integerLiteral(1),
             upperBound: .integerLiteral(1)
         )
-        currentScope.time.append(timeComplexity)
         return .init(
             label: timeComplexity.label,
             time: [timeComplexity]

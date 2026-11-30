@@ -11,15 +11,43 @@ extension DeclSyntaxProtocol {
     ) -> ComplexityScope? {
         switch kind {
         case .variableDecl:
-            return self.as(VariableDeclSyntax.self)!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, symbol: symbol, currentScope: &currentScope)
+            let newSymbol = self.as(VariableDeclSyntax.self)!.parseSymbol(typeScope: symbol.typeScope, generics: symbol.genericParameters)
+            return self.as(VariableDeclSyntax.self)!.analyzeComplexity(
+                symbolResolver: &symbolResolver,
+                analyzer: &analyzer,
+                symbol: newSymbol,
+                currentScope: &currentScope
+            )
         case .functionDecl:
-            return self.as(FunctionDeclSyntax.self)!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, symbol: symbol, currentScope: &currentScope)
+            let newSymbol = self.as(FunctionDeclSyntax.self)!.parseSymbol(typeScope: symbol.typeScope, generics: symbol.genericParameters)
+            return self.as(FunctionDeclSyntax.self)!.analyzeComplexity(
+                symbolResolver: &symbolResolver,
+                analyzer: &analyzer,
+                symbol: newSymbol,
+                currentScope: &currentScope
+            )
         case .structDecl:
-            return self.as(StructDeclSyntax.self)!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, symbol: symbol, currentScope: &currentScope)
+            return self.as(StructDeclSyntax.self)!.analyzeComplexity(
+                symbolResolver: &symbolResolver,
+                analyzer: &analyzer,
+                symbol: symbol,
+                currentScope: &currentScope
+            )
         case .extensionDecl:
-            return self.as(ExtensionDeclSyntax.self)!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, symbol: symbol, currentScope: &currentScope)
+            return self.as(ExtensionDeclSyntax.self)!.analyzeComplexity(
+                symbolResolver: &symbolResolver,
+                analyzer: &analyzer,
+                symbol: symbol,
+                currentScope: &currentScope
+            )
         case .initializerDecl:
-            return self.as(InitializerDeclSyntax.self)!.analyzeComplexity(symbolResolver: &symbolResolver, analyzer: &analyzer, symbol: symbol, currentScope: &currentScope)
+            let newSymbol = self.as(InitializerDeclSyntax.self)!.parseSymbol(typeScope: symbol.typeScope, generics: symbol.genericParameters)
+            return self.as(InitializerDeclSyntax.self)!.analyzeComplexity(
+                symbolResolver: &symbolResolver,
+                analyzer: &analyzer,
+                symbol: newSymbol,
+                currentScope: &currentScope
+            )
         default:
             fatalError("unsupported: \(debugDescription)")
         }

@@ -3,7 +3,7 @@ import AnalyzerUtilities
 import SwiftSyntax
 
 extension VariableDeclSyntax {
-    func parseSymbol(
+    package func parseSymbol(
         typeScope: ComplexSymbolTypeScope,
         generics: Set<LiteralGenericParameter>
     ) -> ComplexSymbol {
@@ -22,7 +22,7 @@ extension VariableDeclSyntax {
         var newTypeScope = typeScope
         let isStatic = modifiers.firstIndex(where: { $0.name.text == "static" }) != nil
         if !isStatic, !newTypeScope.isEmpty {
-            newTypeScope[newTypeScope.count-1] += " (value)"
+            newTypeScope[newTypeScope.count-1] += "()"
         }
         return .init(
             typeScope: newTypeScope,

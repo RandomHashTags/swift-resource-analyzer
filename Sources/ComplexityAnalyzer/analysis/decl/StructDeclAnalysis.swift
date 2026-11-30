@@ -17,7 +17,7 @@ extension StructDeclSyntax: SyntaxComplexityAnalyzerProtocol {
                 symbol: symbol,
                 currentScope: &scope
             ) {
-                scope.children.append(c)
+                scope.appendChild(c)
             }
         }
         return scope

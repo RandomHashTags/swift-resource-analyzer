@@ -32,6 +32,16 @@ package enum ComplexityBound: Sendable, Equatable {
     }
 }
 
+// MARK: maximum
+extension ComplexityBound {
+    func denest() -> [ComplexityBound] {
+        switch self {
+        case .maximum(let a): return a.flatMap({ $0.denest() })
+        default: return [self]
+        }
+    }
+}
+
 // MARK: simplify
 extension ComplexityBound {
     package func takeHighest(other bound: Self) -> Self {
@@ -70,6 +80,13 @@ extension ComplexityBound {
                 }
             }
         }
+        if case var .maximum(l) = self {
+            if case let .maximum(r) = bound {
+                return .maximum(l + r)
+            }
+            l.append(bound)
+            return .maximum(l)
+        }
         return .maximum([self, bound])
     }
 }
@@ -89,9 +106,9 @@ extension [ComplexityBound] {
             return false
         })
         for i in indices {
-            if case var .maximum(inner1) = self[i] {
-                inner1.simplify()
-                self[i] = inner1.isEmpty ? .integerLiteral(1) : inner1.count == 1 ? inner1[0] : .maximum(inner1)
+            if case var .maximum(inner) = self[i] {
+                inner.simplify()
+                self[i] = inner.isEmpty ? .integerLiteral(1) : inner.count == 1 ? inner[0] : .maximum(inner)
             }
         }
     }

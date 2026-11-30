@@ -11,18 +11,14 @@ extension FunctionDeclSyntax: SyntaxComplexityAnalyzerProtocol {
         currentScope: inout ComplexityScope
     ) -> ComplexityScope? {
         var scope = currentScope.newChild(label: "function \(name.text)")
-        let newSymbol = parseSymbol(
-            typeScope: .init(module: symbol.typeScope.module),
-            generics: symbol.genericParameters
-        )
         scope.localVariables.append(contentsOf: signature.parameterClause.parameters.toLocalVariables(
-            selfType: newSymbol.name,
-            generics: newSymbol.genericParameters
+            selfType: symbol.name,
+            generics: symbol.genericParameters
         ))
         body?.statements.analyzeComplexity(
             symbolResolver: &symbolResolver,
             analyzer: &analyzer,
-            symbol: newSymbol,
+            symbol: symbol,
             currentScope: &scope
         )
         return scope

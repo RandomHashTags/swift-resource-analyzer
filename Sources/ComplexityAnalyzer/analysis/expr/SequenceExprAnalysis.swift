@@ -40,7 +40,7 @@ extension SequenceExprSyntax: SyntaxComplexityAnalyzerProtocol {
                     symbol: symbol,
                     currentScope: &currentScope
                 ) {
-                    currentScope.children.append(c)
+                    currentScope.appendChild(c)
                 }
             }
         }
@@ -127,7 +127,7 @@ extension SequenceExprSyntax {
                 symbol: symbol,
                 currentScope: &currentScope
             ) {
-                currentScope.children.append(c)
+                currentScope.appendChild(c)
             }
         }
 
@@ -138,7 +138,7 @@ extension SequenceExprSyntax {
             symbol: symbol,
             currentScope: &currentScope
         ) {
-            currentScope.children.append(c)
+            currentScope.appendChild(c)
         }
 
         let unresolvedTernaryIndexes = elements[elements.index(after: ternaryIndex)...].compactMap({
@@ -154,7 +154,7 @@ extension SequenceExprSyntax {
                     symbol: symbol,
                     currentScope: &currentScope
                 ) {
-                    currentScope.children.append(c)
+                    currentScope.appendChild(c)
                 }
             }
         } else {
@@ -172,8 +172,7 @@ extension SequenceExprSyntax {
                     startIndex: elements.index(before: otherTernaryIndex),
                     ternaryIndex: otherTernaryIndex
                 )
-                currentScope.children.append(newScope)
-                currentScope.time.append(contentsOf: newScope.time)
+                currentScope.appendChild(newScope)
             }
         }
     }

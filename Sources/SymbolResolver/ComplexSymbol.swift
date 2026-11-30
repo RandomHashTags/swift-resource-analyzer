@@ -4,7 +4,7 @@ import SwiftSyntax
 
 public struct ComplexSymbol: Sendable {
     public package(set) var typeScope:ComplexSymbolTypeScope
-    public let name:String
+    public package(set) var name:String
     public let genericParameters:Set<LiteralGenericParameter>
     public let parameters:[LocalVariable]
 
@@ -29,6 +29,6 @@ public struct ComplexSymbol: Sendable {
 extension ComplexSymbol {
     public func id() -> String {
         let a = typeScope.id()
-        return a + (a.last == ":" ? "" : ".") + name
+        return a + (a.last == ":" ? "" : ".") + name// + (parameters.isEmpty ? "" : "(\(parameters.map({ $0.name + ":" }).joined(separator: ",")))")
     }
 }

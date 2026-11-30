@@ -18,7 +18,7 @@ extension CodeBlockItemListSyntax {
                     symbol: symbol,
                     currentScope: &currentScope
                 ) {
-                    currentScope.children.append(c)
+                    currentScope.appendChild(c)
                 }
             case .expr(let expr):
                 if let c = expr.analyzeExprComplexity(
@@ -27,7 +27,7 @@ extension CodeBlockItemListSyntax {
                     symbol: symbol,
                     currentScope: &currentScope
                 ) {
-                    currentScope.children.append(c)
+                    currentScope.appendChild(c)
                 }
             case .stmt(let stmt):
                 if let c = stmt.analyzeStmtComplexity(
@@ -36,7 +36,7 @@ extension CodeBlockItemListSyntax {
                     symbol: symbol,
                     currentScope: &currentScope
                 ) {
-                    currentScope.children.append(c)
+                    currentScope.appendChild(c)
                 }
             }
         }

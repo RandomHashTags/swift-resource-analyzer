@@ -2,6 +2,9 @@
 // MARK: parse
 extension StandardLibraryLiteralType {
     package static func parse(_ input: String) -> LiteralType? {
+        guard let key = input.split(separator: "(").first?.split(separator: ".").first else { return nil }
+        let input = String(key)
+
         if input.last == "?" {
             return .standardLibrary(.optional(parseLiteralType(String(input[input.startIndex..<input.index(before: input.endIndex)]))))
         }
