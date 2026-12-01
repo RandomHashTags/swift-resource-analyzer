@@ -45,7 +45,7 @@ func __computeExprTimeComplexity(
     )
 
     let targetSymbol = "\(targetModule)::\(targetTypeScope.joined(separator: "."))\(args)"
-    //print("FunctionCallExprSyntax.analyzeComplexity;targetSymbol=\(targetSymbol);localVariables=\(localVariables);expr=\(expr.debugDescription)")
+    //print("__computeExprTimeComplexity;targetSymbol=\(targetSymbol);localVariables=\(localVariables);expr=\(expr.debugDescription)")
     var lowerBound:ComplexityBound
     var upperBound:ComplexityBound
     if case let .standardLibrary(stdlibLit) = StandardLibraryLiteralType.parse(targetSymbol) {
@@ -57,11 +57,13 @@ func __computeExprTimeComplexity(
     } else if let variable = localVariables.first(where: { $0.name == targetTypeScope.first }) {
         let variableType = variable.type.variableType(variableName: targetTypeScope.last!)
         if let variableType, case let .standardLibrary(stdlibLit) = variableType {
-            (lowerBound, upperBound) = stdlibLit.timeComplexity(
+            // accessing a local variable is always O(1)
+            (lowerBound, upperBound) = (.integerLiteral(1), .integerLiteral(1))
+            /*(lowerBound, upperBound) = stdlibLit.timeComplexity(
                 symbolId: targetSymbol,
                 name: targetTypeScope.last == stdlibLit.namespace ? "" : targetTypeScope.last!,
                 args: args
-            )
+            )*/
         } else {
             lowerBound = .localVariable(targetSymbol)
             upperBound = .localVariable(targetSymbol)

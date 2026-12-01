@@ -1,14 +1,13 @@
 
 // MARK: int
-extension StandardLibraryLiteralType {
-    func int(
-        name: String,
+extension IntSharedProperties {
+    func timeComplexity(
         args: String
     ) -> (lowerBound: ComplexityBound, upperBound: ComplexityBound)? {
-        switch name {
+        switch self {
         
         // init
-        case "", "init":
+        case .initializer1, .initializer2:
             switch args {
             case "(_:)",
                     "(bigEndian:)",
@@ -18,35 +17,35 @@ extension StandardLibraryLiteralType {
                     "(integerLiteral:)",
                     "(littleEndian:)",
                     "(truncatingIfNeeded:)":
-                return one()
+                return oneTimeComplexity()
             default:
                 return nil
             }
         
         // static properties
-        case "bitWidth",
-                "isSigned",
-                "max",
-                "min",
-                "zero":
+        case .bitWidth,
+                .isSigned,
+                .max,
+                .min,
+                .zero:
             switch args {
-            case "": return one()
+            case "": return oneTimeComplexity()
             default: return nil
             }
-        case "signum":
+        case .signum:
             switch args {
-            case "()": return one()
+            case "()": return oneTimeComplexity()
             default: return nil
             }
         
         // instance properties
-        case "addingReportingOverflow",
-                "dividedReportingOverflow",
-                "multipliedReportingOverflow",
-                "remainderReportingOverflow",
-                "subtractingReportingOverflow":
+        case .addingReportingOverflow,
+                .dividedReportingOverflow,
+                .multipliedReportingOverflow,
+                .remainderReportingOverflow,
+                .subtractingReportingOverflow:
             switch args {
-            case "(_:)": return one()
+            case "(_:)": return oneTimeComplexity()
             default: return nil
             }
 
