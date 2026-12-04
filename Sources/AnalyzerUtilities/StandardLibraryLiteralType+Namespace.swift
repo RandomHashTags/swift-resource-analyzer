@@ -136,6 +136,13 @@ extension StandardLibraryLiteralType {
             guard let ns = lt.namespace else { fatalError("unsupported: \(self)") }
             return "UniqueArray<\(ns)>"
 
+        case .range(let lt):
+            guard let ns = lt.namespace else { fatalError("unsupported: \(self)") }
+            return "Range<\(ns)>"
+        case .closedRange(let lt):
+            guard let ns = lt.namespace else { fatalError("unsupported: \(self)") }
+            return "ClosedRange<\(ns)>"
+
         case .span(let lt):
             guard let ns = lt.namespace else { fatalError("unsupported: \(self)") }
             return "Span<\(ns)>"

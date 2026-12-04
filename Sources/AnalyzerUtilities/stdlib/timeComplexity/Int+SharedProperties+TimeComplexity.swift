@@ -1,7 +1,6 @@
 
-// MARK: int
 extension IntSharedProperties {
-    func timeComplexity(
+    package func timeComplexity(
         args: String
     ) -> (lowerBound: ComplexityBound, upperBound: ComplexityBound)? {
         switch self {

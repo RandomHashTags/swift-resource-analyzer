@@ -1,5 +1,5 @@
 
-enum BoolProperties: String, StdlibProperties {
+package enum BoolProperties: String, StdlibProperties {
     case random
     case toggle
 
@@ -9,7 +9,7 @@ enum BoolProperties: String, StdlibProperties {
 
 // MARK: isFunction
 extension BoolProperties {
-    func isFunction() -> Bool {
+    package func isFunction() -> Bool {
         switch self {
         case .random,
                 .toggle:
@@ -19,7 +19,7 @@ extension BoolProperties {
         }
     }
 
-    func isInitializer() -> Bool {
+    package func isInitializer() -> Bool {
         switch self {
         case .initializer1,
                 .initializer2:
@@ -32,7 +32,7 @@ extension BoolProperties {
 
 // MARK: isStatic
 extension BoolProperties {
-    func isStatic() -> Bool {
+    package func isStatic() -> Bool {
         switch self {
         case .random:
             return true
@@ -44,7 +44,7 @@ extension BoolProperties {
 
 // MARK: return type
 extension BoolProperties {
-    func returnType(
+    package func returnType(
         passedType: StandardLibraryLiteralType
     ) -> LiteralType {
         switch self {
@@ -60,7 +60,7 @@ extension BoolProperties {
 
 // MARK: time complexity
 extension BoolProperties {
-    func timeComplexity(
+    package func timeComplexity(
         args: String
     ) -> (lowerBound: ComplexityBound, upperBound: ComplexityBound)? {
         switch self {

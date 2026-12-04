@@ -1,10 +1,16 @@
 
 // MARK: properties
 extension StandardLibraryLiteralType {
-    package func properties(forFunction: String) -> (any StdlibProperties)? {
+    package func properties(forFunction: String) -> [any StdlibProperties?] {
         switch self {
+        case .array,
+                .arraySlice,
+                .contiguousArray,
+                .inlineArray,
+                .uniqueArray:
+            return [ArraySharedProperties(rawValue: forFunction)]
         case .bool:
-            return BoolProperties(rawValue: forFunction)
+            return [BoolProperties(rawValue: forFunction)]
         case .int,
                 .int8,
                 .int16,
@@ -17,9 +23,9 @@ extension StandardLibraryLiteralType {
                 .uint32,
                 .uint64,
                 .uint128:
-            return IntSharedProperties(rawValue: forFunction)
+            return [IntSharedProperties(rawValue: forFunction)]
         default:
-            return nil
+            return []
         }
     }
 }
@@ -33,7 +39,13 @@ extension StandardLibraryLiteralType {
         default:
             break
         }
-        return properties(forFunction: forFunction)?.returnType(passedType: self)
+        let propertiesArray = properties(forFunction: forFunction)
+        for p in propertiesArray {
+            if let v = p?.returnType(passedType: self) {
+                return v
+            }
+        }
+        return nil
     }
 }
 
@@ -60,6 +72,12 @@ extension StandardLibraryLiteralType {
         name: String,
         args: String
     ) -> (lowerBound: ComplexityBound, upperBound: ComplexityBound)? {
-        return properties(forFunction: name)?.timeComplexity(args: args)
+        let propertiesArray = properties(forFunction: name)
+        for p in propertiesArray {
+            if let c = p?.timeComplexity(args: args) {
+                return c
+            }
+        }
+        return nil
     }
 }

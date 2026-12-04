@@ -51,6 +51,13 @@ extension StandardLibraryLiteralType {
             literal.upgradeExternals(selfType: selfType, generics: generics)
             self = .uniqueArray(literal)
 
+        case .range(var literal):
+            literal.upgradeExternals(selfType: selfType, generics: generics)
+            self = .range(literal)
+        case .closedRange(var literal):
+            literal.upgradeExternals(selfType: selfType, generics: generics)
+            self = .closedRange(literal)
+
         case .span(var literal):
             literal.upgradeExternals(selfType: selfType, generics: generics)
             self = .span(literal)

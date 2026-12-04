@@ -1,5 +1,5 @@
 
-enum IntSharedProperties: String, StdlibProperties {
+package enum IntSharedProperties: String, StdlibProperties {
     case addingReportingOverflow
     case advanced
     case bigEndian
@@ -30,7 +30,7 @@ enum IntSharedProperties: String, StdlibProperties {
 
 // MARK: isFunction
 extension IntSharedProperties {
-    func isFunction() -> Bool {
+    package func isFunction() -> Bool {
         switch self {
         case .addingReportingOverflow,
                 .advanced,
@@ -48,7 +48,7 @@ extension IntSharedProperties {
         }
     }
 
-    func isInitializer() -> Bool {
+    package func isInitializer() -> Bool {
         switch self {
         case .initializer1,
                 .initializer2:
@@ -61,7 +61,7 @@ extension IntSharedProperties {
 
 // MARK: isStatic
 extension IntSharedProperties {
-    func isStatic() -> Bool {
+    package func isStatic() -> Bool {
         switch self {
         case .bitWidth,
                 .isSigned,
@@ -77,7 +77,7 @@ extension IntSharedProperties {
 
 // MARK: arguments
 extension IntSharedProperties {
-    func arguments(
+    package func arguments(
         intType: StandardLibraryLiteralType = .int
     ) -> [LocalVariable] {
         switch self {
@@ -99,8 +99,8 @@ extension IntSharedProperties {
 
 // MARK: return type
 extension IntSharedProperties {
-    func returnType(
-        passedType: StandardLibraryLiteralType = .int
+    package func returnType(
+        passedType: StandardLibraryLiteralType
     ) -> LiteralType {
         switch self {
         case .addingReportingOverflow,

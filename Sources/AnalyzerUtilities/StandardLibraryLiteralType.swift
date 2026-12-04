@@ -106,6 +106,9 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case inlineArray(size: Int, LiteralType)
     case uniqueArray(LiteralType)
 
+    case range(LiteralType)
+    case closedRange(LiteralType)
+
     case span(LiteralType)
     case mutableSpan(LiteralType)
     case outputSpan(LiteralType)
@@ -153,6 +156,18 @@ extension StandardLibraryLiteralType {
     package var isSet: Bool {
         switch self {
         case .set:
+            return true
+        default:
+            return false
+        }
+    }
+}
+
+// MARK: isRange
+extension StandardLibraryLiteralType {
+    package var isRange: Bool {
+        switch self {
+        case .range, .closedRange:
             return true
         default:
             return false

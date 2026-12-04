@@ -1,19 +1,19 @@
 
-enum StaticStringProperties: String, StdlibProperties {
+package enum StaticStringProperties: String, StdlibProperties {
     case initializer1 = ""
     case initializer2 = "init"
 }
 
 // MARK: isFunction
 extension StaticStringProperties {
-    func isFunction() -> Bool {
+    package func isFunction() -> Bool {
         switch self {
         default:
             return false
         }
     }
 
-    func isInitializer() -> Bool {
+    package func isInitializer() -> Bool {
         switch self {
         case .initializer1, .initializer2:
             return true
@@ -25,7 +25,7 @@ extension StaticStringProperties {
 
 // MARK: isStatic
 extension StaticStringProperties {
-    func isStatic() -> Bool {
+    package func isStatic() -> Bool {
         switch self {
         default:
             return false
@@ -35,7 +35,7 @@ extension StaticStringProperties {
 
 // MARK: return types
 extension StaticStringProperties {
-    func returnType(
+    package func returnType(
         passedType: StandardLibraryLiteralType
     ) -> LiteralType {
         switch self {
@@ -47,7 +47,7 @@ extension StaticStringProperties {
 
 // MARK: time complexity
 extension StaticStringProperties {
-    func timeComplexity(
+    package func timeComplexity(
         args: String
     ) -> (lowerBound: ComplexityBound, upperBound: ComplexityBound)? {
         switch self {

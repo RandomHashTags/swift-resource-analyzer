@@ -1,5 +1,5 @@
 
-package protocol StdlibProperties: Sendable, ~Copyable {
+package protocol StdlibProperties: Sendable, CaseIterable {
     func isFunction() -> Bool
     func isInitializer() -> Bool
     func isComputedProperty() -> Bool
