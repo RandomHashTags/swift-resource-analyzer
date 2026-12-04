@@ -56,7 +56,6 @@ extension StandardLibraryLiteralType {
         case "CaseIterable":                return .standardLibrary(.caseIterable)
         case "Codable":                     return .standardLibrary(.codable)
         case "CodingKey":                   return .standardLibrary(.codingKey)
-        case "Collection":                  return .standardLibrary(.collection)
         case "Comparable":                  return .standardLibrary(.comparable)
         case "Copyable":                    return .standardLibrary(.copyable)
         case "CustomStringConvertible":     return .standardLibrary(.customStringConvertible)
@@ -139,6 +138,9 @@ extension StandardLibraryLiteralType {
         // single generic
         case "Array",
                 "ArraySlice",
+                "Collection",
+                "CollectionDifference",
+                "CollectionOfOne",
                 "ContiguousArray",
                 "UniqueArray",
                 "Span",
@@ -149,6 +151,7 @@ extension StandardLibraryLiteralType {
                 "Ref",
                 "MutableRef",
                 "Optional",
+                "RangeExpression",
                 "SIMD2",
                 "SIMD4",
                 "SIMD8",
@@ -163,6 +166,9 @@ extension StandardLibraryLiteralType {
             switch degeneric {
             case "Array":                       return .standardLibrary(.array(nestedType))
             case "ArraySlice":                  return .standardLibrary(.arraySlice(nestedType))
+            case "Collection":                  return .standardLibrary(.collection(nestedType))
+            case "CollectionDifference":        return .standardLibrary(.collectionDifference(nestedType))
+            case "CollectionOfOne":             return .standardLibrary(.collectionOfOne(nestedType))
             case "ContiguousArray":             return .standardLibrary(.contiguousArray(nestedType))
             case "UniqueArray":                 return .standardLibrary(.uniqueArray(nestedType))
             case "Span":                        return .standardLibrary(.span(nestedType))
@@ -173,6 +179,7 @@ extension StandardLibraryLiteralType {
             case "Ref":                         return .standardLibrary(.ref(nestedType))
             case "MutableRef":                  return .standardLibrary(.mutableRef(nestedType))
             case "Optional":                    return .standardLibrary(.optional(nestedType))
+            case "RangeExpression":             return .standardLibrary(.rangeExpression(nestedType))
             case "SIMD2":                       return .standardLibrary(.simd2(nestedType))
             case "SIMD4":                       return .standardLibrary(.simd4(nestedType))
             case "SIMD8":                       return .standardLibrary(.simd8(nestedType))

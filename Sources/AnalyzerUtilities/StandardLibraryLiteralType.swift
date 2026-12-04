@@ -16,7 +16,7 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case binaryInteger
     case bitwiseCopyable
     case caseIterable
-    case collection
+    case collection(LiteralType)
     case comparable
     case codable
     case codingKey
@@ -38,6 +38,7 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case lazySequenceProtocol
     case numeric
     case randomAccessCollection
+    case rangeExpression(LiteralType)
     case sendable
     case sequence
     case signedNumeric
@@ -45,6 +46,8 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case bool
     case byteOrder
     case codingUserInfoKey
+    case collectionDifference(LiteralType)
+    case collectionOfOne(LiteralType)
     case commandLine
     case continuousClock
     case discardingTaskGroup

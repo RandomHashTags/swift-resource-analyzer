@@ -18,7 +18,8 @@ extension StandardLibraryLiteralType {
         case .binaryInteger:                return "BinaryInteger"
         case .bitwiseCopyable:              return "BitwiseCopyable"
         case .caseIterable:                 return "CaseIterable"
-        case .collection:                   return "Collection"
+        case .collection(let lt):
+            return genericNamespace(key: "Collection", lt)
         case .comparable:                   return "Comparable"
         case .codable:                      return "Codable"
         case .codingKey:                    return "CodingKey"
@@ -39,6 +40,8 @@ extension StandardLibraryLiteralType {
         case .lazyCollectionProtocol:       return "LazyCollectionProtocol"
         case .lazySequenceProtocol:         return "LazySequenceProtocol"
         case .numeric:                      return "Numeric"
+        case .rangeExpression(let lt):
+            return genericNamespace(key: "RangeExpression", lt)
         case .randomAccessCollection:       return "RandomAccessCollection"
         case .sendable:                     return "Sendable"
         case .sequence:                     return "Sequence"
@@ -90,107 +93,90 @@ extension StandardLibraryLiteralType {
         case .error:                       return "Error"
         case .never:                       return "Never"
 
+        case .collectionDifference(let lt):
+            return genericNamespace(key: "CollectionDifference", lt)
+        case .collectionOfOne(let lt):
+            return genericNamespace(key: "CollectionOfOne", lt)
+
         case .optional(let lt):
-            guard let ns = lt.namespace else { fatalError("unsupported: \(self)") }
-            return "Optional<\(ns)>"
+            return genericNamespace(key: "Optional", lt)
+
 
         case .ref(let lt):
-            guard let ns = lt.namespace else { fatalError("unsupported: \(self)") }
-            return "Ref<\(ns)>"
+            return genericNamespace(key: "Ref", lt)
         case .mutableRef(let lt):
-            guard let ns = lt.namespace else { fatalError("unsupported: \(self)") }
-            return "MutableRef<\(ns)>"
+            return genericNamespace(key: "MutableRef", lt)
 
         case .simd2(let lt):
-            guard let ns = lt.namespace else { fatalError("unsupported: \(self)") }
-            return "SIMD2<\(ns)>"
+            return genericNamespace(key: "SIMD2", lt)
         case .simd4(let lt):
-            guard let ns = lt.namespace else { fatalError("unsupported: \(self)") }
-            return "SIMD4<\(ns)>"
+            return genericNamespace(key: "SIMD4", lt)
         case .simd8(let lt):
-            guard let ns = lt.namespace else { fatalError("unsupported: \(self)") }
-            return "SIMD8<\(ns)>"
+            return genericNamespace(key: "SIMD8", lt)
         case .simd16(let lt):
-            guard let ns = lt.namespace else { fatalError("unsupported: \(self)") }
-            return "SIMD16<\(ns)>"
+            return genericNamespace(key: "SIMD16", lt)
         case .simd32(let lt):
-            guard let ns = lt.namespace else { fatalError("unsupported: \(self)") }
-            return "SIMD32<\(ns)>"
+            return genericNamespace(key: "SIMD32", lt)
         case .simd64(let lt):
-            guard let ns = lt.namespace else { fatalError("unsupported: \(self)") }
-            return "SIMD64<\(ns)>"
+            return genericNamespace(key: "SIMD64", lt)
 
         case .array(let lt):
-            guard let ns = lt.namespace else { fatalError("unsupported: \(self)") }
-            return "Array<\(ns)>"
+            return genericNamespace(key: "Array", lt)
         case .arraySlice(let lt):
-            guard let ns = lt.namespace else { fatalError("unsupported: \(self)") }
-            return "ArraySlice<\(ns)>"
+            return genericNamespace(key: "ArraySlice", lt)
         case .contiguousArray(let lt):
-            guard let ns = lt.namespace else { fatalError("unsupported: \(self)") }
-            return "ContiguousArray<\(ns)>"
+            return genericNamespace(key: "ContiguousArray", lt)
         case .inlineArray(let size, let lt):
             guard let ns = lt.namespace else { fatalError("unsupported: \(self)") }
             return "InlineArray<\(size), \(ns)>"
         case .uniqueArray(let lt):
-            guard let ns = lt.namespace else { fatalError("unsupported: \(self)") }
-            return "UniqueArray<\(ns)>"
+            return genericNamespace(key: "UniqueArray", lt)
 
         case .range(let lt):
-            guard let ns = lt.namespace else { fatalError("unsupported: \(self)") }
-            return "Range<\(ns)>"
+            return genericNamespace(key: "Range", lt)
         case .closedRange(let lt):
-            guard let ns = lt.namespace else { fatalError("unsupported: \(self)") }
-            return "ClosedRange<\(ns)>"
+            return genericNamespace(key: "ClosedRange", lt)
 
         case .span(let lt):
-            guard let ns = lt.namespace else { fatalError("unsupported: \(self)") }
-            return "Span<\(ns)>"
+            return genericNamespace(key: "Span", lt)
         case .mutableSpan(let lt):
-            guard let ns = lt.namespace else { fatalError("unsupported: \(self)") }
-            return "MutableSpan<\(ns)>"
+            return genericNamespace(key: "MutableSpan", lt)
         case .outputSpan(let lt):
-            guard let ns = lt.namespace else { fatalError("unsupported: \(self)") }
-            return "OutputSpan<\(ns)>"
+            return genericNamespace(key: "OutputSpan", lt)
         case .rawSpan(let lt):
-            guard let ns = lt.namespace else { fatalError("unsupported: \(self)") }
-            return "RawSpan<\(ns)>"
+            return genericNamespace(key: "RawSpan", lt)
 
         case .set(let lt):
-            guard let ns = lt.namespace else { fatalError("unsupported: \(self)") }
-            return "Set<\(ns)>"
+            return genericNamespace(key: "Set", lt)
 
         case .dictionary(let key, let value):
-            guard let keyNS = key.namespace else { fatalError("unsupported: \(self)") }
-            guard let valueNS = value.namespace else { fatalError("unsupported: \(self)") }
-            return "Dictionary<\(keyNS), \(valueNS)>"
+            return genericNamespace(key: "Dictionary", key, value)
 
         case .checkedContinuation(let successType, let errorType):
-            guard let successTypeNS = successType.namespace else { fatalError("unsupported: \(self)") }
-            guard let errorTypeNS = errorType.namespace else { fatalError("unsupported: \(self)") }
-            return "CheckedContinuation<\(successTypeNS), \(errorTypeNS)>"
+            return genericNamespace(key: "CheckedContinuation", successType, errorType)
         case .continuation(let successType, let errorType):
-            guard let successTypeNS = successType.namespace else { fatalError("unsupported: \(self)") }
-            guard let errorTypeNS = errorType.namespace else { fatalError("unsupported: \(self)") }
-            return "Continuation<\(successTypeNS), \(errorTypeNS)>"
+            return genericNamespace(key: "Continuation", successType, errorType)
         case .result(let successType, let errorType):
-            guard let successTypeNS = successType.namespace else { fatalError("unsupported: \(self)") }
-            guard let errorTypeNS = errorType.namespace else { fatalError("unsupported: \(self)") }
-            return "Result<\(successTypeNS), \(errorTypeNS)>"
+            return genericNamespace(key: "Result", successType, errorType)
         case .task(let successType, let failureType):
-            guard let successTypeNS = successType.namespace else { fatalError("unsupported: \(self)") }
-            guard let failureTypeNS = failureType.namespace else { fatalError("unsupported: \(self)") }
-            return "Task<\(successTypeNS), \(failureTypeNS)>"
+            return genericNamespace(key: "Task", successType, failureType)
         case .taskGroup(let lt):
-            guard let ns = lt.namespace else { fatalError("unsupported: \(self)") }
-            return "TaskGroup<\(ns)>"
+            return genericNamespace(key: "TaskGroup", lt)
         case .throwingTaskGroup(let childTaskResult, let failureError):
-            guard let childTaskResultNS = childTaskResult.namespace else { fatalError("unsupported: \(self)") }
-            guard let failureErrorNS = failureError.namespace else { fatalError("unsupported: \(self)") }
-            return "ThrowingTaskGroup<\(childTaskResultNS), \(failureErrorNS)>"
+            return genericNamespace(key: "ThrowingTaskGroup", childTaskResult, failureError)
         case .throwingDiscardingTaskGroup(let lt):
-            guard let ns = lt.namespace else { fatalError("unsupported: \(self)") }
-            return "ThrowingDiscardingTaskGroup<\(ns)>"
+            return genericNamespace(key: "ThrowingDiscardingTaskGroup", lt)
         }
+    }
+
+    private func genericNamespace(
+        key: String,
+        _ literals: LiteralType...
+    ) -> String {
+        let generics = literals.map({
+            guard let ns = $0.namespace else { fatalError("unsupported: \(self)") }
+            return ns
+        }).joined(separator: ", ")
+        return key + "<\(generics)>"
     }
 }

@@ -5,6 +5,20 @@ extension StandardLibraryLiteralType {
         generics: Set<LiteralGenericParameter>
     ) {
         switch self {
+        case .collection(var literal):
+            literal.upgradeExternals(selfType: selfType, generics: generics)
+            self = .collection(literal)
+        case .rangeExpression(var literal):
+            literal.upgradeExternals(selfType: selfType, generics: generics)
+            self = .rangeExpression(literal)
+
+        case .collectionDifference(var literal):
+            literal.upgradeExternals(selfType: selfType, generics: generics)
+            self = .collectionDifference(literal)
+        case .collectionOfOne(var literal):
+            literal.upgradeExternals(selfType: selfType, generics: generics)
+            self = .collectionOfOne(literal)
+
         case .optional(var literal):
             literal.upgradeExternals(selfType: selfType, generics: generics)
             self = .optional(literal)
