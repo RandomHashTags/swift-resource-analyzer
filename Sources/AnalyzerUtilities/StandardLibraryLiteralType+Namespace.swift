@@ -97,6 +97,22 @@ extension StandardLibraryLiteralType {
             return genericNamespace(key: "CollectionDifference", lt)
         case .collectionOfOne(let lt):
             return genericNamespace(key: "CollectionOfOne", lt)
+        case .lazyCollection(let lt):
+            return genericNamespace(key: "LazyCollection", lt)
+        case .lazyDropWhileCollection(let lt):
+            return genericNamespace(key: "LazyDropWhileCollection", lt)
+        case .lazyDropWhileSequence(let lt):
+            return genericNamespace(key: "LazyDropWhileSequence", lt)
+        case .lazyFilterCollection(let lt):
+            return genericNamespace(key: "LazyFilterCollection", lt)
+        case .lazyFilterSequence(let lt):
+            return genericNamespace(key: "LazyFilterSequence", lt)
+        case .lazyPrefixWhileCollection(let lt):
+            return genericNamespace(key: "LazyPrefixWhileCollection", lt)
+        case .lazyPrefixWhileSequence(let lt):
+            return genericNamespace(key: "LazyPrefixWhileSequence", lt)
+        case .lazySequence(let lt):
+            return genericNamespace(key: "LazySequence", lt)
 
         case .optional(let lt):
             return genericNamespace(key: "Optional", lt)

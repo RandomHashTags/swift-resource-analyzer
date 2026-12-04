@@ -18,6 +18,30 @@ extension StandardLibraryLiteralType {
         case .collectionOfOne(var literal):
             literal.upgradeExternals(selfType: selfType, generics: generics)
             self = .collectionOfOne(literal)
+        case .lazyCollection(var literal):
+            literal.upgradeExternals(selfType: selfType, generics: generics)
+            self = .lazyCollection(literal)
+        case .lazyDropWhileCollection(var literal):
+            literal.upgradeExternals(selfType: selfType, generics: generics)
+            self = .lazyDropWhileCollection(literal)
+        case .lazyDropWhileSequence(var literal):
+            literal.upgradeExternals(selfType: selfType, generics: generics)
+            self = .lazyDropWhileSequence(literal)
+        case .lazyFilterCollection(var literal):
+            literal.upgradeExternals(selfType: selfType, generics: generics)
+            self = .lazyFilterCollection(literal)
+        case .lazyFilterSequence(var literal):
+            literal.upgradeExternals(selfType: selfType, generics: generics)
+            self = .lazyFilterSequence(literal)
+        case .lazyPrefixWhileCollection(var literal):
+            literal.upgradeExternals(selfType: selfType, generics: generics)
+            self = .lazyPrefixWhileCollection(literal)
+        case .lazyPrefixWhileSequence(var literal):
+            literal.upgradeExternals(selfType: selfType, generics: generics)
+            self = .lazyPrefixWhileSequence(literal)
+        case .lazySequence(var literal):
+            literal.upgradeExternals(selfType: selfType, generics: generics)
+            self = .lazySequence(literal)
 
         case .optional(var literal):
             literal.upgradeExternals(selfType: selfType, generics: generics)

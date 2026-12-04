@@ -149,6 +149,14 @@ extension StandardLibraryLiteralType {
                 "RawSpan",
                 "Set",
                 "Ref",
+                "LazyCollection",
+                "LazyDropWhileCollection",
+                "LazyDropWhileSequence",
+                "LazyFilterCollection",
+                "LazyFilterSequence",
+                "LazyPrefixWhileCollection",
+                "LazyPrefixWhileSequence",
+                "LazySequence",
                 "MutableRef",
                 "Optional",
                 "RangeExpression",
@@ -177,6 +185,14 @@ extension StandardLibraryLiteralType {
             case "RawSpan":                     return .standardLibrary(.rawSpan(nestedType))
             case "Set":                         return .standardLibrary(.set(nestedType))
             case "Ref":                         return .standardLibrary(.ref(nestedType))
+            case "LazyCollection":              return .standardLibrary(.lazyCollection(nestedType))
+            case "LazyDropWhileCollection":     return .standardLibrary(.lazyDropWhileCollection(nestedType))
+            case "LazyDropWhileSequence":       return .standardLibrary(.lazyDropWhileSequence(nestedType))
+            case "LazyFilterCollection":        return .standardLibrary(.lazyFilterCollection(nestedType))
+            case "LazyFilterSequence":          return .standardLibrary(.lazyFilterSequence(nestedType))
+            case "LazyPrefixWhileCollection":   return .standardLibrary(.lazyPrefixWhileCollection(nestedType))
+            case "LazyPrefixWhileSequence":     return .standardLibrary(.lazyPrefixWhileSequence(nestedType))
+            case "LazySequence":                return .standardLibrary(.lazySequence(nestedType))
             case "MutableRef":                  return .standardLibrary(.mutableRef(nestedType))
             case "Optional":                    return .standardLibrary(.optional(nestedType))
             case "RangeExpression":             return .standardLibrary(.rangeExpression(nestedType))

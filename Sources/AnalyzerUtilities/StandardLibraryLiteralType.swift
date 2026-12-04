@@ -53,6 +53,14 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case discardingTaskGroup
     case duration
     case hasher
+    case lazyCollection(LiteralType)
+    case lazyDropWhileCollection(LiteralType)
+    case lazyDropWhileSequence(LiteralType)
+    case lazyFilterCollection(LiteralType)
+    case lazyFilterSequence(LiteralType)
+    case lazyPrefixWhileCollection(LiteralType)
+    case lazyPrefixWhileSequence(LiteralType)
+    case lazySequence(LiteralType)
     case objectIdentifier
     case regexRepetitionBehavior
     case regexSemanticLevel
