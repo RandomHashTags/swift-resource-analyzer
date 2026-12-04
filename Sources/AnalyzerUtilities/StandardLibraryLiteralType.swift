@@ -62,6 +62,7 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case lazyPrefixWhileSequence(LiteralType)
     case lazySequence(LiteralType)
     case objectIdentifier
+    case partialKeyPath(LiteralType)
     case regexRepetitionBehavior
     case regexSemanticLevel
     case regexWordBoundaryKind
@@ -133,11 +134,14 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
 
     case checkedContinuation(successType: LiteralType, errorType: LiteralType)
     case continuation(successType: LiteralType, errorType: LiteralType)
+    case keyPath(rootType: LiteralType, valueType: LiteralType)
+    case referenceWritableKeyPath(rootType: LiteralType, valueType: LiteralType)
     case result(successType: LiteralType, errorType: LiteralType)
     case task(successType: LiteralType, failureType: LiteralType)
     case taskGroup(LiteralType)
     case throwingTaskGroup(childTaskResult: LiteralType, failureError: LiteralType)
     case throwingDiscardingTaskGroup(_ failureError: LiteralType)
+    case writableKeyPath(rootType: LiteralType, valueType: LiteralType)
 }
 
 // MARK: isIterable

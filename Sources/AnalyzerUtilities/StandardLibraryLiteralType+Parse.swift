@@ -160,6 +160,7 @@ extension StandardLibraryLiteralType {
                 "LazySequence",
                 "MutableRef",
                 "Optional",
+                "PartialKeyPath",
                 "RangeExpression",
                 "SIMD2",
                 "SIMD4",
@@ -197,6 +198,7 @@ extension StandardLibraryLiteralType {
             case "LazySequence":                return .standardLibrary(.lazySequence(nestedType))
             case "MutableRef":                  return .standardLibrary(.mutableRef(nestedType))
             case "Optional":                    return .standardLibrary(.optional(nestedType))
+            case "PartialKeyPath":              return .standardLibrary(.partialKeyPath(nestedType))
             case "RangeExpression":             return .standardLibrary(.rangeExpression(nestedType))
             case "SIMD2":                       return .standardLibrary(.simd2(nestedType))
             case "SIMD4":                       return .standardLibrary(.simd4(nestedType))
@@ -216,18 +218,24 @@ extension StandardLibraryLiteralType {
         case "CheckedContinuation",
                 "Continuation",
                 "Dictionary",
+                "KeyPath",
+                "ReferenceWritableKeyPath",
                 "Result",
                 "Task",
-                "ThrowingTaskGroup":
+                "ThrowingTaskGroup",
+                "WritableKeyPath":
             let generics = parseGenerics(input[input.index(after: input.firstIndex(of: "<")!)..<input.index(before: input.endIndex)])
             switch degeneric {
-            case "CheckedContinuation": return .standardLibrary(.checkedContinuation(successType: generics[0], errorType: generics[1]))
-            case "Continuation":        return .standardLibrary(.continuation(successType: generics[0], errorType: generics[1]))
-            case "Dictionary":          return .standardLibrary(.dictionary(key: generics[0], value: generics[1]))
-            case "Result":              return .standardLibrary(.result(successType: generics[0], errorType: generics[1]))
-            case "Task":                return .standardLibrary(.task(successType: generics[0], failureType: generics[1]))
-            case "ThrowingTaskGroup":   return .standardLibrary(.throwingTaskGroup(childTaskResult: generics[0], failureError: generics[1]))
-            default:                    fatalError("unsupported: \(degeneric)")
+            case "CheckedContinuation":      return .standardLibrary(.checkedContinuation(successType: generics[0], errorType: generics[1]))
+            case "Continuation":             return .standardLibrary(.continuation(successType: generics[0], errorType: generics[1]))
+            case "Dictionary":               return .standardLibrary(.dictionary(key: generics[0], value: generics[1]))
+            case "KeyPath":                  return .standardLibrary(.keyPath(rootType: generics[0], valueType: generics[1]))
+            case "ReferenceWritableKeyPath": return .standardLibrary(.referenceWritableKeyPath(rootType: generics[0], valueType: generics[1]))
+            case "Result":                   return .standardLibrary(.result(successType: generics[0], errorType: generics[1]))
+            case "Task":                     return .standardLibrary(.task(successType: generics[0], failureType: generics[1]))
+            case "ThrowingTaskGroup":        return .standardLibrary(.throwingTaskGroup(childTaskResult: generics[0], failureError: generics[1]))
+            case "WritableKeyPath":          return .standardLibrary(.writableKeyPath(rootType: generics[0], valueType: generics[1]))
+            default:                         fatalError("unsupported: \(degeneric)")
             }
         default:
             if input.first == "[" && input.last == "]" {

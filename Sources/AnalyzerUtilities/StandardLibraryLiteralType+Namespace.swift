@@ -114,6 +114,8 @@ extension StandardLibraryLiteralType {
             return genericNamespace(key: "LazyPrefixWhileSequence", lt)
         case .lazySequence(let lt):
             return genericNamespace(key: "LazySequence", lt)
+        case .partialKeyPath(let lt):
+            return genericNamespace(key: "PartialKeyPath", lt)
 
         case .optional(let lt):
             return genericNamespace(key: "Optional", lt)
@@ -175,6 +177,10 @@ extension StandardLibraryLiteralType {
             return genericNamespace(key: "CheckedContinuation", successType, errorType)
         case .continuation(let successType, let errorType):
             return genericNamespace(key: "Continuation", successType, errorType)
+        case .keyPath(let rootType, let valueType):
+            return genericNamespace(key: "KeyPath", rootType, valueType)
+        case .referenceWritableKeyPath(let rootType, let valueType):
+            return genericNamespace(key: "ReferenceWritableKeyPath", rootType, valueType)
         case .result(let successType, let errorType):
             return genericNamespace(key: "Result", successType, errorType)
         case .task(let successType, let failureType):
@@ -185,6 +191,8 @@ extension StandardLibraryLiteralType {
             return genericNamespace(key: "ThrowingTaskGroup", childTaskResult, failureError)
         case .throwingDiscardingTaskGroup(let lt):
             return genericNamespace(key: "ThrowingDiscardingTaskGroup", lt)
+        case .writableKeyPath(let rootType, let valueType):
+            return genericNamespace(key: "WritableKeyPath", rootType, valueType)
         }
     }
 

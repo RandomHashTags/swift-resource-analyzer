@@ -42,6 +42,9 @@ extension StandardLibraryLiteralType {
         case .lazySequence(var literal):
             literal.upgradeExternals(selfType: selfType, generics: generics)
             self = .lazySequence(literal)
+        case .partialKeyPath(var literal):
+            literal.upgradeExternals(selfType: selfType, generics: generics)
+            self = .partialKeyPath(literal)
 
         case .optional(var literal):
             literal.upgradeExternals(selfType: selfType, generics: generics)
@@ -129,6 +132,14 @@ extension StandardLibraryLiteralType {
             successType.upgradeExternals(selfType: selfType, generics: generics)
             errorType.upgradeExternals(selfType: selfType, generics: generics)
             self = .continuation(successType: successType, errorType: errorType)
+        case .keyPath(var rootType, var valueType):
+            rootType.upgradeExternals(selfType: selfType, generics: generics)
+            valueType.upgradeExternals(selfType: selfType, generics: generics)
+            self = .keyPath(rootType: rootType, valueType: valueType)
+        case .referenceWritableKeyPath(var rootType, var valueType):
+            rootType.upgradeExternals(selfType: selfType, generics: generics)
+            valueType.upgradeExternals(selfType: selfType, generics: generics)
+            self = .referenceWritableKeyPath(rootType: rootType, valueType: valueType)
         case .result(var successType, var errorType):
             successType.upgradeExternals(selfType: selfType, generics: generics)
             errorType.upgradeExternals(selfType: selfType, generics: generics)
@@ -147,6 +158,10 @@ extension StandardLibraryLiteralType {
         case .throwingDiscardingTaskGroup(var failureError):
             failureError.upgradeExternals(selfType: selfType, generics: generics)
             self = .throwingDiscardingTaskGroup(failureError)
+        case .writableKeyPath(var rootType, var valueType):
+            rootType.upgradeExternals(selfType: selfType, generics: generics)
+            valueType.upgradeExternals(selfType: selfType, generics: generics)
+            self = .writableKeyPath(rootType: rootType, valueType: valueType)
         default:
             break
         }
