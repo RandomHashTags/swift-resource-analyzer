@@ -65,6 +65,7 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case regexRepetitionBehavior
     case regexSemanticLevel
     case regexWordBoundaryKind
+    case simdStorage
     case suspendingClock
     case systemRandomNumberGenerator
     case void
@@ -110,6 +111,7 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case simd16(LiteralType)
     case simd32(LiteralType)
     case simd64(LiteralType)
+    case simdMask(LiteralType)
 
     case array(LiteralType)
     case arraySlice(LiteralType)

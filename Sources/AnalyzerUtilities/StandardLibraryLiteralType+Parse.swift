@@ -91,6 +91,7 @@ extension StandardLibraryLiteralType {
         case "RegexRepetitionBehavior":     return .standardLibrary(.regexRepetitionBehavior)
         case "RegexSemanticLevel":          return .standardLibrary(.regexSemanticLevel)
         case "RegexWordBoundaryKind":       return .standardLibrary(.regexWordBoundaryKind)
+        case "SIMDStorage":                 return .standardLibrary(.simdStorage)
         case "SuspendingClock":             return .standardLibrary(.suspendingClock)
         case "SystemRandomNumberGenerator": return .standardLibrary(.systemRandomNumberGenerator)
         case "Void":                        return .standardLibrary(.void)
@@ -166,6 +167,7 @@ extension StandardLibraryLiteralType {
                 "SIMD16",
                 "SIMD32",
                 "SIMD64",
+                "SIMDMask",
                 "TaskGroup",
                 "ThrowingDiscardingTaskGroup":
             let nestedType = parseLiteralType(input[
@@ -202,6 +204,7 @@ extension StandardLibraryLiteralType {
             case "SIMD16":                      return .standardLibrary(.simd16(nestedType))
             case "SIMD32":                      return .standardLibrary(.simd32(nestedType))
             case "SIMD64":                      return .standardLibrary(.simd64(nestedType))
+            case "SIMDMask":                    return .standardLibrary(.simdMask(nestedType))
             case "TaskGroup":                   return .standardLibrary(.taskGroup(nestedType))
             case "ThrowingDiscardingTaskGroup": return .standardLibrary(.throwingDiscardingTaskGroup(nestedType))
             default:                            fatalError("unsupported: \(degeneric)")

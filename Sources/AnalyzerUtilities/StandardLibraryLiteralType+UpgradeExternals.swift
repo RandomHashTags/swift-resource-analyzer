@@ -72,6 +72,9 @@ extension StandardLibraryLiteralType {
         case .simd64(var literal):
             literal.upgradeExternals(selfType: selfType, generics: generics)
             self = .simd64(literal)
+        case .simdMask(var literal):
+            literal.upgradeExternals(selfType: selfType, generics: generics)
+            self = .simdMask(literal)
 
         case .array(var literal):
             literal.upgradeExternals(selfType: selfType, generics: generics)

@@ -59,6 +59,7 @@ extension StandardLibraryLiteralType {
         case .regexRepetitionBehavior:     return "RegexRepetitionBehavior"
         case .regexSemanticLevel:          return "RegexSemanticLevel"
         case .regexWordBoundaryKind:       return "RegexWordBoundaryKind"
+        case .simdStorage:                 return "SIMDStorage"
         case .suspendingClock:             return "SuspendingClock"
         case .systemRandomNumberGenerator: return "SystemRandomNumberGenerator"
         case .void:                        return "Void"
@@ -135,6 +136,8 @@ extension StandardLibraryLiteralType {
             return genericNamespace(key: "SIMD32", lt)
         case .simd64(let lt):
             return genericNamespace(key: "SIMD64", lt)
+        case .simdMask(let lt):
+            return genericNamespace(key: "SIMDMask", lt)
 
         case .array(let lt):
             return genericNamespace(key: "Array", lt)
