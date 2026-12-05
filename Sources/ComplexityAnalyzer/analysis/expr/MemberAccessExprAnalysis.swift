@@ -14,6 +14,7 @@ extension MemberAccessExprSyntax: SyntaxComplexityAnalyzerProtocol {
         let (lowerBound, upperBound) = __computeExprTimeComplexity(
             symbol: symbol,
             localVariables: currentScope.localVariables,
+            generics: symbol.genericParameters,
             expr: ExprSyntax(self),
             args: "" // TODO: fix?
         )

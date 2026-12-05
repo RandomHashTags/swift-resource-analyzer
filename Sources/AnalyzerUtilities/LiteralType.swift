@@ -34,6 +34,8 @@ extension LiteralType {
         switch self {
         case .standardLibrary(let type):
             return type.namespace
+        case .genericParameter(let p):
+            return p.name
         case .external(let s):
             return s
         default:

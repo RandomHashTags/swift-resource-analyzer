@@ -15,6 +15,7 @@ extension FunctionCallExprSyntax: SyntaxComplexityAnalyzerProtocol {
         let (lowerBound, upperBound) = __computeExprTimeComplexity(
             symbol: symbol,
             localVariables: currentScope.localVariables,
+            generics: symbol.genericParameters,
             expr: calledExpression,
             args: "(\(arguments.symbolId()))"
         )
@@ -32,6 +33,7 @@ extension FunctionCallExprSyntax: SyntaxComplexityAnalyzerProtocol {
 func __computeExprTimeComplexity(
     symbol: ComplexSymbol,
     localVariables: [LocalVariable],
+    generics: Set<LiteralGenericParameter>,
     expr: ExprSyntax,
     args: String
 ) -> (lowerBound: ComplexityBound, upperBound: ComplexityBound) {
@@ -48,7 +50,7 @@ func __computeExprTimeComplexity(
     //print("__computeExprTimeComplexity;targetSymbol=\(targetSymbol);localVariables=\(localVariables);expr=\(expr.debugDescription)")
     var lowerBound:ComplexityBound
     var upperBound:ComplexityBound
-    if case let .standardLibrary(stdlibLit) = StandardLibraryLiteralType.parse(targetSymbol) {
+    if case let .standardLibrary(stdlibLit) = StandardLibraryLiteralType.parse(input: targetSymbol, generics: generics) {
         (lowerBound, upperBound) = stdlibLit.timeComplexity(
             symbolId: targetSymbol,
             name: targetTypeScope.last == stdlibLit.namespace ? "" : targetTypeScope.last!,

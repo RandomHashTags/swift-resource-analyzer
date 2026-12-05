@@ -1,34 +1,47 @@
 
 extension StringProtocol {
-    package var literalType: LiteralType {
-        return parseLiteralType(self)
+    package func literalType(generics: Set<LiteralGenericParameter>) -> LiteralType {
+        return parseLiteralType(input: self, generics: generics)
     }
 }
 
 // MARK: parse
 func parseLiteralType(
-    _ input: some StringProtocol
+    input: some StringProtocol,
+    generics: Set<LiteralGenericParameter>
 ) -> LiteralType {
-    if let type = StandardLibraryLiteralType.parse(String(input)) {
+    if let type = StandardLibraryLiteralType.parse(input: String(input), generics: generics) {
         return type
     }
     if input.starts(with: "some ") {
-        let nestedType = parseLiteralType(String(input[
-            input.index(input.startIndex, offsetBy: 5)..<input.endIndex
-        ]))
+        let nestedType = parseLiteralType(
+            input: String(input[
+                input.index(input.startIndex, offsetBy: 5)..<input.endIndex
+            ]),
+            generics: generics
+        )
         return .opaque(nestedType)
     }
     if input.starts(with: "any ") {
-        let nestedType = parseLiteralType(String(input[
-            input.index(input.startIndex, offsetBy: 4)..<input.endIndex
-        ]))
+        let nestedType = parseLiteralType(
+            input: String(input[
+                input.index(input.startIndex, offsetBy: 4)..<input.endIndex
+            ]),
+            generics: generics
+        )
         return .existential(nestedType)
+    }
+    if let generic = generics.first(where: { $0.name == input }) {
+        return .genericParameter(generic)
     }
     return .external(String(input))
 }
 
 // MARK: generics
-func parseGenerics(_ input: some StringProtocol) -> [LiteralType] {
+func parseGenerics(
+    input: some StringProtocol,
+    generics: Set<LiteralGenericParameter>
+) -> [LiteralType] {
     var array = [LiteralType]()
     guard input.contains("<") else {
         let values = input.split(separator: ",")
@@ -39,7 +52,7 @@ func parseGenerics(_ input: some StringProtocol) -> [LiteralType] {
             while value.last?.isWhitespace ?? false {
                 value.removeLast()
             }
-            array.append(parseLiteralType(value))
+            array.append(parseLiteralType(input: value, generics: generics))
         }
         return array
     }
@@ -53,7 +66,7 @@ func parseGenerics(_ input: some StringProtocol) -> [LiteralType] {
         case ">": depth -= 1
         case ",":
             if depth == 0 {
-                array.append(parseLiteralType(input[startIndex..<targetIndex]))
+                array.append(parseLiteralType(input: input[startIndex..<targetIndex], generics: generics))
             }
         default:
             if char.isWhitespace && depth == 0 {
@@ -61,6 +74,6 @@ func parseGenerics(_ input: some StringProtocol) -> [LiteralType] {
             }
         }
     }
-    array.append(parseLiteralType(input[startIndex..<input.endIndex]))
+    array.append(parseLiteralType(input: input[startIndex..<input.endIndex], generics: generics))
     return array
 }

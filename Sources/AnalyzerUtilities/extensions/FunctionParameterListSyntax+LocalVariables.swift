@@ -60,14 +60,14 @@ extension TypeSyntax {
             if let identifierGenerics = identifier.genericArgumentClause {
                 target += identifierGenerics.trimmedDescription
             }
-            literal = target.literalType
+            literal = target.literalType(generics: generics)
         } else if let arrayType = self.as(ArrayTypeSyntax.self) {
-            literal = arrayType.trimmedDescription.literalType
+            literal = arrayType.trimmedDescription.literalType(generics: generics)
         } else if let someOrAny = self.as(SomeOrAnyTypeSyntax.self) {
             if someOrAny.someOrAnySpecifier.text == "some" {
-                literal = .opaque(someOrAny.constraint.trimmedDescription.literalType)
+                literal = .opaque(someOrAny.constraint.trimmedDescription.literalType(generics: generics))
             } else {
-                literal = .existential(someOrAny.constraint.trimmedDescription.literalType)
+                literal = .existential(someOrAny.constraint.trimmedDescription.literalType(generics: generics))
             }
         } else if let attributed = self.as(AttributedTypeSyntax.self) {
             literal = attributed.literalType(generics: generics)
@@ -146,7 +146,7 @@ extension AttributedTypeSyntax {
         if trimmedDesc.hasPrefix("Swift.") {
             trimmedDesc.removeFirst(6)
         }
-        var baseLiteralType = trimmedDesc.literalType
+        var baseLiteralType = trimmedDesc.literalType(generics: generics)
         //print("AttributedTypeSyntax;literalType;baseLiteralType=\(baseLiteralType);self=\(debugDescription)")
         if case let .external(s) = baseLiteralType, let generic = generics.first(where: { $0.name == s }) {
             baseLiteralType = .genericParameter(generic)

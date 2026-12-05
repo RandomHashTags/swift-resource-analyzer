@@ -26,7 +26,7 @@ extension VariableDeclSyntax: SyntaxComplexityAnalyzerProtocol {
                     if let genericArgs = typeIdentifier.genericArgumentClause {
                         targetType += "<\(genericArgs.arguments.compactMap({ $0.argument.as(IdentifierTypeSyntax.self)?.name.text }).joined(separator: ", "))>"
                     }
-                    localVariableType = targetType.literalType
+                    localVariableType = targetType.literalType(generics: symbol.genericParameters)
                 } else {
                     fatalError("unsupported: \(debugDescription)")
                 }
@@ -34,7 +34,7 @@ extension VariableDeclSyntax: SyntaxComplexityAnalyzerProtocol {
 
             if let initalizer = binding.initializer {
                 if localVariableType == .standardLibrary(.any) {
-                    if let v = initalizer.value.toLiteralType() {
+                    if let v = initalizer.value.toLiteralType(generics: symbol.genericParameters) {
                         localVariableType = v
                     }
                 }

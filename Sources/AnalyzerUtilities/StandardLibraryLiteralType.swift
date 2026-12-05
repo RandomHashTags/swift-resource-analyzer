@@ -12,6 +12,8 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case anyKeyPath
     case anyRandomAccessCollection
     case anySequence
+    case asyncSequence(elementType: LiteralType, failureType: LiteralType)
+    case asyncIteratorProtocol(elementType: LiteralType, failureType: LiteralType)
     case binaryFloatingPoint
     case binaryInteger
     case bitwiseCopyable
@@ -45,6 +47,22 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case sequence
     case signedNumeric
 
+    case asyncStream(LiteralType)
+    case asyncCompactMapSequence(baseType: LiteralType, elementOfResultType: LiteralType)
+    case asyncDropFirstSequence(LiteralType)
+    case asyncDropWhileSequence(LiteralType)
+    case asyncFilterSequence(LiteralType)
+    case asyncFlatMapSequence(baseType: LiteralType, segmentOfResultType: LiteralType)
+    case asyncMapSequence(baseType: LiteralType, transformedType: LiteralType)
+    case asyncPrefixSequence(LiteralType)
+    case asyncPrefixWhileSequence(LiteralType)
+    case asyncThrowingCompactMapSequence(baseType: LiteralType, elementOfResultType: LiteralType)
+    case asyncThrowingDropWhileSequence(LiteralType)
+    case asyncThrowingFilterSequence(LiteralType)
+    case asyncThrowingFlatMapSequence(baseType: LiteralType, segmentOfResultType: LiteralType)
+    case asyncThrowingMapSequence(elementType: LiteralType, transformedType: LiteralType)
+    case asyncThrowingPrefixWhileSequence(LiteralType)
+    case asyncThrowingStream(elementType: LiteralType, failureType: LiteralType)
     case bool
     case byteOrder
     case codingUserInfoKey
@@ -76,7 +94,7 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case simdStorage
     case suspendingClock
     case systemRandomNumberGenerator
-    case unownedJob
+    case unownedJob, partialAsyncTask
     case void
 
     case int

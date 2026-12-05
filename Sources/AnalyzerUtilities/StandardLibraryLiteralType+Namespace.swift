@@ -7,6 +7,10 @@ extension StandardLibraryLiteralType {
 
         case .any:                            return "Any"
 
+        case .asyncSequence(let elementType, let failureType):
+            return genericNamespace(key: "AsyncSequence", elementType, failureType)
+        case .asyncIteratorProtocol(let elementType, let failureType):
+            return genericNamespace(key: "AsyncIteratorProtocol", elementType, failureType)
         case .anyCollection:                  return "AnyCollection"
         case .anyHashable:                    return "AnyHashable"
         case .anyIndex:                       return "AnyIndex"
@@ -49,6 +53,38 @@ extension StandardLibraryLiteralType {
         case .sequence:                       return "Sequence"
         case .signedNumeric:                  return "SignedNumeric"
 
+        case .asyncStream(let lt):
+            return genericNamespace(key: "AsyncStream", lt)
+        case .asyncCompactMapSequence(let baseType, let elementOfResultType):
+            return genericNamespace(key: "AsyncCompactMapSequence", baseType, elementOfResultType)
+        case .asyncDropFirstSequence(let lt):
+            return genericNamespace(key: "AsyncDropFirstSequence", lt)
+        case .asyncDropWhileSequence(let lt):
+            return genericNamespace(key: "AsyncDropWhileSequence", lt)
+        case .asyncFilterSequence(let lt):
+            return genericNamespace(key: "AsyncFilterSequence", lt)
+        case .asyncFlatMapSequence(let baseType, let segmentOfResultType):
+            return genericNamespace(key: "AsyncFlatMapSequence", baseType, segmentOfResultType)
+        case .asyncMapSequence(let baseType, let transformedType):
+            return genericNamespace(key: "AsyncMapSequence", baseType, transformedType)
+        case .asyncPrefixSequence(let lt):
+            return genericNamespace(key: "AsyncPrefixSequence", lt)
+        case .asyncPrefixWhileSequence(let lt):
+            return genericNamespace(key: "AsyncPrefixWhileSequence", lt)
+        case .asyncThrowingCompactMapSequence(let baseType, let elementOfResultType):
+            return genericNamespace(key: "AsyncThrowingCompactMapSequence", baseType, elementOfResultType)
+        case .asyncThrowingDropWhileSequence(let lt):
+            return genericNamespace(key: "AsyncThrowingDropWhileSequence", lt)
+        case .asyncThrowingFilterSequence(let lt):  
+            return genericNamespace(key: "AsyncThrowingFilterSequence", lt)
+        case .asyncThrowingFlatMapSequence(let baseType, let segmentOfResultType):
+            return genericNamespace(key: "AsyncThrowingFlatMapSequence", baseType, segmentOfResultType)
+        case .asyncThrowingMapSequence(let elementType, let transformedType):
+            return genericNamespace(key: "AsyncThrowingMapSequence", elementType, transformedType)
+        case .asyncThrowingPrefixWhileSequence(let lt):
+            return genericNamespace(key: "AsyncThrowingPrefixWhileSequence", lt)
+        case .asyncThrowingStream(let elementType, let failureType):
+            return genericNamespace(key: "AsyncThrowingStream", elementType, failureType)
         case .bool:                           return "Bool"
         case .byteOrder:                      return "ByteOrder"
         case .codingUserInfoKey:              return "CodingUserInfoKey"
@@ -72,7 +108,7 @@ extension StandardLibraryLiteralType {
         case .simdStorage:                    return "SIMDStorage"
         case .suspendingClock:                return "SuspendingClock"
         case .systemRandomNumberGenerator:    return "SystemRandomNumberGenerator"
-        case .unownedJob:                     return "UnknownJob"
+        case .unownedJob, .partialAsyncTask:  return "UnknownJob"
         case .void:                           return "Void"
 
         case .int:                            return "Int"
@@ -217,6 +253,6 @@ extension StandardLibraryLiteralType {
             guard let ns = $0.namespace else { fatalError("unsupported: \(self)") }
             return ns
         }).joined(separator: ", ")
-        return key + "<\(generics)>"
+        return "\(key)<\(generics)>"
     }
 }

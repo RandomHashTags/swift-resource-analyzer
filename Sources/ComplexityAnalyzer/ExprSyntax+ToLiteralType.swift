@@ -3,7 +3,9 @@ import AnalyzerUtilities
 import SwiftSyntax
 
 extension ExprSyntaxProtocol {
-    func toLiteralType() -> LiteralType? {
+    func toLiteralType(
+        generics: Set<LiteralGenericParameter>
+    ) -> LiteralType? {
         //print("ExprSyntaxProtocol;toLiteralType;self=\(debugDescription)")
         if let intLiteral = integerLiteralExpr {
             if let _ = Int(intLiteral.literal.text) {
@@ -27,25 +29,25 @@ extension ExprSyntaxProtocol {
             return .opaque(.standardLibrary(.binaryFloatingPoint))
         }
         if let funcCall = functionCallExpr {
-            guard let calledType = funcCall.calledExpression.toLiteralType() else { fatalError("unsupported: \(funcCall.debugDescription)") }
+            guard let calledType = funcCall.calledExpression.toLiteralType(generics: generics) else { fatalError("unsupported: \(funcCall.debugDescription)") }
             return calledType
         }
         if let member = memberAccessExpr {
-            if member.base?.declReferenceExpr?.baseName.text != "Swift", let baseType = member.base?.toLiteralType() {
+            if member.base?.declReferenceExpr?.baseName.text != "Swift", let baseType = member.base?.toLiteralType(generics: generics) {
                 if case let .standardLibrary(stdlibType) = baseType {
                     return stdlibType.returnType(forFunction: member.declName.baseName.text)
                 }
                 return baseType
             }
-            return member.trimmedDescription.literalType
+            return member.trimmedDescription.literalType(generics: generics)
         }
         if let tuple = tupleExpr {
             var types = [LiteralType]()
             if tuple.elements.count == 1 {
-                return tuple.elements.first?.expression.toLiteralType()
+                return tuple.elements.first?.expression.toLiteralType(generics: generics)
             } else {
                 for element in tuple.elements {
-                    if let type = element.expression.toLiteralType() {
+                    if let type = element.expression.toLiteralType(generics: generics) {
                         types.append(type)
                     }
                 }
@@ -55,7 +57,7 @@ extension ExprSyntaxProtocol {
         if let seq = sequenceExpr {
             var types = [LiteralType]()
             for element in seq.elements {
-                if let type = element.toLiteralType() {
+                if let type = element.toLiteralType(generics: generics) {
                     types.append(type)
                 }
             }
@@ -68,7 +70,7 @@ extension ExprSyntaxProtocol {
             return .composition(types)
         }
         if let decl = declReferenceExpr {
-            return decl.trimmedDescription.literalType
+            return decl.trimmedDescription.literalType(generics: generics)
         }
         if let binaryOp = binaryOperatorExpr {
             return .binaryOperation(binaryOp.operator.text)

@@ -25,7 +25,11 @@ extension ComplexSymbolReference {
             module: module
         )
 
-        var params:[String]? = update(typeScope: &newTypeScope, expr: expr)
+        var params:[String]? = update(
+            typeScope: &newTypeScope,
+            generics: [], // TODO: fix?
+            expr: expr
+        )
         //print("ComplexSymbolReference.parse;\(newTypeScope);params=\(params);\(expr.debugDescription)")
         return .init(
             typeScope: newTypeScope,
@@ -35,11 +39,16 @@ extension ComplexSymbolReference {
 
     private static func update(
         typeScope: inout ComplexSymbolTypeScope,
+        generics: Set<LiteralGenericParameter>,
         expr: ExprSyntax
     ) -> [String]? {
         if let member = expr.memberAccessExpr {
             if let base = member.base {
-                _ = update(typeScope: &typeScope, expr: base)
+                _ = update(
+                    typeScope: &typeScope,
+                    generics: generics,
+                    expr: base
+                )
             }
             typeScope.append(member.declName.baseName.text)
             return nil
@@ -50,23 +59,38 @@ extension ComplexSymbolReference {
             if decl.baseName.text == "Swift" {
                 typeScope.module = "Swift"
             } else {
-                if let _ = StandardLibraryLiteralType.parse(decl.baseName.text) {
+                if let _ = StandardLibraryLiteralType.parse(
+                    input: decl.baseName.text, 
+                    generics: generics
+                ) {
                     typeScope.module = "Swift"
                 }
                 typeScope.append(decl.baseName.text)
             }
             return nil
         } else if let decl = expr.functionCallExpr {
-            _ = update(typeScope: &typeScope, expr: decl.calledExpression)
+            _ = update(
+                typeScope: &typeScope,
+                generics: generics,
+                expr: decl.calledExpression
+            )
             return decl.arguments.map({ "\($0.label?.text ?? "_"):" })
         } else if let tuple = expr.tupleExpr {
             for element in tuple.elements {
-                _ = update(typeScope: &typeScope, expr: element.expression)
+                _ = update(
+                    typeScope: &typeScope,
+                    generics: generics,
+                    expr: element.expression
+                )
             }
             return nil
         } else if let seq = expr.sequenceExpr {
             for element in seq.elements {
-                _ = update(typeScope: &typeScope, expr: element)
+                _ = update(
+                    typeScope: &typeScope,
+                    generics: generics,
+                    expr: element
+                )
             }
             return nil
         } else if let binaryOp = expr.binaryOperatorExpr {
