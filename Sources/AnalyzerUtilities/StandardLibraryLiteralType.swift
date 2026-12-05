@@ -34,6 +34,8 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case hashable
     case iterable
     case iteratorProtocol
+    case keyedDecodingContainerProtocol
+    case keyedEncodingContainerProtocol
     case lazyCollectionProtocol
     case lazySequenceProtocol
     case numeric
@@ -52,7 +54,11 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case continuousClock
     case discardingTaskGroup
     case duration
+    case executorJob, job
     case hasher
+    case jobPriority
+    case keyedDecodingContainer(LiteralType)
+    case keyedEncodingContainer(LiteralType)
     case lazyCollection(LiteralType)
     case lazyDropWhileCollection(LiteralType)
     case lazyDropWhileSequence(LiteralType)
@@ -61,6 +67,7 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case lazyPrefixWhileCollection(LiteralType)
     case lazyPrefixWhileSequence(LiteralType)
     case lazySequence(LiteralType)
+    case joinedSequence(LiteralType)
     case objectIdentifier
     case partialKeyPath(LiteralType)
     case regexRepetitionBehavior
@@ -69,6 +76,7 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case simdStorage
     case suspendingClock
     case systemRandomNumberGenerator
+    case unownedJob
     case void
 
     case int
@@ -135,6 +143,7 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case checkedContinuation(successType: LiteralType, errorType: LiteralType)
     case continuation(successType: LiteralType, errorType: LiteralType)
     case keyPath(rootType: LiteralType, valueType: LiteralType)
+    case keyValuePairs(keyType: LiteralType, valueType: LiteralType)
     case referenceWritableKeyPath(rootType: LiteralType, valueType: LiteralType)
     case result(successType: LiteralType, errorType: LiteralType)
     case task(successType: LiteralType, failureType: LiteralType)

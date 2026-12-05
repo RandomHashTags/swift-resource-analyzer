@@ -18,6 +18,15 @@ extension StandardLibraryLiteralType {
         case .collectionOfOne(var literal):
             literal.upgradeExternals(selfType: selfType, generics: generics)
             self = .collectionOfOne(literal)
+        case .joinedSequence(var literal):
+            literal.upgradeExternals(selfType: selfType, generics: generics)
+            self = .joinedSequence(literal)
+        case .keyedDecodingContainer(var literal):
+            literal.upgradeExternals(selfType: selfType, generics: generics)
+            self = .keyedDecodingContainer(literal)
+        case .keyedEncodingContainer(var literal):
+            literal.upgradeExternals(selfType: selfType, generics: generics)
+            self = .keyedEncodingContainer(literal)
         case .lazyCollection(var literal):
             literal.upgradeExternals(selfType: selfType, generics: generics)
             self = .lazyCollection(literal)
@@ -136,6 +145,10 @@ extension StandardLibraryLiteralType {
             rootType.upgradeExternals(selfType: selfType, generics: generics)
             valueType.upgradeExternals(selfType: selfType, generics: generics)
             self = .keyPath(rootType: rootType, valueType: valueType)
+        case .keyValuePairs(var keyType, var valueType):
+            keyType.upgradeExternals(selfType: selfType, generics: generics)
+            valueType.upgradeExternals(selfType: selfType, generics: generics)
+            self = .keyValuePairs(keyType: keyType, valueType: valueType)
         case .referenceWritableKeyPath(var rootType, var valueType):
             rootType.upgradeExternals(selfType: selfType, generics: generics)
             valueType.upgradeExternals(selfType: selfType, generics: generics)
