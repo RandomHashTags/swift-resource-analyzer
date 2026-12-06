@@ -63,7 +63,6 @@ extension StandardLibraryLiteralType {
         case "AnyIndex":                       return .standardLibrary(.anyIndex)
         case "AnyIterator":                    return .standardLibrary(.anyIterator)
         case "AnyKeyPath":                     return .standardLibrary(.anyKeyPath)
-        case "AnyRandomAccessCollection":      return .standardLibrary(.anyRandomAccessCollection)
         case "AnySequence":                    return .standardLibrary(.anySequence)
         case "BinaryInteger":                  return .standardLibrary(.binaryInteger)
         case "BitwiseCopyable":                return .standardLibrary(.bitwiseCopyable)
@@ -90,7 +89,6 @@ extension StandardLibraryLiteralType {
         case "LazyCollectionProtocol":         return .standardLibrary(.lazyCollectionProtocol)
         case "LazySequenceProtocol":           return .standardLibrary(.lazySequenceProtocol)
         case "Numeric":                        return .standardLibrary(.numeric)
-        case "RandomAccessCollection":         return .standardLibrary(.randomAccessCollection)
         case "Sendable":                       return .standardLibrary(.sendable)
         case "Sequence":                       return .standardLibrary(.sequence)
         case "SignedNumeric":                  return .standardLibrary(.signedNumeric)
@@ -159,7 +157,9 @@ extension StandardLibraryLiteralType {
         switch degeneric {
 
         // single generic
-        case "Array",
+        case "AnyBidirectionalCollection",
+                "AnyRandomAccessCollection",
+                "Array",
                 "ArraySlice",
                 "AsyncStream",
                 "AsyncDropFirstSequence",
@@ -170,17 +170,25 @@ extension StandardLibraryLiteralType {
                 "AsyncThrowingDropWhileSequence",
                 "AsyncThrowingFilterSequence",
                 "AsyncThrowingPrefixWhileSequence",
+                "BidirectionalCollection",
                 "Collection",
                 "CollectionDifference",
                 "CollectionOfOne",
                 "ContiguousArray",
+                "EmptyCollection",
+                "FlattenCollection",
+                "FlattenSequence",
                 "UniqueArray",
                 "Span",
+                "MutableCollection",
                 "MutableSpan",
                 "OutputSpan",
+                "RandomAccessCollection",
+                "RangeReplaceableCollection",
                 "RawSpan",
-                "Set",
                 "Ref",
+                "ReversedCollection",
+                "Set",
                 "JoinedSequence",
                 "KeyedDecodingContainer",
                 "KeyedEncodingContainer",
@@ -210,6 +218,8 @@ extension StandardLibraryLiteralType {
                 generics: generics
             )
             switch degeneric {
+            case "AnyBidirectionalCollection":       return .standardLibrary(.anyBidirectionalCollection(nestedType))
+            case "AnyRandomAccessCollection":        return .standardLibrary(.anyRandomAccessCollection(nestedType))
             case "Array":                            return .standardLibrary(.array(nestedType))
             case "ArraySlice":                       return .standardLibrary(.arraySlice(nestedType))
             case "AsyncDropFirstSequence":           return .standardLibrary(.asyncDropFirstSequence(nestedType))
@@ -220,17 +230,14 @@ extension StandardLibraryLiteralType {
             case "AsyncThrowingDropWhileSequence":   return .standardLibrary(.asyncThrowingDropWhileSequence(nestedType))
             case "AsyncThrowingFilterSequence":      return .standardLibrary(.asyncThrowingFilterSequence(nestedType))
             case "AsyncThrowingPrefixWhileSequence": return .standardLibrary(.asyncThrowingPrefixWhileSequence(nestedType))
+            case "BidirectionalCollection":          return .standardLibrary(.bidirectionalCollection(nestedType))
             case "Collection":                       return .standardLibrary(.collection(nestedType))
             case "CollectionDifference":             return .standardLibrary(.collectionDifference(nestedType))
             case "CollectionOfOne":                  return .standardLibrary(.collectionOfOne(nestedType))
             case "ContiguousArray":                  return .standardLibrary(.contiguousArray(nestedType))
-            case "UniqueArray":                      return .standardLibrary(.uniqueArray(nestedType))
-            case "Span":                             return .standardLibrary(.span(nestedType))
-            case "MutableSpan":                      return .standardLibrary(.mutableSpan(nestedType))
-            case "OutputSpan":                       return .standardLibrary(.outputSpan(nestedType))
-            case "RawSpan":                          return .standardLibrary(.rawSpan(nestedType))
-            case "Set":                              return .standardLibrary(.set(nestedType))
-            case "Ref":                              return .standardLibrary(.ref(nestedType))
+            case "EmptyCollection":                  return .standardLibrary(.emptyCollection(nestedType))
+            case "FlattenCollection":                return .standardLibrary(.flattenCollection(nestedType))
+            case "FlattenSequence":                  return .standardLibrary(.flattenSequence(nestedType))
             case "JoinedSequence":                   return .standardLibrary(.joinedSequence(nestedType))
             case "KeyedDecodingContainer":           return .standardLibrary(.keyedDecodingContainer(nestedType))
             case "KeyedEncodingContainer":           return .standardLibrary(.keyedEncodingContainer(nestedType))
@@ -242,10 +249,19 @@ extension StandardLibraryLiteralType {
             case "LazyPrefixWhileCollection":        return .standardLibrary(.lazyPrefixWhileCollection(nestedType))
             case "LazyPrefixWhileSequence":          return .standardLibrary(.lazyPrefixWhileSequence(nestedType))
             case "LazySequence":                     return .standardLibrary(.lazySequence(nestedType))
+            case "MutableCollection":                return .standardLibrary(.mutableCollection(nestedType))
             case "MutableRef":                       return .standardLibrary(.mutableRef(nestedType))
+            case "MutableSpan":                      return .standardLibrary(.mutableSpan(nestedType))
             case "Optional":                         return .standardLibrary(.optional(nestedType))
+            case "OutputSpan":                       return .standardLibrary(.outputSpan(nestedType))
             case "PartialKeyPath":                   return .standardLibrary(.partialKeyPath(nestedType))
+            case "RandomAccessCollection":           return .standardLibrary(.randomAccessCollection(nestedType))
             case "RangeExpression":                  return .standardLibrary(.rangeExpression(nestedType))
+            case "RangeReplaceableCollection":       return .standardLibrary(.rangeReplaceableCollection(nestedType))
+            case "RawSpan":                          return .standardLibrary(.rawSpan(nestedType))
+            case "Ref":                              return .standardLibrary(.ref(nestedType))
+            case "ReversedCollection":               return .standardLibrary(.reversedCollection(nestedType))
+            case "Set":                              return .standardLibrary(.set(nestedType))
             case "SIMD2":                            return .standardLibrary(.simd2(nestedType))
             case "SIMD4":                            return .standardLibrary(.simd4(nestedType))
             case "SIMD8":                            return .standardLibrary(.simd8(nestedType))
@@ -253,8 +269,10 @@ extension StandardLibraryLiteralType {
             case "SIMD32":                           return .standardLibrary(.simd32(nestedType))
             case "SIMD64":                           return .standardLibrary(.simd64(nestedType))
             case "SIMDMask":                         return .standardLibrary(.simdMask(nestedType))
+            case "Span":                             return .standardLibrary(.span(nestedType))
             case "TaskGroup":                        return .standardLibrary(.taskGroup(nestedType))
             case "ThrowingDiscardingTaskGroup":      return .standardLibrary(.throwingDiscardingTaskGroup(nestedType))
+            case "UniqueArray":                      return .standardLibrary(.uniqueArray(nestedType))
             default:                                 fatalError("unsupported: \(degeneric)")
             }
         case "InlineArray":

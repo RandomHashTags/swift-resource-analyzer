@@ -6,17 +6,19 @@ extension StandardLibraryLiteralType {
         case .additiveArithmetic:             return "AdditiveArithmetic"
 
         case .any:                            return "Any"
-
         case .asyncSequence(let elementType, let failureType):
             return genericNamespace(key: "AsyncSequence", elementType, failureType)
         case .asyncIteratorProtocol(let elementType, let failureType):
             return genericNamespace(key: "AsyncIteratorProtocol", elementType, failureType)
+        case .anyBidirectionalCollection(let lt):
+            return genericNamespace(key: "AnyBidirectionalCollection", lt)
         case .anyCollection:                  return "AnyCollection"
         case .anyHashable:                    return "AnyHashable"
         case .anyIndex:                       return "AnyIndex"
         case .anyIterator:                    return "AnyIterator"
         case .anyKeyPath:                     return "AnyKeyPath"
-        case .anyRandomAccessCollection:      return "AnyRandomAccessCollection"
+        case .anyRandomAccessCollection(let lt):
+            return genericNamespace(key: "AnyRandomAccessCollection", lt)
         case .anySequence:                    return "AnySequence"
         case .binaryFloatingPoint:            return "BinaryFloatingPoint"
         case .binaryInteger:                  return "BinaryInteger"
@@ -45,10 +47,15 @@ extension StandardLibraryLiteralType {
         case .keyedEncodingContainerProtocol: return "KeyedEncodingContainerProtocol"
         case .lazyCollectionProtocol:         return "LazyCollectionProtocol"
         case .lazySequenceProtocol:           return "LazySequenceProtocol"
+        case .mutableCollection(let lt):
+            return genericNamespace(key: "MutableCollection", lt)
         case .numeric:                        return "Numeric"
         case .rangeExpression(let lt):
             return genericNamespace(key: "RangeExpression", lt)
-        case .randomAccessCollection:         return "RandomAccessCollection"
+        case .rangeReplaceableCollection(let lt):
+            return genericNamespace(key: "RangeReplaceableCollection", lt)
+        case .randomAccessCollection(let lt):
+            return genericNamespace(key: "RandomAccessCollection", lt)
         case .sendable:                       return "Sendable"
         case .sequence:                       return "Sequence"
         case .signedNumeric:                  return "SignedNumeric"
@@ -85,6 +92,8 @@ extension StandardLibraryLiteralType {
             return genericNamespace(key: "AsyncThrowingPrefixWhileSequence", lt)
         case .asyncThrowingStream(let elementType, let failureType):
             return genericNamespace(key: "AsyncThrowingStream", elementType, failureType)
+        case .bidirectionalCollection(let lt):
+            return genericNamespace(key: "BidirectionalCollection", lt)
         case .bool:                           return "Bool"
         case .byteOrder:                      return "ByteOrder"
         case .codingUserInfoKey:              return "CodingUserInfoKey"
@@ -92,6 +101,12 @@ extension StandardLibraryLiteralType {
         case .continuousClock:                return "ContinuousClock"
         case .discardingTaskGroup:            return "DiscardingTaskGroup"
         case .duration:                       return "Duration"
+        case .emptyCollection(let lt):
+            return genericNamespace(key: "EmptyCollection", lt)
+        case .flattenCollection(let lt):
+            return genericNamespace(key: "FlattenCollection", lt)
+        case .flattenSequence(let lt):
+            return genericNamespace(key: "FlattenSequence", lt)
         case .executorJob, .job:              return "ExecutorJob"
         case .hasher:                         return "Hasher"
         case .jobPriority:                    return "JobPriority"
@@ -105,6 +120,8 @@ extension StandardLibraryLiteralType {
         case .regexRepetitionBehavior:        return "RegexRepetitionBehavior"
         case .regexSemanticLevel:             return "RegexSemanticLevel"
         case .regexWordBoundaryKind:          return "RegexWordBoundaryKind"
+        case .reversedCollection(let lt):
+            return genericNamespace(key: "ReversedCollection", lt)
         case .simdStorage:                    return "SIMDStorage"
         case .suspendingClock:                return "SuspendingClock"
         case .systemRandomNumberGenerator:    return "SystemRandomNumberGenerator"

@@ -5,15 +5,17 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
 
     case any
 
+    case anyBidirectionalCollection(LiteralType)
     case anyCollection
     case anyHashable
     case anyIndex
     case anyIterator
     case anyKeyPath
-    case anyRandomAccessCollection
+    case anyRandomAccessCollection(LiteralType)
     case anySequence
     case asyncSequence(elementType: LiteralType, failureType: LiteralType)
     case asyncIteratorProtocol(elementType: LiteralType, failureType: LiteralType)
+    case bidirectionalCollection(LiteralType)
     case binaryFloatingPoint
     case binaryInteger
     case bitwiseCopyable
@@ -40,9 +42,11 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case keyedEncodingContainerProtocol
     case lazyCollectionProtocol
     case lazySequenceProtocol
+    case mutableCollection(LiteralType)
     case numeric
-    case randomAccessCollection
+    case randomAccessCollection(LiteralType)
     case rangeExpression(LiteralType)
+    case rangeReplaceableCollection(LiteralType)
     case sendable
     case sequence
     case signedNumeric
@@ -72,6 +76,9 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case continuousClock
     case discardingTaskGroup
     case duration
+    case emptyCollection(LiteralType)
+    case flattenCollection(LiteralType)
+    case flattenSequence(LiteralType)
     case executorJob, job
     case hasher
     case jobPriority
@@ -91,6 +98,7 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case regexRepetitionBehavior
     case regexSemanticLevel
     case regexWordBoundaryKind
+    case reversedCollection(LiteralType)
     case simdStorage
     case suspendingClock
     case systemRandomNumberGenerator
