@@ -4,16 +4,14 @@ import SwiftSyntax
 
 extension StructDeclSyntax {
     func parseSymbols(
-        module: String,
         typeScope: ComplexSymbolTypeScope,
         generics: Set<LiteralGenericParameter>
     ) -> [ComplexSymbol] {
         var symbols = [ComplexSymbol]()
         symbols.append(.init(
-            module: module,
             typeScope: typeScope,
             name: name.text,
-            genericParameters: nil,
+            genericParameters: [],
             parameters: [],
             syntax: Syntax(self)
         ))
@@ -22,7 +20,6 @@ extension StructDeclSyntax {
         newTypeScope.append(name.text)
         for member in memberBlock.members {
             symbols.append(contentsOf: member.decl.parseSymbols(
-                module: module,
                 typeScope: newTypeScope,
                 generics: generics
             ))

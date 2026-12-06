@@ -21,6 +21,7 @@ extension FunctionParameterListSyntax {
                 type: parameterTypeLiteral
             ))
         }
+        //print("FunctionParameterListSyntax;toLocalVariables;array=\(array);trimmedDescription=\(trimmedDescription)")
         return array
     }
 }
@@ -42,6 +43,7 @@ extension EnumCaseParameterListSyntax {
                 type: parameterTypeLiteral
             ))
         }
+        //print("EnumCaseParameterListSyntax;toLocalVariables;array=\(array);trimmedDescription=\(trimmedDescription)")
         return array
     }
 }
@@ -58,14 +60,14 @@ extension TypeSyntax {
             if let identifierGenerics = identifier.genericArgumentClause {
                 target += identifierGenerics.trimmedDescription
             }
-            literal = target.literalType
+            literal = target.literalType(generics: generics)
         } else if let arrayType = self.as(ArrayTypeSyntax.self) {
-            literal = arrayType.trimmedDescription.literalType
+            literal = arrayType.trimmedDescription.literalType(generics: generics)
         } else if let someOrAny = self.as(SomeOrAnyTypeSyntax.self) {
             if someOrAny.someOrAnySpecifier.text == "some" {
-                literal = .opaque(someOrAny.constraint.trimmedDescription.literalType)
+                literal = .opaque(someOrAny.constraint.trimmedDescription.literalType(generics: generics))
             } else {
-                literal = .existential(someOrAny.constraint.trimmedDescription.literalType)
+                literal = .existential(someOrAny.constraint.trimmedDescription.literalType(generics: generics))
             }
         } else if let attributed = self.as(AttributedTypeSyntax.self) {
             literal = attributed.literalType(generics: generics)
@@ -101,7 +103,7 @@ extension TypeSyntax {
             case .expr(let expr):
                 if let integerLiteralExpr = expr.integerLiteralExpr {
                     if let size = Int(integerLiteralExpr.literal.text) {
-                        literal = .inlineArray(size: size, literal)
+                        literal = .standardLibrary(.inlineArray(size: size, literal))
                     } else {
                         fatalError("unsupported: \(integerLiteralExpr.debugDescription)")
                     }
@@ -118,7 +120,7 @@ extension TypeSyntax {
             }
             var throwsType:LiteralType? = nil
             if let throwsClause = function.effectSpecifiers?.throwsClause {
-                throwsType = throwsClause.type?.literalType(selfType: selfType, generics: generics) ?? .existential(.error)
+                throwsType = throwsClause.type?.literalType(selfType: selfType, generics: generics) ?? .existential(.standardLibrary(.error))
             }
             literal = .function(
                 parameters: parameters,
@@ -140,42 +142,44 @@ extension AttributedTypeSyntax {
         generics: Set<LiteralGenericParameter>
     ) -> LiteralType {
         var literalType:LiteralType? = nil
-        var baseLiteralType = baseType.trimmedDescription.literalType
+        var trimmedDesc = baseType.trimmedDescription
+        if trimmedDesc.hasPrefix("Swift.") {
+            trimmedDesc.removeFirst(6)
+        }
+        var baseLiteralType = trimmedDesc.literalType(generics: generics)
+        //print("AttributedTypeSyntax;literalType;baseLiteralType=\(baseLiteralType);self=\(debugDescription)")
         if case let .external(s) = baseLiteralType, let generic = generics.first(where: { $0.name == s }) {
             baseLiteralType = .genericParameter(generic)
         }
         for specifier in specifiers.reversed() {
-            if literalType == nil {
-                switch specifier {
-                case .simpleTypeSpecifier(let simpleSpecifier):
-                    switch simpleSpecifier.specifier.text {
-                    case "borrowing": literalType = .borrowing(baseLiteralType)
-                    case "consuming": literalType = .consuming(baseLiteralType)
-                    case "inout":     literalType = .inout(baseLiteralType)
-                    case "sending":   literalType = .sending(baseLiteralType)
-                    default:          fatalError("unsupported: \(simpleSpecifier.debugDescription)")
-                    }
-                default:
-                    fatalError("unsupported: \(specifier.debugDescription)")
-                }
-            } else {
-                switch specifier {
-                case .simpleTypeSpecifier(let simpleSpecifier):
-                    switch simpleSpecifier.specifier.text {
-                    case "borrowing": literalType = .borrowing(literalType!)
-                    case "consuming": literalType = .consuming(literalType!)
-                    case "inout":     literalType = .inout(literalType!)
-                    case "sending":   literalType = .sending(literalType!)
-                    default:          fatalError("unsupported: \(simpleSpecifier.debugDescription)")
-                    }
-                default:
-                    fatalError("unsupported: \(specifier.debugDescription)")
-                }
-            }
+            literalType = specifier.literalType(literalType ?? baseLiteralType)
         }
         guard let literalType else {
             fatalError("unsupported: \(debugDescription)")
         }
         return literalType
+    }
+}
+
+extension TypeSpecifierListSyntax.Element {
+    fileprivate func literalType(_ base: LiteralType) -> LiteralType {
+        switch self {
+        case .simpleTypeSpecifier(let simpleSpecifier):
+            return simpleSpecifier.literalType(base)
+        default:
+            fatalError("unsupported: \(debugDescription)")
+        }
+    }
+}
+
+extension SimpleTypeSpecifierSyntax {
+    fileprivate func literalType(_ base: LiteralType) -> LiteralType {
+        switch specifier.text {
+        case "borrowing": return .borrowing(base)
+        case "consuming": return .consuming(base)
+        case "inout":     return .inout(base)
+        case "sending":   return .sending(base)
+        default:          fatalError("unsupported: \(debugDescription)")
+        }
     }
 }

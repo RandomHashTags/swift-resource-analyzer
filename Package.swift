@@ -18,18 +18,19 @@ let package = Package(
             ]
         ),
 
-        // MARK: Analyzer
+        // MARK: ComplexityAnalyzer
         .target(
-            name: "Analyzer",
+            name: "ComplexityAnalyzer",
             dependencies: [
                 "AnalyzerUtilities",
+                "SymbolResolver",
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
                 .product(name: "SwiftParser", package: "swift-syntax")
             ]
         ),
 
-        // MARK: Symbol Resolver
+        // MARK: SymbolResolver
         .target(
             name: "SymbolResolver",
             dependencies: [
@@ -53,9 +54,10 @@ let package = Package(
         ),
 
         .testTarget(
-            name: "AnalyzerTests",
+            name: "ComplexityAnalyzerTests",
             dependencies: [
-                "Analyzer",
+                "ComplexityAnalyzer",
+                "SymbolResolver",
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
                 .product(name: "SwiftParser", package: "swift-syntax")
