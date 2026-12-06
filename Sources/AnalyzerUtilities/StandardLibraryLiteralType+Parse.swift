@@ -88,6 +88,7 @@ extension StandardLibraryLiteralType {
         case "KeyedEncodingContainerProtocol": return .standardLibrary(.keyedEncodingContainerProtocol)
         case "LazyCollectionProtocol":         return .standardLibrary(.lazyCollectionProtocol)
         case "LazySequenceProtocol":           return .standardLibrary(.lazySequenceProtocol)
+        case "MirrorPath":                     return .standardLibrary(.mirrorPath)
         case "Numeric":                        return .standardLibrary(.numeric)
         case "Sendable":                       return .standardLibrary(.sendable)
         case "SendableMetatype":               return .standardLibrary(.sendableMetatype)
@@ -111,6 +112,9 @@ extension StandardLibraryLiteralType {
         case "ExecutorJob", "Job":             return .standardLibrary(.executorJob)
         case "Hasher":                         return .standardLibrary(.hasher)
         case "JobPriority":                    return .standardLibrary(.jobPriority)
+        case "MainActor":                      return .standardLibrary(.mainActor)
+        case "Mirror":                         return .standardLibrary(.mirror)
+        case "MutableRawSpan":                 return .standardLibrary(.mutableRawSpan)
         case "ObjectIdentifier":               return .standardLibrary(.objectIdentifier)
         case "RegexRepetitionBehavior":        return .standardLibrary(.regexRepetitionBehavior)
         case "RegexSemanticLevel":             return .standardLibrary(.regexSemanticLevel)
@@ -216,6 +220,7 @@ extension StandardLibraryLiteralType {
                 "LazyPrefixWhileCollection",
                 "LazyPrefixWhileSequence",
                 "LazySequence",
+                "MemoryLayout",
                 "MutableRef",
                 "Optional",
                 "PartialKeyPath",
@@ -265,6 +270,7 @@ extension StandardLibraryLiteralType {
             case "LazyPrefixWhileCollection":        return .standardLibrary(.lazyPrefixWhileCollection(nestedType))
             case "LazyPrefixWhileSequence":          return .standardLibrary(.lazyPrefixWhileSequence(nestedType))
             case "LazySequence":                     return .standardLibrary(.lazySequence(nestedType))
+            case "MemoryLayout":                     return .standardLibrary(.memoryLayout(nestedType))
             case "MutableCollection":                return .standardLibrary(.mutableCollection(nestedType))
             case "MutableRef":                       return .standardLibrary(.mutableRef(nestedType))
             case "MutableSpan":                      return .standardLibrary(.mutableSpan(nestedType))
@@ -317,6 +323,7 @@ extension StandardLibraryLiteralType {
                 "Dictionary",
                 "KeyPath",
                 "KeyValuePairs",
+                "ManagedBuffer",
                 "ReferenceWritableKeyPath",
                 "Result",
                 "Task",
@@ -341,6 +348,7 @@ extension StandardLibraryLiteralType {
             case "Dictionary":                      return .standardLibrary(.dictionary(key: generics[0], value: generics[1]))
             case "KeyPath":                         return .standardLibrary(.keyPath(rootType: generics[0], valueType: generics[1]))
             case "KeyValuePairs":                   return .standardLibrary(.keyValuePairs(keyType: generics[0], valueType: generics[1]))
+            case "ManagedBuffer":                   return .standardLibrary(.managedBuffer(headerType: generics[0], elementType: generics[1]))
             case "ReferenceWritableKeyPath":        return .standardLibrary(.referenceWritableKeyPath(rootType: generics[0], valueType: generics[1]))
             case "Result":                          return .standardLibrary(.result(successType: generics[0], errorType: generics[1]))
             case "Task":                            return .standardLibrary(.task(successType: generics[0], failureType: generics[1]))

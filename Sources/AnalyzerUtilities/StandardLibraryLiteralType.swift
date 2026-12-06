@@ -42,6 +42,7 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case keyedEncodingContainerProtocol
     case lazyCollectionProtocol
     case lazySequenceProtocol
+    case mirrorPath
     case mutableCollection(LiteralType)
     case numeric
     case randomAccessCollection(LiteralType)
@@ -101,6 +102,10 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case lazyPrefixWhileCollection(LiteralType)
     case lazyPrefixWhileSequence(LiteralType)
     case lazySequence(LiteralType)
+    case mainActor
+    case managedBuffer(headerType: LiteralType, elementType: LiteralType)
+    case memoryLayout(LiteralType)
+    case mirror
     case joinedSequence(LiteralType)
     case objectIdentifier
     case partialKeyPath(LiteralType)
@@ -154,6 +159,7 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case optional(LiteralType)
 
     case ref(LiteralType)
+    case mutableRawSpan
     case mutableRef(LiteralType)
 
     case simd2(LiteralType)
@@ -248,6 +254,7 @@ extension StandardLibraryLiteralType {
     package var isSpan: Bool {
         switch self {
         case .span,
+                .mutableRawSpan,
                 .mutableSpan,
                 .outputSpan,
                 .rawSpan:

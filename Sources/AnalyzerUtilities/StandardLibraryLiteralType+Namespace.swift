@@ -47,6 +47,7 @@ extension StandardLibraryLiteralType {
         case .keyedEncodingContainerProtocol: return "KeyedEncodingContainerProtocol"
         case .lazyCollectionProtocol:         return "LazyCollectionProtocol"
         case .lazySequenceProtocol:           return "LazySequenceProtocol"
+        case .mirrorPath:                     return "MirrorPath"
         case .mutableCollection(let lt):
             return genericNamespace(key: "MutableCollection", lt)
         case .numeric:                        return "Numeric"
@@ -126,6 +127,13 @@ extension StandardLibraryLiteralType {
             return genericNamespace(key: "KeyedDecodingContainer", lt)
         case .keyedEncodingContainer(let lt):
             return genericNamespace(key: "KeyedEncodingContainer", lt)
+        case .mainActor:                      return "MainActor"
+        case .managedBuffer(let headerType, let elementType):
+            return genericNamespace(key: "ManagedBuffer", headerType, elementType)
+        case .memoryLayout(let lt):
+            return genericNamespace(key: "MemoryLayout", lt)
+        case .mirror:                         return "Mirror"
+        case .mutableRawSpan:                 return "MutableRawSpan"
         case .objectIdentifier:               return "ObjectIdentifier"
         case .regexRepetitionBehavior:        return "RegexRepetitionBehavior"
         case .regexSemanticLevel:             return "RegexSemanticLevel"
