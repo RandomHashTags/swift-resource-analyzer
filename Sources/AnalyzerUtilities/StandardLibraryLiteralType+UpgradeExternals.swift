@@ -99,7 +99,8 @@ extension StandardLibraryLiteralType {
                 .result(var one, var two),
                 .task(var one, var two),
                 .throwingTaskGroup(var one, var two),
-                .writableKeyPath(var one, var two):
+                .writableKeyPath(var one, var two),
+                .zip2Sequence(var one, var two):
             one.upgradeExternals(selfType: selfType, generics: generics)
             two.upgradeExternals(selfType: selfType, generics: generics)
             let key = namespace.split(separator: "<")[0]

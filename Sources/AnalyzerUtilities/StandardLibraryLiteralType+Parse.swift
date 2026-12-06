@@ -90,6 +90,7 @@ extension StandardLibraryLiteralType {
         case "LazySequenceProtocol":           return .standardLibrary(.lazySequenceProtocol)
         case "MirrorPath":                     return .standardLibrary(.mirrorPath)
         case "Numeric":                        return .standardLibrary(.numeric)
+        case "OutputRawSpan":                  return .standardLibrary(.outputRawSpan)
         case "Sendable":                       return .standardLibrary(.sendable)
         case "SendableMetatype":               return .standardLibrary(.sendableMetatype)
         case "Sequence":                       return .standardLibrary(.sequence)
@@ -328,7 +329,8 @@ extension StandardLibraryLiteralType {
                 "Result",
                 "Task",
                 "ThrowingTaskGroup",
-                "WritableKeyPath":
+                "WritableKeyPath",
+                "Zip2Sequence":
             let generics = parseGenerics(
                 input: input[input.index(after: input.firstIndex(of: "<")!)..<input.index(before: input.endIndex)],
                 generics: generics
@@ -354,6 +356,7 @@ extension StandardLibraryLiteralType {
             case "Task":                            return .standardLibrary(.task(successType: generics[0], failureType: generics[1]))
             case "ThrowingTaskGroup":               return .standardLibrary(.throwingTaskGroup(childTaskResult: generics[0], failureError: generics[1]))
             case "WritableKeyPath":                 return .standardLibrary(.writableKeyPath(rootType: generics[0], valueType: generics[1]))
+            case "Zip2Sequence":                    return .standardLibrary(.zip2Sequence(sequence1Type: generics[0], sequence2Type: generics[1]))
             default:                                fatalError("unsupported: \(degeneric)")
             }
         default:

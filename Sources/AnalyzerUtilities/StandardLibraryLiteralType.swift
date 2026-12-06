@@ -125,6 +125,7 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case systemRandomNumberGenerator
     case unownedJob, partialAsyncTask
     case void
+    case zip2Sequence(sequence1Type: LiteralType, sequence2Type: LiteralType)
 
     case int
     case int8
@@ -161,6 +162,7 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case ref(LiteralType)
     case mutableRawSpan
     case mutableRef(LiteralType)
+    case outputRawSpan
 
     case simd2(LiteralType)
     case simd4(LiteralType)
@@ -256,6 +258,7 @@ extension StandardLibraryLiteralType {
         case .span,
                 .mutableRawSpan,
                 .mutableSpan,
+                .outputRawSpan,
                 .outputSpan,
                 .rawSpan:
             return true

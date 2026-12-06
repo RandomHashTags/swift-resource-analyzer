@@ -51,6 +51,7 @@ extension StandardLibraryLiteralType {
         case .mutableCollection(let lt):
             return genericNamespace(key: "MutableCollection", lt)
         case .numeric:                        return "Numeric"
+        case .outputRawSpan:                  return "OutputRawSpan"
         case .rangeExpression(let lt):
             return genericNamespace(key: "RangeExpression", lt)
         case .rangeReplaceableCollection(let lt):
@@ -159,6 +160,8 @@ extension StandardLibraryLiteralType {
         case .systemRandomNumberGenerator:    return "SystemRandomNumberGenerator"
         case .unownedJob, .partialAsyncTask:  return "UnknownJob"
         case .void:                           return "Void"
+        case .zip2Sequence(let sequence1Type, let sequence2Type):
+            return genericNamespace(key: "Zip2Sequence", sequence1Type, sequence2Type)
 
         case .int:                            return "Int"
         case .int8:                           return "Int8"
