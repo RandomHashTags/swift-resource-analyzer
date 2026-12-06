@@ -48,8 +48,17 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case rangeExpression(LiteralType)
     case rangeReplaceableCollection(LiteralType)
     case sendable
+    case sendableMetatype
     case sequence
+    case serialExecutor
+    case setAlgebra(LiteralType)
+    case signedInteger
     case signedNumeric
+    case simdScalar
+    case singleValueDecodingContainer
+    case singleValueEncodingContainer
+    case strideable(LiteralType)
+    case stringInterpolationProtocol
 
     case asyncStream(LiteralType)
     case asyncCompactMapSequence(baseType: LiteralType, elementOfResultType: LiteralType)
@@ -99,7 +108,14 @@ public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case regexSemanticLevel
     case regexWordBoundaryKind
     case reversedCollection(LiteralType)
+    case setIndex(LiteralType)
+    case setIterator(LiteralType)
+    case simd
     case simdStorage
+    case slice(LiteralType)
+    case strideThrough(LiteralType)
+    case strideTo(LiteralType)
+    case strideToIterator(LiteralType)
     case suspendingClock
     case systemRandomNumberGenerator
     case unownedJob, partialAsyncTask

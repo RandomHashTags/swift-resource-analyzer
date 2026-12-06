@@ -57,8 +57,18 @@ extension StandardLibraryLiteralType {
         case .randomAccessCollection(let lt):
             return genericNamespace(key: "RandomAccessCollection", lt)
         case .sendable:                       return "Sendable"
+        case .sendableMetatype:               return "SendableMetatype"
         case .sequence:                       return "Sequence"
+        case .serialExecutor:                 return "SerialExecutor"
+        case .setAlgebra(let lt):
+            return genericNamespace(key: "SetAlgebra", lt)
+        case .signedInteger:                  return "SignedInteger"
         case .signedNumeric:                  return "SignedNumeric"
+        case .simd:                           return "SIMD"
+        case .simdScalar:                     return "SIMDScalar"
+        case .singleValueDecodingContainer:   return "SingleValueDecodingContainer"
+        case .singleValueEncodingContainer:   return "SingleValueEncodingContainer"
+        case .stringInterpolationProtocol:    return "StringInterpolationProtocol"
 
         case .asyncStream(let lt):
             return genericNamespace(key: "AsyncStream", lt)
@@ -122,7 +132,21 @@ extension StandardLibraryLiteralType {
         case .regexWordBoundaryKind:          return "RegexWordBoundaryKind"
         case .reversedCollection(let lt):
             return genericNamespace(key: "ReversedCollection", lt)
+        case .setIndex(let lt):
+            return genericNamespace(key: "SetIndex", lt)
+        case .setIterator(let lt):
+            return genericNamespace(key: "SetIterator", lt)
+        case .slice(let lt):
+            return genericNamespace(key: "Slice", lt)
         case .simdStorage:                    return "SIMDStorage"
+        case .strideable(let lt):
+            return genericNamespace(key: "Strideable", lt)
+        case .strideThrough(let lt):
+            return genericNamespace(key: "StrideThrough", lt)
+        case .strideTo(let lt):
+            return genericNamespace(key: "StrideTo", lt)
+        case .strideToIterator(let lt):
+            return genericNamespace(key: "StrideToIterator", lt)
         case .suspendingClock:                return "SuspendingClock"
         case .systemRandomNumberGenerator:    return "SystemRandomNumberGenerator"
         case .unownedJob, .partialAsyncTask:  return "UnknownJob"

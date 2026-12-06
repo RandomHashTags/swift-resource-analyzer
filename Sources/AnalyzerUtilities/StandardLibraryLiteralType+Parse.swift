@@ -90,8 +90,16 @@ extension StandardLibraryLiteralType {
         case "LazySequenceProtocol":           return .standardLibrary(.lazySequenceProtocol)
         case "Numeric":                        return .standardLibrary(.numeric)
         case "Sendable":                       return .standardLibrary(.sendable)
+        case "SendableMetatype":               return .standardLibrary(.sendableMetatype)
         case "Sequence":                       return .standardLibrary(.sequence)
+        case "SerialExecutor":                 return .standardLibrary(.serialExecutor)
+        case "SignedInteger":                  return .standardLibrary(.signedInteger)
         case "SignedNumeric":                  return .standardLibrary(.signedNumeric)
+        case "SIMD":                           return .standardLibrary(.simd)
+        case "SIMDScalar":                     return .standardLibrary(.simdScalar)
+        case "SingleValueDecodingContainer":   return .standardLibrary(.singleValueDecodingContainer)
+        case "SingleValueEncodingContainer":   return .standardLibrary(.singleValueEncodingContainer)
+        case "StringInterpolationProtocol":    return .standardLibrary(.stringInterpolationProtocol)
 
         case "Bool":                           return .standardLibrary(.bool)
         case "ByteOrder":                      return .standardLibrary(.byteOrder)
@@ -189,6 +197,14 @@ extension StandardLibraryLiteralType {
                 "Ref",
                 "ReversedCollection",
                 "Set",
+                "SetAlgebra",
+                "SetIndex",
+                "SetIterator",
+                "Slice",
+                "Strideable",
+                "StrideThrough",
+                "StrideTo",
+                "StrideToIterator",
                 "JoinedSequence",
                 "KeyedDecodingContainer",
                 "KeyedEncodingContainer",
@@ -262,6 +278,14 @@ extension StandardLibraryLiteralType {
             case "Ref":                              return .standardLibrary(.ref(nestedType))
             case "ReversedCollection":               return .standardLibrary(.reversedCollection(nestedType))
             case "Set":                              return .standardLibrary(.set(nestedType))
+            case "SetAlgebra":                       return .standardLibrary(.setAlgebra(nestedType))
+            case "SetIndex":                         return .standardLibrary(.setIndex(nestedType))
+            case "SetIterator":                      return .standardLibrary(.setIterator(nestedType))
+            case "Slice":                            return .standardLibrary(.slice(nestedType))
+            case "StrideThrough":                    return .standardLibrary(.strideThrough(nestedType))
+            case "Strideable":                       return .standardLibrary(.strideable(nestedType))
+            case "StrideTo":                         return .standardLibrary(.strideTo(nestedType))
+            case "StrideToIterator":                 return .standardLibrary(.strideToIterator(nestedType))
             case "SIMD2":                            return .standardLibrary(.simd2(nestedType))
             case "SIMD4":                            return .standardLibrary(.simd4(nestedType))
             case "SIMD8":                            return .standardLibrary(.simd8(nestedType))
