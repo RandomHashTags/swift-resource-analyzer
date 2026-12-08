@@ -1,0 +1,241 @@
+// DO NOT MANUALLY EDIT!
+//
+// GENERATED 2026-12-08 23:22:15 +0000
+
+extension StandardLibraryLiteralType {
+    package static func _parseWithGenerics(
+        input: some StringProtocol,
+        generics: Set<LiteralGenericParameter>
+    ) -> StandardLibraryLiteralType? {
+        guard let degeneric = input.split(separator: "<").first else { return nil }
+        switch degeneric {
+
+        // single generic
+        case "AnyBidirectionalCollection",
+                "AnyRandomAccessCollection",
+                "Array",
+                "ArraySlice",
+                "AsyncDropFirstSequence",
+                "AsyncDropWhileSequence",
+                "AsyncFilterSequence",
+                "AsyncPrefixSequence",
+                "AsyncPrefixWhileSequence",
+                "AsyncStream",
+                "AsyncThrowingDropWhileSequence",
+                "AsyncThrowingFilterSequence",
+                "AsyncThrowingPrefixWhileSequence",
+                "BidirectionalCollection",
+                "BorrowingIteratorAdapter",
+                "ClosedRange",
+                "Collection",
+                "CollectionDifference",
+                "CollectionOfOne",
+                "ContiguousArray",
+                "CountableRange",
+                "EmptyCollection",
+                "FlattenCollection",
+                "FlattenSequence",
+                "JoinedSequence",
+                "KeyedDecodingContainer",
+                "KeyedEncodingContainer",
+                "LazyCollection",
+                "LazyDropWhileCollection",
+                "LazyDropWhileSequence",
+                "LazyFilterCollection",
+                "LazyFilterSequence",
+                "LazyPrefixWhileCollection",
+                "LazyPrefixWhileSequence",
+                "LazySequence",
+                "MemoryLayout",
+                "MutableCollection",
+                "MutableRef",
+                "MutableSpan",
+                "Optional",
+                "OutputSpan",
+                "PartialKeyPath",
+                "RandomAccessCollection",
+                "Range",
+                "RangeExpression",
+                "RangeReplaceableCollection",
+                "Ref",
+                "ReversedCollection",
+                "SIMD16",
+                "SIMD2",
+                "SIMD32",
+                "SIMD4",
+                "SIMD64",
+                "SIMD8",
+                "SIMDMask",
+                "Set",
+                "SetAlgebra",
+                "SetIndex",
+                "SetIterator",
+                "Slice",
+                "Span",
+                "StrideThrough",
+                "StrideTo",
+                "StrideToIterator",
+                "Strideable",
+                "TaskGroup",
+                "ThrowingDiscardingTaskGroup",
+                "UniqueArray",
+                "UniqueBox"
+                :
+            let nestedType = parseLiteralType(
+                input: input[input.index(after: input.firstIndex(of: "<")!)..<input.index(before: input.endIndex)],
+                generics: generics
+            )
+            switch degeneric {
+            case "AnyBidirectionalCollection": return .anyBidirectionalCollection(nestedType)
+            case "AnyRandomAccessCollection": return .anyRandomAccessCollection(nestedType)
+            case "Array": return .array(nestedType)
+            case "ArraySlice": return .arraySlice(nestedType)
+            case "AsyncDropFirstSequence": return .asyncDropFirstSequence(nestedType)
+            case "AsyncDropWhileSequence": return .asyncDropWhileSequence(nestedType)
+            case "AsyncFilterSequence": return .asyncFilterSequence(nestedType)
+            case "AsyncPrefixSequence": return .asyncPrefixSequence(nestedType)
+            case "AsyncPrefixWhileSequence": return .asyncPrefixWhileSequence(nestedType)
+            case "AsyncStream": return .asyncStream(nestedType)
+            case "AsyncThrowingDropWhileSequence": return .asyncThrowingDropWhileSequence(nestedType)
+            case "AsyncThrowingFilterSequence": return .asyncThrowingFilterSequence(nestedType)
+            case "AsyncThrowingPrefixWhileSequence": return .asyncThrowingPrefixWhileSequence(nestedType)
+            case "BidirectionalCollection": return .bidirectionalCollection(nestedType)
+            case "BorrowingIteratorAdapter": return .borrowingIteratorAdapter(nestedType)
+            case "ClosedRange": return .closedRange(nestedType)
+            case "Collection": return .collection(nestedType)
+            case "CollectionDifference": return .collectionDifference(nestedType)
+            case "CollectionOfOne": return .collectionOfOne(nestedType)
+            case "ContiguousArray": return .contiguousArray(nestedType)
+            case "CountableRange": return .countableRange(nestedType)
+            case "EmptyCollection": return .emptyCollection(nestedType)
+            case "FlattenCollection": return .flattenCollection(nestedType)
+            case "FlattenSequence": return .flattenSequence(nestedType)
+            case "JoinedSequence": return .joinedSequence(nestedType)
+            case "KeyedDecodingContainer": return .keyedDecodingContainer(nestedType)
+            case "KeyedEncodingContainer": return .keyedEncodingContainer(nestedType)
+            case "LazyCollection": return .lazyCollection(nestedType)
+            case "LazyDropWhileCollection": return .lazyDropWhileCollection(nestedType)
+            case "LazyDropWhileSequence": return .lazyDropWhileSequence(nestedType)
+            case "LazyFilterCollection": return .lazyFilterCollection(nestedType)
+            case "LazyFilterSequence": return .lazyFilterSequence(nestedType)
+            case "LazyPrefixWhileCollection": return .lazyPrefixWhileCollection(nestedType)
+            case "LazyPrefixWhileSequence": return .lazyPrefixWhileSequence(nestedType)
+            case "LazySequence": return .lazySequence(nestedType)
+            case "MemoryLayout": return .memoryLayout(nestedType)
+            case "MutableCollection": return .mutableCollection(nestedType)
+            case "MutableRef": return .mutableRef(nestedType)
+            case "MutableSpan": return .mutableSpan(nestedType)
+            case "Optional": return .optional(nestedType)
+            case "OutputSpan": return .outputSpan(nestedType)
+            case "PartialKeyPath": return .partialKeyPath(nestedType)
+            case "RandomAccessCollection": return .randomAccessCollection(nestedType)
+            case "Range": return .range(nestedType)
+            case "RangeExpression": return .rangeExpression(nestedType)
+            case "RangeReplaceableCollection": return .rangeReplaceableCollection(nestedType)
+            case "Ref": return .ref(nestedType)
+            case "ReversedCollection": return .reversedCollection(nestedType)
+            case "SIMD16": return .simd16(nestedType)
+            case "SIMD2": return .simd2(nestedType)
+            case "SIMD32": return .simd32(nestedType)
+            case "SIMD4": return .simd4(nestedType)
+            case "SIMD64": return .simd64(nestedType)
+            case "SIMD8": return .simd8(nestedType)
+            case "SIMDMask": return .simdMask(nestedType)
+            case "Set": return .set(nestedType)
+            case "SetAlgebra": return .setAlgebra(nestedType)
+            case "SetIndex": return .setIndex(nestedType)
+            case "SetIterator": return .setIterator(nestedType)
+            case "Slice": return .slice(nestedType)
+            case "Span": return .span(nestedType)
+            case "StrideThrough": return .strideThrough(nestedType)
+            case "StrideTo": return .strideTo(nestedType)
+            case "StrideToIterator": return .strideToIterator(nestedType)
+            case "Strideable": return .strideable(nestedType)
+            case "TaskGroup": return .taskGroup(nestedType)
+            case "ThrowingDiscardingTaskGroup": return .throwingDiscardingTaskGroup(nestedType)
+            case "UniqueArray": return .uniqueArray(nestedType)
+            case "UniqueBox": return .uniqueBox(nestedType)
+            default: fatalError("unsupported: \(degeneric)")
+            }
+        case "InlineArray":
+            break // TODO: fixme
+        
+        // multiple generics
+        case "AsyncCompactMapSequence",
+            "AsyncFlatMapSequence",
+            "AsyncIteratorProtocol",
+            "AsyncMapSequence",
+            "AsyncSequence",
+            "AsyncThrowingCompactMapSequence",
+            "AsyncThrowingFlatMapSequence",
+            "AsyncThrowingMapSequence",
+            "AsyncThrowingStream",
+            "BorrowingIteratorProtocol",
+            "CheckedContinuation",
+            "Continuation",
+            "Dictionary",
+            "KeyPath",
+            "KeyValuePairs",
+            "ManagedBuffer",
+            "ReferenceWritableKeyPath",
+            "Result",
+            "Task",
+            "ThrowingTaskGroup",
+            "WritableKeyPath",
+            "Zip2Sequence"
+                :
+            let generics = parseGenerics(
+                input: input[input.index(after: input.firstIndex(of: "<")!)..<input.index(before: input.endIndex)],
+                generics: generics
+            )
+            switch degeneric {
+            case "AsyncCompactMapSequence": return .asyncCompactMapSequence(base: generics[0], elementOfResult: generics[1])
+            case "AsyncFlatMapSequence": return .asyncFlatMapSequence(base: generics[0], segmentOfResult: generics[1])
+            case "AsyncIteratorProtocol": return .asyncIteratorProtocol(element: generics[0], failure: generics[1])
+            case "AsyncMapSequence": return .asyncMapSequence(base: generics[0], transformed: generics[1])
+            case "AsyncSequence": return .asyncSequence(element: generics[0], failure: generics[1])
+            case "AsyncThrowingCompactMapSequence": return .asyncThrowingCompactMapSequence(base: generics[0], elementOfResult: generics[1])
+            case "AsyncThrowingFlatMapSequence": return .asyncThrowingFlatMapSequence(base: generics[0], segmentOfResult: generics[1])
+            case "AsyncThrowingMapSequence": return .asyncThrowingMapSequence(base: generics[0], transformed: generics[1])
+            case "AsyncThrowingStream": return .asyncThrowingStream(element: generics[0], failure: generics[1])
+            case "BorrowingIteratorProtocol": return .borrowingIteratorProtocol(element: generics[0], failure: generics[1])
+            case "CheckedContinuation": return .checkedContinuation(t: generics[0], e: generics[1])
+            case "Continuation": return .continuation(success: generics[0], failure: generics[1])
+            case "Dictionary": return .dictionary(key: generics[0], value: generics[1])
+            case "KeyPath": return .keyPath(root: generics[0], value: generics[1])
+            case "KeyValuePairs": return .keyValuePairs(key: generics[0], value: generics[1])
+            case "ManagedBuffer": return .managedBuffer(header: generics[0], element: generics[1])
+            case "ReferenceWritableKeyPath": return .referenceWritableKeyPath(root: generics[0], value: generics[1])
+            case "Result": return .result(success: generics[0], failure: generics[1])
+            case "Task": return .task(success: generics[0], failure: generics[1])
+            case "ThrowingTaskGroup": return .throwingTaskGroup(childTaskResult: generics[0], failure: generics[1])
+            case "WritableKeyPath": return .writableKeyPath(root: generics[0], value: generics[1])
+            case "Zip2Sequence": return .zip2Sequence(sequence1: generics[0], sequence2: generics[1])
+            default: fatalError("unsupported: \(degeneric)")
+            }
+        default:
+            if input.first == "[" && input.last == "]" {
+                if input.contains(":") {
+                    // dictionary
+                } else if input.contains(" of ") {
+                    let slices = input[input.index(after: input.startIndex)..<input.index(before: input.endIndex)].split(separator: " of ")
+                    let sizeSlice = slices[0]
+                    let elementSlice = slices[1]
+                    if let size = Int(sizeSlice) {
+                        let elementType = parseLiteralType(input: elementSlice, generics: generics)
+                        return .inlineArray(count: size, element: elementType)
+                    } else {
+                        fatalError("unsupported: \(input)")
+                    }
+                } else {
+                    let nestedType = parseLiteralType(
+                        input: input[input.index(after: input.startIndex)..<input.index(before: input.endIndex)],
+                        generics: generics
+                    )
+                    return .array(nestedType)
+                }
+            }
+        }
+        return nil
+    }
+}

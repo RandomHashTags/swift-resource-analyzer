@@ -55,8 +55,8 @@ extension SymbolResolverTests {
 
         try #require(symbol.value.parameters.count == 1)
         #expect(symbol.value.parameters[0].type == .standardLibrary(.task(
-            successType: .genericParameter(.init(name: "T", conformances: [], equals: [])),
-            failureType: .genericParameter(.init(name: "E", conformances: [.standardLibrary(.error)], equals: []))
+            success: .genericParameter(.init(name: "T", conformances: [], equals: [])),
+            failure: .genericParameter(.init(name: "E", conformances: [.standardLibrary(.error)], equals: []))
         )))
     }
 }
@@ -245,7 +245,7 @@ extension SymbolResolverTests {
         ]))
         #expect(indexer.symbols["\(module)::mario(_:,_:)"]?.parameters[1].type == .tuple([
             .standardLibrary(.array(.standardLibrary(.int))),
-            .standardLibrary(.inlineArray(size: 5, .standardLibrary(.bool)))
+            .standardLibrary(.inlineArray(count: 5, element: .standardLibrary(.bool)))
         ]))
     }
 }
@@ -328,7 +328,7 @@ extension SymbolResolverTests {
             ],
             isAsync: false,
             throwsType: .external("ImaginaryError"),
-            returns: .standardLibrary(.result(successType: .standardLibrary(.bool), errorType: .standardLibrary(.never)))
+            returns: .standardLibrary(.result(success: .standardLibrary(.bool), failure: .standardLibrary(.never)))
         ))
     }
 }

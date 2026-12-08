@@ -1,0 +1,242 @@
+// DO NOT MANUALLY EDIT!
+//
+// GENERATED 2026-12-08 23:22:15 +0000
+
+package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
+    case actor
+    case additiveArithmetic
+    case any
+    case anyBidirectionalCollection(LiteralType)
+    case anyClass
+    case anyCollection
+    case anyHashable
+    case anyIndex
+    case anyIterator
+    case anyKeyPath
+    case anyObject
+    case anyRandomAccessCollection(LiteralType)
+    case anyRegexOutput
+    case anySequence
+    case array(LiteralType)
+    case arraySlice(LiteralType)
+    case asyncCompactMapSequence(base: LiteralType, elementOfResult: LiteralType)
+    case asyncDropFirstSequence(LiteralType)
+    case asyncDropWhileSequence(LiteralType)
+    case asyncFilterSequence(LiteralType)
+    case asyncFlatMapSequence(base: LiteralType, segmentOfResult: LiteralType)
+    case asyncIteratorProtocol(element: LiteralType, failure: LiteralType)
+    case asyncMapSequence(base: LiteralType, transformed: LiteralType)
+    case asyncPrefixSequence(LiteralType)
+    case asyncPrefixWhileSequence(LiteralType)
+    case asyncSequence(element: LiteralType, failure: LiteralType)
+    case asyncStream(LiteralType)
+    case asyncThrowingCompactMapSequence(base: LiteralType, elementOfResult: LiteralType)
+    case asyncThrowingDropWhileSequence(LiteralType)
+    case asyncThrowingFilterSequence(LiteralType)
+    case asyncThrowingFlatMapSequence(base: LiteralType, segmentOfResult: LiteralType)
+    case asyncThrowingMapSequence(base: LiteralType, transformed: LiteralType)
+    case asyncThrowingPrefixWhileSequence(LiteralType)
+    case asyncThrowingStream(element: LiteralType, failure: LiteralType)
+    case bidirectionalCollection(LiteralType)
+    case binaryFloatingPoint
+    case binaryInteger
+    case bitwiseCopyable
+    case bool
+    case booleanLiteralType
+    case borrowingIteratorAdapter(LiteralType)
+    case borrowingIteratorProtocol(element: LiteralType, failure: LiteralType)
+    case byteOrder
+    case cBool
+    case cChar
+    case cChar16
+    case cChar32
+    case cChar8
+    case cDouble
+    case cFloat
+    case cFloat16
+    case cInt
+    case cLong
+    case cLongDouble
+    case cLongLong
+    case cShort
+    case cSignedChar
+    case cUnsignedChar
+    case cUnsignedInt
+    case cUnsignedLong
+    case cUnsignedLongLong
+    case cUnsignedShort
+    case cWideChar
+    case caseIterable
+    case character
+    case checkedContinuation(t: LiteralType, e: LiteralType)
+    case closedRange(LiteralType)
+    case codable
+    case codingKey
+    case codingUserInfoKey
+    case collection(LiteralType)
+    case collectionDifference(LiteralType)
+    case collectionOfOne(LiteralType)
+    case commandLine
+    case comparable
+    case contiguousArray(LiteralType)
+    case continuation(success: LiteralType, failure: LiteralType)
+    case continuousClock
+    case convertibleFromBytes
+    case convertibleToBytes
+    case copyable
+    case countableRange(LiteralType)
+    case customDebugStringConvertible
+    case customPlaygroundDisplayConvertible
+    case customStringConvertible
+    case decodable
+    case decoder
+    case dictionary(key: LiteralType, value: LiteralType)
+    case discardingTaskGroup
+    case double
+    case duration
+    case durationProtocol
+    case emptyCollection(LiteralType)
+    case encodable
+    case encoder
+    case equatable
+    case error
+    case escapable
+    case executorJob
+    case expressibleByArrayLiteral
+    case expressibleByBooleanLiteral
+    case expressibleByDictionaryLiteral
+    case expressibleByExtendedGraphemeClusterLiteral
+    case expressibleByFloatLiteral
+    case expressibleByIntegerLiteral
+    case expressibleByNilLiteral
+    case expressibleByStringInterpolation
+    case expressibleByStringLiteral
+    case expressibleByUnicodeScalarLiteral
+    case extendedGraphemeClusterType
+    case fixedWidthInteger
+    case flattenCollection(LiteralType)
+    case flattenSequence(LiteralType)
+    case float
+    case float16
+    case float32
+    case float64
+    case float80
+    case floatLiteralType
+    case globalActor
+    case hashable
+    case hasher
+    case inlineArray(count: Int, element: LiteralType)
+    case int
+    case int128
+    case int16
+    case int32
+    case int64
+    case int8
+    case integerLiteralType
+    case iterable
+    case iteratorProtocol
+    case job
+    case jobPriority
+    case joinedSequence(LiteralType)
+    case keyPath(root: LiteralType, value: LiteralType)
+    case keyValuePairs(key: LiteralType, value: LiteralType)
+    case keyedDecodingContainer(LiteralType)
+    case keyedDecodingContainerProtocol
+    case keyedEncodingContainer(LiteralType)
+    case keyedEncodingContainerProtocol
+    case lazyCollection(LiteralType)
+    case lazyCollectionProtocol
+    case lazyDropWhileCollection(LiteralType)
+    case lazyDropWhileSequence(LiteralType)
+    case lazyFilterCollection(LiteralType)
+    case lazyFilterSequence(LiteralType)
+    case lazyPrefixWhileCollection(LiteralType)
+    case lazyPrefixWhileSequence(LiteralType)
+    case lazySequence(LiteralType)
+    case lazySequenceProtocol
+    case losslessStringConvertible
+    case mainActor
+    case managedBuffer(header: LiteralType, element: LiteralType)
+    case memoryLayout(LiteralType)
+    case mirror
+    case mirrorPath
+    case mutableCollection(LiteralType)
+    case mutableRawSpan
+    case mutableRef(LiteralType)
+    case mutableSpan(LiteralType)
+    case never
+    case numeric
+    case objectIdentifier
+    case optional(LiteralType)
+    case outputRawSpan
+    case outputSpan(LiteralType)
+    case partialAsyncTask
+    case partialKeyPath(LiteralType)
+    case playgroundQuickLook
+    case randomAccessCollection(LiteralType)
+    case range(LiteralType)
+    case rangeExpression(LiteralType)
+    case rangeReplaceableCollection(LiteralType)
+    case rawSpan
+    case ref(LiteralType)
+    case referenceWritableKeyPath(root: LiteralType, value: LiteralType)
+    case regexRepetitionBehavior
+    case regexSemanticLevel
+    case regexWordBoundaryKind
+    case result(success: LiteralType, failure: LiteralType)
+    case reversedCollection(LiteralType)
+    case simd
+    case simd16(LiteralType)
+    case simd2(LiteralType)
+    case simd32(LiteralType)
+    case simd4(LiteralType)
+    case simd64(LiteralType)
+    case simd8(LiteralType)
+    case simdMask(LiteralType)
+    case simdScalar
+    case simdStorage
+    case sendable
+    case sendableMetatype
+    case sequence
+    case serialExecutor
+    case set(LiteralType)
+    case setAlgebra(LiteralType)
+    case setIndex(LiteralType)
+    case setIterator(LiteralType)
+    case signedInteger
+    case signedNumeric
+    case singleValueDecodingContainer
+    case singleValueEncodingContainer
+    case slice(LiteralType)
+    case span(LiteralType)
+    case staticBigInt
+    case staticString
+    case strideThrough(LiteralType)
+    case strideTo(LiteralType)
+    case strideToIterator(LiteralType)
+    case strideable(LiteralType)
+    case string
+    case stringInterpolationProtocol
+    case stringLiteralType
+    case stringProtocol
+    case substring
+    case suspendingClock
+    case systemRandomNumberGenerator
+    case task(success: LiteralType, failure: LiteralType)
+    case taskGroup(LiteralType)
+    case throwingDiscardingTaskGroup(LiteralType)
+    case throwingTaskGroup(childTaskResult: LiteralType, failure: LiteralType)
+    case uint
+    case uint128
+    case uint16
+    case uint32
+    case uint64
+    case uint8
+    case unicodeScalarType
+    case uniqueArray(LiteralType)
+    case uniqueBox(LiteralType)
+    case unownedJob
+    case void
+    case writableKeyPath(root: LiteralType, value: LiteralType)
+    case zip2Sequence(sequence1: LiteralType, sequence2: LiteralType)
+}
