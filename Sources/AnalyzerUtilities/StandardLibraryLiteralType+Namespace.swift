@@ -17,6 +17,7 @@ extension StandardLibraryLiteralType {
         case .anyIndex:                       return "AnyIndex"
         case .anyIterator:                    return "AnyIterator"
         case .anyKeyPath:                     return "AnyKeyPath"
+        case .anyObject:                      return "AnyObject"
         case .anyRandomAccessCollection(let lt):
             return genericNamespace(key: "AnyRandomAccessCollection", lt)
         case .anySequence:                    return "AnySequence"
