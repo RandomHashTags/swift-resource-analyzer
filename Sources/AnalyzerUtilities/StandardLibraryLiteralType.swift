@@ -101,11 +101,31 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case booleanLiteralType
     case borrowingIteratorAdapter(LiteralType)
     case byteOrder
+    case cBool
+    case cChar
+    case cChar8
+    case cChar16
+    case cChar32
+    case cDouble
+    case cFloat
+    case cFloat16
+    case cInt
+    case cLong
+    case cLongDouble
+    case cLongLong
     case codingUserInfoKey
     case collectionDifference(LiteralType)
     case collectionOfOne(LiteralType)
     case commandLine
     case continuousClock
+    case cShort
+    case cSignedChar
+    case cUnsignedChar
+    case cUnsignedInt
+    case cUnsignedLong
+    case cUnsignedLongLong
+    case cUnsignedShort
+    case cWideChar
     case discardingTaskGroup
     case duration
     case emptyCollection(LiteralType)
