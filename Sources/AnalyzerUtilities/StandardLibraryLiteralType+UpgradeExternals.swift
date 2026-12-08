@@ -72,7 +72,8 @@ extension StandardLibraryLiteralType {
                 .strideToIterator(var one),
                 .taskGroup(var one),
                 .throwingDiscardingTaskGroup(var one),
-                .uniqueArray(var one):
+                .uniqueArray(var one),
+                .uniqueBox(var one):
             one.upgradeExternals(selfType: selfType, generics: generics)
             let key = namespace.split(separator: "<")[0]
             guard let oneNamespace = one.namespace,

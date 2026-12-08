@@ -180,6 +180,8 @@ extension StandardLibraryLiteralType {
         case .suspendingClock:                return "SuspendingClock"
         case .systemRandomNumberGenerator:    return "SystemRandomNumberGenerator"
         case .unicodeScalarType:              return "UnicodeScalarType"
+        case .uniqueBox(let lt):
+            return genericNamespace(key: "UniqueBox", lt)
         case .unownedJob, .partialAsyncTask:  return "UnknownJob"
         case .void:                           return "Void"
         case .zip2Sequence(let sequence1Type, let sequence2Type):

@@ -211,7 +211,6 @@ extension StandardLibraryLiteralType {
                 "EmptyCollection",
                 "FlattenCollection",
                 "FlattenSequence",
-                "UniqueArray",
                 "Span",
                 "MutableCollection",
                 "MutableSpan",
@@ -254,7 +253,9 @@ extension StandardLibraryLiteralType {
                 "SIMD64",
                 "SIMDMask",
                 "TaskGroup",
-                "ThrowingDiscardingTaskGroup":
+                "ThrowingDiscardingTaskGroup",
+                "UniqueArray",
+                "UniqueBox":
             let nestedType = parseLiteralType(
                 input: input[input.index(after: input.firstIndex(of: "<")!)..<input.index(before: input.endIndex)],
                 generics: generics
@@ -325,6 +326,7 @@ extension StandardLibraryLiteralType {
             case "TaskGroup":                        return .standardLibrary(.taskGroup(nestedType))
             case "ThrowingDiscardingTaskGroup":      return .standardLibrary(.throwingDiscardingTaskGroup(nestedType))
             case "UniqueArray":                      return .standardLibrary(.uniqueArray(nestedType))
+            case "UniqueBox":                        return .standardLibrary(.uniqueBox(nestedType))
             default:                                 fatalError("unsupported: \(degeneric)")
             }
         case "InlineArray":

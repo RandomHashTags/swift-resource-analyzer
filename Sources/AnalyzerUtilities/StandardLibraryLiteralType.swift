@@ -143,6 +143,7 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case suspendingClock
     case systemRandomNumberGenerator
     case unicodeScalarType
+    case uniqueBox(LiteralType)
     case unownedJob, partialAsyncTask
     case void
     case zip2Sequence(sequence1Type: LiteralType, sequence2Type: LiteralType)
