@@ -91,6 +91,7 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case asyncThrowingPrefixWhileSequence(LiteralType)
     case asyncThrowingStream(elementType: LiteralType, failureType: LiteralType)
     case bool
+    case booleanLiteralType
     case byteOrder
     case codingUserInfoKey
     case collectionDifference(LiteralType)
@@ -100,10 +101,13 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case discardingTaskGroup
     case duration
     case emptyCollection(LiteralType)
+    case executorJob, job
+    case extendedGraphemeClusterType
     case flattenCollection(LiteralType)
     case flattenSequence(LiteralType)
-    case executorJob, job
+    case floatLiteralType
     case hasher
+    case integerLiteralType
     case jobPriority
     case keyedDecodingContainer(LiteralType)
     case keyedEncodingContainer(LiteralType)
@@ -136,6 +140,7 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case strideToIterator(LiteralType)
     case suspendingClock
     case systemRandomNumberGenerator
+    case unicodeScalarType
     case unownedJob, partialAsyncTask
     case void
     case zip2Sequence(sequence1Type: LiteralType, sequence2Type: LiteralType)
@@ -163,6 +168,7 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
 
     case character
     case string
+    case stringLiteralType
     case stringProtocol
     case staticString
     case substring

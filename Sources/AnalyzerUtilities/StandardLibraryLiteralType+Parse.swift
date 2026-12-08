@@ -117,6 +117,7 @@ extension StandardLibraryLiteralType {
         case "StringInterpolationProtocol":                 return .standardLibrary(.stringInterpolationProtocol)
 
         case "Bool":                                        return .standardLibrary(.bool)
+        case "BooleanLiteralType":                          return .standardLibrary(.booleanLiteralType)
         case "ByteOrder":                                   return .standardLibrary(.byteOrder)
         case "CodingUserInfoKey":                           return .standardLibrary(.codingUserInfoKey)
         case "CommandLine":                                 return .standardLibrary(.commandLine)
@@ -124,7 +125,10 @@ extension StandardLibraryLiteralType {
         case "DiscardingTaskGroup":                         return .standardLibrary(.discardingTaskGroup)
         case "Duration":                                    return .standardLibrary(.duration)
         case "ExecutorJob", "Job":                          return .standardLibrary(.executorJob)
+        case "ExtendedGraphemeClusterType":                 return .standardLibrary(.extendedGraphemeClusterType)
+        case "FloatLiteralType":                            return .standardLibrary(.floatLiteralType)
         case "Hasher":                                      return .standardLibrary(.hasher)
+        case "IntegerLiteralType":                          return .standardLibrary(.integerLiteralType)
         case "JobPriority":                                 return .standardLibrary(.jobPriority)
         case "MainActor":                                   return .standardLibrary(.mainActor)
         case "Mirror":                                      return .standardLibrary(.mirror)
@@ -136,6 +140,7 @@ extension StandardLibraryLiteralType {
         case "SIMDStorage":                                 return .standardLibrary(.simdStorage)
         case "SuspendingClock":                             return .standardLibrary(.suspendingClock)
         case "SystemRandomNumberGenerator":                 return .standardLibrary(.systemRandomNumberGenerator)
+        case "UnicodeScalarType":                           return .standardLibrary(.unicodeScalarType)
         case "UnownedJob", "PartialAsyncTask":              return .standardLibrary(.unownedJob)
         case "Void":                                        return .standardLibrary(.void)
 
@@ -162,6 +167,7 @@ extension StandardLibraryLiteralType {
 
         case "Character":                                   return .standardLibrary(.character)
         case "String":                                      return .standardLibrary(.string)
+        case "StringLiteralType":                           return .standardLibrary(.stringLiteralType)
         case "StringProtocol":                              return .standardLibrary(.stringProtocol)
         case "StaticString":                                return .standardLibrary(.staticString)
         case "Substring":                                   return .standardLibrary(.substring)

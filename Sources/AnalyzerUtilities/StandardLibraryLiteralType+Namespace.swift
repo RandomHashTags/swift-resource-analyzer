@@ -120,6 +120,7 @@ extension StandardLibraryLiteralType {
         case .bidirectionalCollection(let lt):
             return genericNamespace(key: "BidirectionalCollection", lt)
         case .bool:                           return "Bool"
+        case .booleanLiteralType:             return "BooleanLiteralType"
         case .byteOrder:                      return "ByteOrder"
         case .codingUserInfoKey:              return "CodingUserInfoKey"
         case .commandLine:                    return "CommandLine"
@@ -128,12 +129,15 @@ extension StandardLibraryLiteralType {
         case .duration:                       return "Duration"
         case .emptyCollection(let lt):
             return genericNamespace(key: "EmptyCollection", lt)
+        case .executorJob, .job:              return "ExecutorJob"
+        case .extendedGraphemeClusterType:    return "ExtendedGraphemeClusterType"
         case .flattenCollection(let lt):
             return genericNamespace(key: "FlattenCollection", lt)
         case .flattenSequence(let lt):
             return genericNamespace(key: "FlattenSequence", lt)
-        case .executorJob, .job:              return "ExecutorJob"
+        case .floatLiteralType:               return "FloatLiteralType"
         case .hasher:                         return "Hasher"
+        case .integerLiteralType:             return "IntegerLiteralType"
         case .jobPriority:                    return "JobPriority"
         case .joinedSequence(let lt):
             return genericNamespace(key: "JoinedSequence", lt)
@@ -171,6 +175,7 @@ extension StandardLibraryLiteralType {
             return genericNamespace(key: "StrideToIterator", lt)
         case .suspendingClock:                return "SuspendingClock"
         case .systemRandomNumberGenerator:    return "SystemRandomNumberGenerator"
+        case .unicodeScalarType:              return "UnicodeScalarType"
         case .unownedJob, .partialAsyncTask:  return "UnknownJob"
         case .void:                           return "Void"
         case .zip2Sequence(let sequence1Type, let sequence2Type):
@@ -199,6 +204,7 @@ extension StandardLibraryLiteralType {
 
         case .character:                      return "Character"
         case .string:                         return "String"
+        case .stringLiteralType:              return "StringLiteralType"
         case .stringProtocol:                 return "StringProtocol"
         case .staticString:                   return "StaticString"
         case .substring:                      return "Substring"
