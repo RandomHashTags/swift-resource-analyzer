@@ -64,6 +64,7 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case mirrorPath
     case mutableCollection(LiteralType)
     case numeric
+    case playgroundQuickLook
     case randomAccessCollection(LiteralType)
     case rangeExpression(LiteralType)
     case rangeReplaceableCollection(LiteralType)

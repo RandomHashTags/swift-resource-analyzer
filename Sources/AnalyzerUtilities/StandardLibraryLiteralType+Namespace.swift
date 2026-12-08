@@ -72,6 +72,7 @@ extension StandardLibraryLiteralType {
             return genericNamespace(key: "MutableCollection", lt)
         case .numeric:                                     return "Numeric"
         case .outputRawSpan:                               return "OutputRawSpan"
+        case .playgroundQuickLook:                         return "PlaygroundQuickLook"
         case .rangeExpression(let lt):
             return genericNamespace(key: "RangeExpression", lt)
         case .rangeReplaceableCollection(let lt):

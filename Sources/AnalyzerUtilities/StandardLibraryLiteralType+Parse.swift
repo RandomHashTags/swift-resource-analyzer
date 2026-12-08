@@ -109,6 +109,7 @@ extension StandardLibraryLiteralType {
         case "MirrorPath":                                  return .standardLibrary(.mirrorPath)
         case "Numeric":                                     return .standardLibrary(.numeric)
         case "OutputRawSpan":                               return .standardLibrary(.outputRawSpan)
+        case "PlaygroundQuickLook":                         return .standardLibrary(.playgroundQuickLook)
         case "Sendable":                                    return .standardLibrary(.sendable)
         case "SendableMetatype":                            return .standardLibrary(.sendableMetatype)
         case "Sequence":                                    return .standardLibrary(.sequence)
