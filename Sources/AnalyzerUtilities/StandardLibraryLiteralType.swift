@@ -22,6 +22,7 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case binaryFloatingPoint
     case binaryInteger
     case bitwiseCopyable
+    case borrowingIteratorProtocol(elementType: LiteralType, failureType: LiteralType)
     case caseIterable
     case collection(LiteralType)
     case comparable

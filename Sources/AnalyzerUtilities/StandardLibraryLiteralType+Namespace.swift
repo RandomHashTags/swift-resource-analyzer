@@ -26,6 +26,8 @@ extension StandardLibraryLiteralType {
         case .binaryFloatingPoint:                         return "BinaryFloatingPoint"
         case .binaryInteger:                               return "BinaryInteger"
         case .bitwiseCopyable:                             return "BitwiseCopyable"
+        case .borrowingIteratorProtocol(let elementType, let failureType):
+            return genericNamespace(key: "BorrowingIteratorProtocol", elementType, failureType)
         case .caseIterable:                                return "CaseIterable"
         case .collection(let lt):
             return genericNamespace(key: "Collection", lt)

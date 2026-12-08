@@ -90,6 +90,7 @@ extension StandardLibraryLiteralType {
                 .asyncThrowingFlatMapSequence(var one, var two),
                 .asyncThrowingMapSequence(var one, var two),
                 .asyncThrowingStream(var one, var two),
+                .borrowingIteratorProtocol(var one, var two),
                 .checkedContinuation(var one, var two),
                 .continuation(var one, var two),
                 .dictionary(var one, var two),

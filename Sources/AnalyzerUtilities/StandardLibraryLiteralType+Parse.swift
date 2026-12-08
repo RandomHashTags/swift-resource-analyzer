@@ -340,6 +340,7 @@ extension StandardLibraryLiteralType {
                 "AsyncThrowingFlatMapSequence",
                 "AsyncThrowingMapSequence",
                 "AsyncThrowingStream",
+                "BorrowingIteratorProtocol",
                 "CheckedContinuation",
                 "Continuation",
                 "Dictionary",
@@ -366,6 +367,7 @@ extension StandardLibraryLiteralType {
             case "AsyncThrowingFlatMapSequence":    return .standardLibrary(.asyncThrowingFlatMapSequence(baseType: generics[0], segmentOfResultType: generics[1]))
             case "AsyncThrowingMapSequence":        return .standardLibrary(.asyncThrowingMapSequence(elementType: generics[0], transformedType: generics[1]))
             case "AsyncThrowingStream":             return .standardLibrary(.asyncThrowingStream(elementType: generics[0], failureType: generics[1]))
+            case "BorrowingIteratorProtocol":       return .standardLibrary(.borrowingIteratorProtocol(elementType: generics[0], failureType: generics[1]))
             case "CheckedContinuation":             return .standardLibrary(.checkedContinuation(successType: generics[0], errorType: generics[1]))
             case "Continuation":                    return .standardLibrary(.continuation(successType: generics[0], errorType: generics[1]))
             case "Dictionary":                      return .standardLibrary(.dictionary(key: generics[0], value: generics[1]))
