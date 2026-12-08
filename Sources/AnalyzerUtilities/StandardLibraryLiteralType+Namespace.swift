@@ -38,6 +38,7 @@ extension StandardLibraryLiteralType {
         case .convertibleToBytes:                          return "ConvertibleToBytes"
         case .copyable:                                    return "Copyable"
         case .customDebugStringConvertible:                return "CustomDebugStringConvertible"
+        case .customPlaygroundDisplayConvertible:          return "CustomPlaygroundDisplayConvertible"
         case .customStringConvertible:                     return "CustomStringConvertible"
         case .decodable:                                   return "Decodable"
         case .decoder:                                     return "Decoder"

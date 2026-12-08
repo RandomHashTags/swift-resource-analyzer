@@ -32,6 +32,7 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case codingKey
     case copyable
     case customDebugStringConvertible
+    case customPlaygroundDisplayConvertible
     case customStringConvertible
     case decodable
     case decoder
