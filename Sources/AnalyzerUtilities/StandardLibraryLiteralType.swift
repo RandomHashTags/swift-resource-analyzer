@@ -118,6 +118,7 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case collectionOfOne(LiteralType)
     case commandLine
     case continuousClock
+    case countableRange(LiteralType)
     case cShort
     case cSignedChar
     case cUnsignedChar

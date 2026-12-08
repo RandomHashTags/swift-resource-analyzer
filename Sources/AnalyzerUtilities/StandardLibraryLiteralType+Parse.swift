@@ -234,6 +234,7 @@ extension StandardLibraryLiteralType {
                 "CollectionDifference",
                 "CollectionOfOne",
                 "ContiguousArray",
+                "CountableRange",
                 "EmptyCollection",
                 "FlattenCollection",
                 "FlattenSequence",
@@ -305,6 +306,7 @@ extension StandardLibraryLiteralType {
             case "CollectionDifference":             return .standardLibrary(.collectionDifference(nestedType))
             case "CollectionOfOne":                  return .standardLibrary(.collectionOfOne(nestedType))
             case "ContiguousArray":                  return .standardLibrary(.contiguousArray(nestedType))
+            case "CountableRange":                   return .standardLibrary(.countableRange(nestedType))
             case "EmptyCollection":                  return .standardLibrary(.emptyCollection(nestedType))
             case "FlattenCollection":                return .standardLibrary(.flattenCollection(nestedType))
             case "FlattenSequence":                  return .standardLibrary(.flattenSequence(nestedType))

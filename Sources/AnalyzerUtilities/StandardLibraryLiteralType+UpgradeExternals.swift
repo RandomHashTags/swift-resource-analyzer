@@ -25,6 +25,7 @@ extension StandardLibraryLiteralType {
                 .collectionDifference(var one),
                 .collectionOfOne(var one),
                 .contiguousArray(var one),
+                .countableRange(var one),
                 .emptyCollection(var one),
                 .flattenCollection(var one),
                 .flattenSequence(var one),

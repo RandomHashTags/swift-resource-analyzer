@@ -147,6 +147,8 @@ extension StandardLibraryLiteralType {
         case .codingUserInfoKey:              return "CodingUserInfoKey"
         case .commandLine:                    return "CommandLine"
         case .continuousClock:                return "ContinuousClock"
+        case .countableRange(let lt):
+            return genericNamespace(key: "CountableRange", lt)
         case .cShort:                         return "CShort"
         case .cSignedChar:                    return "CSignedChar"
         case .cUnsignedChar:                  return "CUnsignedChar"
