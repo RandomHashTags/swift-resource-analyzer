@@ -76,6 +76,7 @@ extension StandardLibraryLiteralType {
         case "ConvertibleFromBytes":                        return .standardLibrary(.convertibleFromBytes)
         case "ConvertibleToBytes":                          return .standardLibrary(.convertibleToBytes)
         case "Copyable":                                    return .standardLibrary(.copyable)
+        case "CustomDebugStringConvertible":                return .standardLibrary(.customDebugStringConvertible)
         case "CustomStringConvertible":                     return .standardLibrary(.customStringConvertible)
         case "Decodable":                                   return .standardLibrary(.decodable)
         case "Decoder":                                     return .standardLibrary(.decoder)
