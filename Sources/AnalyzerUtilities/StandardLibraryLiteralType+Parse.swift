@@ -58,6 +58,7 @@ extension StandardLibraryLiteralType {
         case "Actor":                          return .standardLibrary(.actor)
         case "AdditiveArithmetic":             return .standardLibrary(.additiveArithmetic)
         case "Any":                            return .standardLibrary(.any)
+        case "AnyClass":                       return .standardLibrary(.anyClass)
         case "AnyCollection":                  return .standardLibrary(.anyCollection)
         case "AnyHashable":                    return .standardLibrary(.anyHashable)
         case "AnyIndex":                       return .standardLibrary(.anyIndex)

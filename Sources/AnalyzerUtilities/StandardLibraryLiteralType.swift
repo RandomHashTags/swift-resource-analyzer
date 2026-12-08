@@ -6,6 +6,7 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case any
 
     case anyBidirectionalCollection(LiteralType)
+    case anyClass
     case anyCollection
     case anyHashable
     case anyIndex

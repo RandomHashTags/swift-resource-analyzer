@@ -12,6 +12,7 @@ extension StandardLibraryLiteralType {
             return genericNamespace(key: "AsyncIteratorProtocol", elementType, failureType)
         case .anyBidirectionalCollection(let lt):
             return genericNamespace(key: "AnyBidirectionalCollection", lt)
+        case .anyClass:                       return "AnyClass"
         case .anyCollection:                  return "AnyCollection"
         case .anyHashable:                    return "AnyHashable"
         case .anyIndex:                       return "AnyIndex"
