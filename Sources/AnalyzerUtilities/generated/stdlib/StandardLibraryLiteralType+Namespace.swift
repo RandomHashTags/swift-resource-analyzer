@@ -1,6 +1,6 @@
 // DO NOT MANUALLY EDIT!
 //
-// GENERATED 2026-12-08 23:22:15 +0000
+// GENERATED 2026-12-08 23:44:46 +0000
 
 extension StandardLibraryLiteralType {
     package var namespace: String {
@@ -68,6 +68,7 @@ extension StandardLibraryLiteralType {
         case .cUnsignedLongLong: return "CUnsignedLongLong"
         case .cUnsignedShort: return "CUnsignedShort"
         case .cWideChar: return "CWideChar"
+        case .cancellationError: return "CancellationError"
         case .caseIterable: return "CaseIterable"
         case .character: return "Character"
         case .checkedContinuation(let t, let e): return genericNamespace(key: "CheckedContinuation", t, e)
@@ -92,6 +93,7 @@ extension StandardLibraryLiteralType {
         case .customStringConvertible: return "CustomStringConvertible"
         case .decodable: return "Decodable"
         case .decoder: return "Decoder"
+        case .decodingError: return "DecodingError"
         case .dictionary(let key, let value): return genericNamespace(key: "Dictionary", key, value)
         case .discardingTaskGroup: return "DiscardingTaskGroup"
         case .double: return "Double"
@@ -100,9 +102,13 @@ extension StandardLibraryLiteralType {
         case .emptyCollection(let element): return genericNamespace(key: "EmptyCollection", element)
         case .encodable: return "Encodable"
         case .encoder: return "Encoder"
+        case .encodingError: return "EncodingError"
+        case .enumeratedIterator(let t): return genericNamespace(key: "EnumeratedIterator", t)
+        case .enumeratedSequence(let base): return genericNamespace(key: "EnumeratedSequence", base)
         case .equatable: return "Equatable"
         case .error: return "Error"
         case .escapable: return "Escapable"
+        case .executor: return "Executor"
         case .executorJob: return "ExecutorJob"
         case .expressibleByArrayLiteral: return "ExpressibleByArrayLiteral"
         case .expressibleByBooleanLiteral: return "ExpressibleByBooleanLiteral"
@@ -169,11 +175,13 @@ extension StandardLibraryLiteralType {
         case .never: return "Never"
         case .numeric: return "Numeric"
         case .objectIdentifier: return "ObjectIdentifier"
+        case .opaquePointer: return "OpaquePointer"
         case .optional(let wrapped): return genericNamespace(key: "Optional", wrapped)
         case .outputRawSpan: return "OutputRawSpan"
         case .outputSpan(let element): return genericNamespace(key: "OutputSpan", element)
         case .partialAsyncTask: return "PartialAsyncTask"
         case .partialKeyPath(let root): return genericNamespace(key: "PartialKeyPath", root)
+        case .partialRangeUpTo(let bound): return genericNamespace(key: "PartialRangeUpTo", bound)
         case .playgroundQuickLook: return "PlaygroundQuickLook"
         case .randomAccessCollection(let element): return genericNamespace(key: "RandomAccessCollection", element)
         case .range(let bound): return genericNamespace(key: "Range", bound)
@@ -225,6 +233,7 @@ extension StandardLibraryLiteralType {
         case .suspendingClock: return "SuspendingClock"
         case .systemRandomNumberGenerator: return "SystemRandomNumberGenerator"
         case .task(let success, let failure): return genericNamespace(key: "Task", success, failure)
+        case .taskExecutor: return "TaskExecutor"
         case .taskGroup(let childTaskResult): return genericNamespace(key: "TaskGroup", childTaskResult)
         case .throwingDiscardingTaskGroup(let failure): return genericNamespace(key: "ThrowingDiscardingTaskGroup", failure)
         case .throwingTaskGroup(let childTaskResult, let failure): return genericNamespace(key: "ThrowingTaskGroup", childTaskResult, failure)
@@ -234,10 +243,35 @@ extension StandardLibraryLiteralType {
         case .uint32: return "UInt32"
         case .uint64: return "UInt64"
         case .uint8: return "UInt8"
+        case .utf8Span: return "UTF8Span"
+        case .unboundedRange: return "UnboundedRange"
+        case .unboundedRange_: return "UnboundedRange_"
+        case .unfoldFirstSequence(let t): return genericNamespace(key: "UnfoldFirstSequence", t)
+        case .unfoldSequence(let element, let state): return genericNamespace(key: "UnfoldSequence", element, state)
+        case .unicode: return "Unicode"
+        case .unicodeCodec: return "UnicodeCodec"
+        case .unicodeDecodingResult: return "UnicodeDecodingResult"
         case .unicodeScalarType: return "UnicodeScalarType"
         case .uniqueArray(let element): return genericNamespace(key: "UniqueArray", element)
         case .uniqueBox(let value): return genericNamespace(key: "UniqueBox", value)
+        case .unkeyedDecodingContainer: return "UnkeyedDecodingContainer"
+        case .unkeyedEncodingContainer: return "UnkeyedEncodingContainer"
+        case .unmanaged(let instance): return genericNamespace(key: "Unmanaged", instance)
         case .unownedJob: return "UnownedJob"
+        case .unownedSerialExecutor: return "UnownedSerialExecutor"
+        case .unownedTaskExecutor: return "UnownedTaskExecutor"
+        case .unsafeBufferPointer(let element): return genericNamespace(key: "UnsafeBufferPointer", element)
+        case .unsafeContinuation(let t, let e): return genericNamespace(key: "UnsafeContinuation", t, e)
+        case .unsafeCurrentTask: return "UnsafeCurrentTask"
+        case .unsafeMutableBufferPointer(let element): return genericNamespace(key: "UnsafeMutableBufferPointer", element)
+        case .unsafeMutablePointer(let pointee): return genericNamespace(key: "UnsafeMutablePointer", pointee)
+        case .unsafeMutableRawBufferPointer: return "UnsafeMutableRawBufferPointer"
+        case .unsafeMutableRawPointer: return "UnsafeMutableRawPointer"
+        case .unsafePointer(let pointee): return genericNamespace(key: "UnsafePointer", pointee)
+        case .unsafeRawBufferPointer: return "UnsafeRawBufferPointer"
+        case .unsafeRawPointer: return "UnsafeRawPointer"
+        case .unsafeThrowingContinuation(let t): return genericNamespace(key: "UnsafeThrowingContinuation", t)
+        case .unsignedInteger: return "UnsignedInteger"
         case .void: return "Void"
         case .writableKeyPath(let root, let value): return genericNamespace(key: "WritableKeyPath", root, value)
         case .zip2Sequence(let sequence1, let sequence2): return genericNamespace(key: "Zip2Sequence", sequence1, sequence2)

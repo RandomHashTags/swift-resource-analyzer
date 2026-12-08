@@ -1,6 +1,6 @@
 // DO NOT MANUALLY EDIT!
 //
-// GENERATED 2026-12-08 23:22:15 +0000
+// GENERATED 2026-12-08 23:44:46 +0000
 
 extension StandardLibraryLiteralType {
     package static func _parseWithGenerics(
@@ -33,6 +33,8 @@ extension StandardLibraryLiteralType {
                 "ContiguousArray",
                 "CountableRange",
                 "EmptyCollection",
+                "EnumeratedIterator",
+                "EnumeratedSequence",
                 "FlattenCollection",
                 "FlattenSequence",
                 "JoinedSequence",
@@ -53,6 +55,7 @@ extension StandardLibraryLiteralType {
                 "Optional",
                 "OutputSpan",
                 "PartialKeyPath",
+                "PartialRangeUpTo",
                 "RandomAccessCollection",
                 "Range",
                 "RangeExpression",
@@ -78,8 +81,15 @@ extension StandardLibraryLiteralType {
                 "Strideable",
                 "TaskGroup",
                 "ThrowingDiscardingTaskGroup",
+                "UnfoldFirstSequence",
                 "UniqueArray",
-                "UniqueBox"
+                "UniqueBox",
+                "Unmanaged",
+                "UnsafeBufferPointer",
+                "UnsafeMutableBufferPointer",
+                "UnsafeMutablePointer",
+                "UnsafePointer",
+                "UnsafeThrowingContinuation"
                 :
             let nestedType = parseLiteralType(
                 input: input[input.index(after: input.firstIndex(of: "<")!)..<input.index(before: input.endIndex)],
@@ -108,6 +118,8 @@ extension StandardLibraryLiteralType {
             case "ContiguousArray": return .contiguousArray(nestedType)
             case "CountableRange": return .countableRange(nestedType)
             case "EmptyCollection": return .emptyCollection(nestedType)
+            case "EnumeratedIterator": return .enumeratedIterator(nestedType)
+            case "EnumeratedSequence": return .enumeratedSequence(nestedType)
             case "FlattenCollection": return .flattenCollection(nestedType)
             case "FlattenSequence": return .flattenSequence(nestedType)
             case "JoinedSequence": return .joinedSequence(nestedType)
@@ -128,6 +140,7 @@ extension StandardLibraryLiteralType {
             case "Optional": return .optional(nestedType)
             case "OutputSpan": return .outputSpan(nestedType)
             case "PartialKeyPath": return .partialKeyPath(nestedType)
+            case "PartialRangeUpTo": return .partialRangeUpTo(nestedType)
             case "RandomAccessCollection": return .randomAccessCollection(nestedType)
             case "Range": return .range(nestedType)
             case "RangeExpression": return .rangeExpression(nestedType)
@@ -153,8 +166,15 @@ extension StandardLibraryLiteralType {
             case "Strideable": return .strideable(nestedType)
             case "TaskGroup": return .taskGroup(nestedType)
             case "ThrowingDiscardingTaskGroup": return .throwingDiscardingTaskGroup(nestedType)
+            case "UnfoldFirstSequence": return .unfoldFirstSequence(nestedType)
             case "UniqueArray": return .uniqueArray(nestedType)
             case "UniqueBox": return .uniqueBox(nestedType)
+            case "Unmanaged": return .unmanaged(nestedType)
+            case "UnsafeBufferPointer": return .unsafeBufferPointer(nestedType)
+            case "UnsafeMutableBufferPointer": return .unsafeMutableBufferPointer(nestedType)
+            case "UnsafeMutablePointer": return .unsafeMutablePointer(nestedType)
+            case "UnsafePointer": return .unsafePointer(nestedType)
+            case "UnsafeThrowingContinuation": return .unsafeThrowingContinuation(nestedType)
             default: fatalError("unsupported: \(degeneric)")
             }
         case "InlineArray":
@@ -181,6 +201,8 @@ extension StandardLibraryLiteralType {
             "Result",
             "Task",
             "ThrowingTaskGroup",
+            "UnfoldSequence",
+            "UnsafeContinuation",
             "WritableKeyPath",
             "Zip2Sequence"
                 :
@@ -209,6 +231,8 @@ extension StandardLibraryLiteralType {
             case "Result": return .result(success: generics[0], failure: generics[1])
             case "Task": return .task(success: generics[0], failure: generics[1])
             case "ThrowingTaskGroup": return .throwingTaskGroup(childTaskResult: generics[0], failure: generics[1])
+            case "UnfoldSequence": return .unfoldSequence(element: generics[0], state: generics[1])
+            case "UnsafeContinuation": return .unsafeContinuation(t: generics[0], e: generics[1])
             case "WritableKeyPath": return .writableKeyPath(root: generics[0], value: generics[1])
             case "Zip2Sequence": return .zip2Sequence(sequence1: generics[0], sequence2: generics[1])
             default: fatalError("unsupported: \(degeneric)")

@@ -1,6 +1,6 @@
 // DO NOT MANUALLY EDIT!
 //
-// GENERATED 2026-12-08 23:22:15 +0000
+// GENERATED 2026-12-08 23:44:46 +0000
 
 package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case actor
@@ -66,6 +66,7 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case cUnsignedLongLong
     case cUnsignedShort
     case cWideChar
+    case cancellationError
     case caseIterable
     case character
     case checkedContinuation(t: LiteralType, e: LiteralType)
@@ -90,6 +91,7 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case customStringConvertible
     case decodable
     case decoder
+    case decodingError
     case dictionary(key: LiteralType, value: LiteralType)
     case discardingTaskGroup
     case double
@@ -98,9 +100,13 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case emptyCollection(LiteralType)
     case encodable
     case encoder
+    case encodingError
+    case enumeratedIterator(LiteralType)
+    case enumeratedSequence(LiteralType)
     case equatable
     case error
     case escapable
+    case executor
     case executorJob
     case expressibleByArrayLiteral
     case expressibleByBooleanLiteral
@@ -167,11 +173,13 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case never
     case numeric
     case objectIdentifier
+    case opaquePointer
     case optional(LiteralType)
     case outputRawSpan
     case outputSpan(LiteralType)
     case partialAsyncTask
     case partialKeyPath(LiteralType)
+    case partialRangeUpTo(LiteralType)
     case playgroundQuickLook
     case randomAccessCollection(LiteralType)
     case range(LiteralType)
@@ -223,6 +231,7 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case suspendingClock
     case systemRandomNumberGenerator
     case task(success: LiteralType, failure: LiteralType)
+    case taskExecutor
     case taskGroup(LiteralType)
     case throwingDiscardingTaskGroup(LiteralType)
     case throwingTaskGroup(childTaskResult: LiteralType, failure: LiteralType)
@@ -232,10 +241,35 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case uint32
     case uint64
     case uint8
+    case utf8Span
+    case unboundedRange
+    case unboundedRange_
+    case unfoldFirstSequence(LiteralType)
+    case unfoldSequence(element: LiteralType, state: LiteralType)
+    case unicode
+    case unicodeCodec
+    case unicodeDecodingResult
     case unicodeScalarType
     case uniqueArray(LiteralType)
     case uniqueBox(LiteralType)
+    case unkeyedDecodingContainer
+    case unkeyedEncodingContainer
+    case unmanaged(LiteralType)
     case unownedJob
+    case unownedSerialExecutor
+    case unownedTaskExecutor
+    case unsafeBufferPointer(LiteralType)
+    case unsafeContinuation(t: LiteralType, e: LiteralType)
+    case unsafeCurrentTask
+    case unsafeMutableBufferPointer(LiteralType)
+    case unsafeMutablePointer(LiteralType)
+    case unsafeMutableRawBufferPointer
+    case unsafeMutableRawPointer
+    case unsafePointer(LiteralType)
+    case unsafeRawBufferPointer
+    case unsafeRawPointer
+    case unsafeThrowingContinuation(LiteralType)
+    case unsignedInteger
     case void
     case writableKeyPath(root: LiteralType, value: LiteralType)
     case zip2Sequence(sequence1: LiteralType, sequence2: LiteralType)

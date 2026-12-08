@@ -1,6 +1,4 @@
 
-import struct FoundationEssentials.Date
-
 extension String {
     func toCamelCase() -> String {
         var s = ""
@@ -39,6 +37,7 @@ struct StdlibLiteralType: Sendable {
         self.aliasForNamespace = aliasForNamespace
         camelCaseName = namespace.hasPrefix("SIMD") ? "simd\(namespace[namespace.index(namespace.startIndex, offsetBy: 4)...])"
             : namespace.hasPrefix("UInt") ? "uint\(namespace[namespace.index(namespace.startIndex, offsetBy: 4)...])"
+            : namespace == "UTF8Span" ? "utf8Span"
             : namespace.toCamelCase()
     }
 }
@@ -117,6 +116,7 @@ let standardLibraryTypes = [
 
     // MARK: C
     get("CaseIterable"),
+    get("CancellationError"),
     get("CBool"),
     get("CChar"),
     get("CChar8"),
@@ -162,6 +162,7 @@ let standardLibraryTypes = [
     // MARK: D
     get("Decodable"),
     get("Decoder"),
+    get("DecodingError"),
     get("Dictionary", generics: ["Key", "Value"]),
     get("DiscardingTaskGroup"),
     get("Double"),
@@ -172,9 +173,13 @@ let standardLibraryTypes = [
     get("EmptyCollection", generics: ["Element"]),
     get("Encodable"),
     get("Encoder"),
+    get("EncodingError"),
+    get("EnumeratedIterator", generics: ["T"]),
+    get("EnumeratedSequence", generics: ["Base"]),
     get("Equatable"),
     get("Error"),
     get("Escapable"),
+    get("Executor"),
     get("ExecutorJob"),
     get("ExpressibleByArrayLiteral"),
     get("ExpressibleByBooleanLiteral"),
@@ -261,6 +266,7 @@ let standardLibraryTypes = [
 
     // MARK: O
     get("ObjectIdentifier"),
+    get("OpaquePointer"),
     get("Optional", generics: ["Wrapped"]),
     get("OutputRawSpan"),
     get("OutputSpan", generics: ["Element"]),
@@ -268,6 +274,7 @@ let standardLibraryTypes = [
     // MARK: P
     get("PartialAsyncTask", aliasFor: "UnownedJob"),
     get("PartialKeyPath", generics: ["Root"]),
+    get("PartialRangeUpTo", generics: ["Bound"]),
     get("PlaygroundQuickLook"),
 
     // MARK: R
@@ -325,6 +332,7 @@ let standardLibraryTypes = [
 
     // MARK: T
     get("Task", generics: ["Success", "Failure"]),
+    get("TaskExecutor"),
     get("TaskGroup", generics: ["ChildTaskResult"]),
     get("ThrowingTaskGroup", generics: ["ChildTaskResult", "Failure"]),
     get("ThrowingDiscardingTaskGroup", generics: ["Failure"]),
@@ -336,10 +344,36 @@ let standardLibraryTypes = [
     get("UInt32"),
     get("UInt64"),
     get("UInt128"),
+    get("UnboundedRange"),
+    get("UnboundedRange_"),
+    get("UnfoldSequence", generics: ["Element", "State"]),
+    get("UnfoldFirstSequence", generics: ["T"]),
+    get("Unicode"),
+    get("UnicodeCodec"),
+    get("UnicodeDecodingResult"),
     get("UnicodeScalarType"),
     get("UniqueArray", generics: ["Element"]),
     get("UniqueBox", generics: ["Value"]),
+    get("UnkeyedDecodingContainer"),
+    get("UnkeyedEncodingContainer"),
+    get("Unmanaged", generics: ["Instance"]),
     get("UnownedJob"),
+    get("UnownedSerialExecutor"),
+    get("UnownedTaskExecutor"),
+    get("UnsafeBufferPointer", generics: ["Element"]),
+    get("UnsafeContinuation", generics: ["T", "E"]),
+    get("UnsafeCurrentTask"),
+    get("UnsafeMutableBufferPointer", generics: ["Element"]),
+    get("UnsafeMutablePointer", generics: ["Pointee"]),
+    get("UnsafeMutableRawBufferPointer"),
+    get("UnsafeMutableRawPointer"),
+    get("UnsafePointer", generics: ["Pointee"]),
+    get("UnsafeRawBufferPointer"),
+    get("UnsafeRawPointer"),
+    get("UnsafeThrowingContinuation", generics: ["T"]),
+    //get("UTF8", aliasFor: "Unicode.UTF8"), // TODO: fix
+    get("UnsignedInteger"),
+    get("UTF8Span"),
 
     // MARK: V
     get("Void"),
@@ -370,4 +404,3 @@ let standardLibraryTypesSortedByGenerics: (none: [StdlibLiteralType], one: [Stdl
         multiple
     )
 }()
-

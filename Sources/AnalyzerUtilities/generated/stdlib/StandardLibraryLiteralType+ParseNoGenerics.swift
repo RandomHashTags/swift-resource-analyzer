@@ -1,6 +1,6 @@
 // DO NOT MANUALLY EDIT!
 //
-// GENERATED 2026-12-08 23:22:15 +0000
+// GENERATED 2026-12-08 23:44:46 +0000
 
 extension StandardLibraryLiteralType {
     package static func _parseNoGenerics(_ input: some StringProtocol) -> StandardLibraryLiteralType? {
@@ -43,6 +43,7 @@ extension StandardLibraryLiteralType {
         case "CUnsignedLongLong": .cUnsignedLongLong
         case "CUnsignedShort": .cUnsignedShort
         case "CWideChar": .cWideChar
+        case "CancellationError": .cancellationError
         case "CaseIterable": .caseIterable
         case "Character": .character
         case "Codable": .codable
@@ -59,15 +60,18 @@ extension StandardLibraryLiteralType {
         case "CustomStringConvertible": .customStringConvertible
         case "Decodable": .decodable
         case "Decoder": .decoder
+        case "DecodingError": .decodingError
         case "DiscardingTaskGroup": .discardingTaskGroup
         case "Double": .double
         case "Duration": .duration
         case "DurationProtocol": .durationProtocol
         case "Encodable": .encodable
         case "Encoder": .encoder
+        case "EncodingError": .encodingError
         case "Equatable": .equatable
         case "Error": .error
         case "Escapable": .escapable
+        case "Executor": .executor
         case "ExecutorJob": .executorJob
         case "ExpressibleByArrayLiteral": .expressibleByArrayLiteral
         case "ExpressibleByBooleanLiteral": .expressibleByBooleanLiteral
@@ -113,6 +117,7 @@ extension StandardLibraryLiteralType {
         case "Never": .never
         case "Numeric": .numeric
         case "ObjectIdentifier": .objectIdentifier
+        case "OpaquePointer": .opaquePointer
         case "OutputRawSpan": .outputRawSpan
         case "PartialAsyncTask": .partialAsyncTask
         case "PlaygroundQuickLook": .playgroundQuickLook
@@ -140,14 +145,31 @@ extension StandardLibraryLiteralType {
         case "Substring": .substring
         case "SuspendingClock": .suspendingClock
         case "SystemRandomNumberGenerator": .systemRandomNumberGenerator
+        case "TaskExecutor": .taskExecutor
         case "UInt": .uint
         case "UInt128": .uint128
         case "UInt16": .uint16
         case "UInt32": .uint32
         case "UInt64": .uint64
         case "UInt8": .uint8
+        case "UTF8Span": .utf8Span
+        case "UnboundedRange": .unboundedRange
+        case "UnboundedRange_": .unboundedRange_
+        case "Unicode": .unicode
+        case "UnicodeCodec": .unicodeCodec
+        case "UnicodeDecodingResult": .unicodeDecodingResult
         case "UnicodeScalarType": .unicodeScalarType
+        case "UnkeyedDecodingContainer": .unkeyedDecodingContainer
+        case "UnkeyedEncodingContainer": .unkeyedEncodingContainer
         case "UnownedJob": .unownedJob
+        case "UnownedSerialExecutor": .unownedSerialExecutor
+        case "UnownedTaskExecutor": .unownedTaskExecutor
+        case "UnsafeCurrentTask": .unsafeCurrentTask
+        case "UnsafeMutableRawBufferPointer": .unsafeMutableRawBufferPointer
+        case "UnsafeMutableRawPointer": .unsafeMutableRawPointer
+        case "UnsafeRawBufferPointer": .unsafeRawBufferPointer
+        case "UnsafeRawPointer": .unsafeRawPointer
+        case "UnsignedInteger": .unsignedInteger
         case "Void": .void
         default: nil
         }

@@ -1,6 +1,6 @@
 // DO NOT MANUALLY EDIT!
 //
-// GENERATED 2026-12-08 23:22:15 +0000
+// GENERATED 2026-12-08 23:44:46 +0000
 
 extension StandardLibraryLiteralType {
     mutating func upgradeExternals(
@@ -30,6 +30,8 @@ extension StandardLibraryLiteralType {
             .contiguousArray(var one),
             .countableRange(var one),
             .emptyCollection(var one),
+            .enumeratedIterator(var one),
+            .enumeratedSequence(var one),
             .flattenCollection(var one),
             .flattenSequence(var one),
             .joinedSequence(var one),
@@ -50,6 +52,7 @@ extension StandardLibraryLiteralType {
             .optional(var one),
             .outputSpan(var one),
             .partialKeyPath(var one),
+            .partialRangeUpTo(var one),
             .randomAccessCollection(var one),
             .range(var one),
             .rangeExpression(var one),
@@ -75,8 +78,15 @@ extension StandardLibraryLiteralType {
             .strideable(var one),
             .taskGroup(var one),
             .throwingDiscardingTaskGroup(var one),
+            .unfoldFirstSequence(var one),
             .uniqueArray(var one),
-            .uniqueBox(var one)
+            .uniqueBox(var one),
+            .unmanaged(var one),
+            .unsafeBufferPointer(var one),
+            .unsafeMutableBufferPointer(var one),
+            .unsafeMutablePointer(var one),
+            .unsafePointer(var one),
+            .unsafeThrowingContinuation(var one)
             :
             one.upgradeExternals(selfType: selfType, generics: generics)
             let key = namespace.split(separator: "<")[0]
@@ -107,6 +117,8 @@ extension StandardLibraryLiteralType {
             .result(var one, var two),
             .task(var one, var two),
             .throwingTaskGroup(var one, var two),
+            .unfoldSequence(var one, var two),
+            .unsafeContinuation(var one, var two),
             .writableKeyPath(var one, var two),
             .zip2Sequence(var one, var two)
             :
