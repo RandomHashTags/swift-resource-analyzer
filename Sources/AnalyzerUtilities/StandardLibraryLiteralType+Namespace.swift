@@ -29,11 +29,13 @@ extension StandardLibraryLiteralType {
         case .borrowingIteratorProtocol(let elementType, let failureType):
             return genericNamespace(key: "BorrowingIteratorProtocol", elementType, failureType)
         case .caseIterable:                                return "CaseIterable"
+        case .codable:                                     return "Codable"
+        case .codingKey:                                   return "CodingKey"
         case .collection(let lt):
             return genericNamespace(key: "Collection", lt)
         case .comparable:                                  return "Comparable"
-        case .codable:                                     return "Codable"
-        case .codingKey:                                   return "CodingKey"
+        case .convertibleFromBytes:                        return "ConvertibleFromBytes"
+        case .convertibleToBytes:                          return "ConvertibleToBytes"
         case .copyable:                                    return "Copyable"
         case .customStringConvertible:                     return "CustomStringConvertible"
         case .decodable:                                   return "Decodable"

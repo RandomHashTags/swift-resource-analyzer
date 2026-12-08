@@ -26,6 +26,8 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case caseIterable
     case collection(LiteralType)
     case comparable
+    case convertibleFromBytes
+    case convertibleToBytes
     case codable
     case codingKey
     case copyable
