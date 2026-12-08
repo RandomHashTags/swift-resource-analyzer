@@ -1,5 +1,5 @@
 
-public enum LiteralType: Sendable, Hashable {
+package enum LiteralType: Sendable, Hashable {
     indirect case existential(Self)
     indirect case opaque(Self)
     indirect case parameterPack(Self)

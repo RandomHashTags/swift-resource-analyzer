@@ -1,5 +1,5 @@
 
-public indirect enum StandardLibraryLiteralType: Sendable, Hashable {
+package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case actor
     case additiveArithmetic
 
