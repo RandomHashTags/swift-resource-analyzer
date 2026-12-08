@@ -58,6 +58,7 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case keyedEncodingContainerProtocol
     case lazyCollectionProtocol
     case lazySequenceProtocol
+    case losslessStringConvertible
     case mirrorPath
     case mutableCollection(LiteralType)
     case numeric

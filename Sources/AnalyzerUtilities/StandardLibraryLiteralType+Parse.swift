@@ -103,6 +103,7 @@ extension StandardLibraryLiteralType {
         case "KeyedEncodingContainerProtocol":              return .standardLibrary(.keyedEncodingContainerProtocol)
         case "LazyCollectionProtocol":                      return .standardLibrary(.lazyCollectionProtocol)
         case "LazySequenceProtocol":                        return .standardLibrary(.lazySequenceProtocol)
+        case "LosslessStringConvertible":                   return .standardLibrary(.losslessStringConvertible)
         case "MirrorPath":                                  return .standardLibrary(.mirrorPath)
         case "Numeric":                                     return .standardLibrary(.numeric)
         case "OutputRawSpan":                               return .standardLibrary(.outputRawSpan)

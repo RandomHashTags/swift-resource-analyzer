@@ -64,6 +64,7 @@ extension StandardLibraryLiteralType {
         case .keyedEncodingContainerProtocol:              return "KeyedEncodingContainerProtocol"
         case .lazyCollectionProtocol:                      return "LazyCollectionProtocol"
         case .lazySequenceProtocol:                        return "LazySequenceProtocol"
+        case .losslessStringConvertible:                   return "LosslessStringConvertible"
         case .mirrorPath:                                  return "MirrorPath"
         case .mutableCollection(let lt):
             return genericNamespace(key: "MutableCollection", lt)
