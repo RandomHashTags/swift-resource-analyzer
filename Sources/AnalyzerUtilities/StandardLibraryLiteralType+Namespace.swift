@@ -2,78 +2,88 @@
 extension StandardLibraryLiteralType {
     package var namespace: String {
         switch self {
-        case .actor:                          return "Actor"
-        case .additiveArithmetic:             return "AdditiveArithmetic"
+        case .actor:                                       return "Actor"
+        case .additiveArithmetic:                          return "AdditiveArithmetic"
 
-        case .any:                            return "Any"
+        case .any:                                         return "Any"
         case .asyncSequence(let elementType, let failureType):
             return genericNamespace(key: "AsyncSequence", elementType, failureType)
         case .asyncIteratorProtocol(let elementType, let failureType):
             return genericNamespace(key: "AsyncIteratorProtocol", elementType, failureType)
         case .anyBidirectionalCollection(let lt):
             return genericNamespace(key: "AnyBidirectionalCollection", lt)
-        case .anyClass:                       return "AnyClass"
-        case .anyCollection:                  return "AnyCollection"
-        case .anyHashable:                    return "AnyHashable"
-        case .anyIndex:                       return "AnyIndex"
-        case .anyIterator:                    return "AnyIterator"
-        case .anyKeyPath:                     return "AnyKeyPath"
-        case .anyObject:                      return "AnyObject"
+        case .anyClass:                                    return "AnyClass"
+        case .anyCollection:                               return "AnyCollection"
+        case .anyHashable:                                 return "AnyHashable"
+        case .anyIndex:                                    return "AnyIndex"
+        case .anyIterator:                                 return "AnyIterator"
+        case .anyKeyPath:                                  return "AnyKeyPath"
+        case .anyObject:                                   return "AnyObject"
         case .anyRandomAccessCollection(let lt):
             return genericNamespace(key: "AnyRandomAccessCollection", lt)
-        case .anyRegexOutput:                 return "AnyRegexOutput"
-        case .anySequence:                    return "AnySequence"
-        case .binaryFloatingPoint:            return "BinaryFloatingPoint"
-        case .binaryInteger:                  return "BinaryInteger"
-        case .bitwiseCopyable:                return "BitwiseCopyable"
-        case .caseIterable:                   return "CaseIterable"
+        case .anyRegexOutput:                              return "AnyRegexOutput"
+        case .anySequence:                                 return "AnySequence"
+        case .binaryFloatingPoint:                         return "BinaryFloatingPoint"
+        case .binaryInteger:                               return "BinaryInteger"
+        case .bitwiseCopyable:                             return "BitwiseCopyable"
+        case .caseIterable:                                return "CaseIterable"
         case .collection(let lt):
             return genericNamespace(key: "Collection", lt)
-        case .comparable:                     return "Comparable"
-        case .codable:                        return "Codable"
-        case .codingKey:                      return "CodingKey"
-        case .copyable:                       return "Copyable"
-        case .customStringConvertible:        return "CustomStringConvertible"
-        case .decodable:                      return "Decodable"
-        case .decoder:                        return "Decoder"
-        case .durationProtocol:               return "DurationProtocol"
-        case .encodable:                      return "Encodable"
-        case .encoder:                        return "Encoder"
-        case .equatable:                      return "Equatable"
-        case .escapable:                      return "Escapable"
-        case .fixedWidthInteger:              return "FixedWidthInteger"
-        case .globalActor:                    return "GlobalActor"
-        case .hashable:                       return "Hashable"
-        case .iterable:                       return "Iterable"
-        case .iteratorProtocol:               return "IteratorProtocol"
-        case .keyedDecodingContainerProtocol: return "KeyedDecodingContainerProtocol"
-        case .keyedEncodingContainerProtocol: return "KeyedEncodingContainerProtocol"
-        case .lazyCollectionProtocol:         return "LazyCollectionProtocol"
-        case .lazySequenceProtocol:           return "LazySequenceProtocol"
-        case .mirrorPath:                     return "MirrorPath"
+        case .comparable:                                  return "Comparable"
+        case .codable:                                     return "Codable"
+        case .codingKey:                                   return "CodingKey"
+        case .copyable:                                    return "Copyable"
+        case .customStringConvertible:                     return "CustomStringConvertible"
+        case .decodable:                                   return "Decodable"
+        case .decoder:                                     return "Decoder"
+        case .durationProtocol:                            return "DurationProtocol"
+        case .encodable:                                   return "Encodable"
+        case .encoder:                                     return "Encoder"
+        case .equatable:                                   return "Equatable"
+        case .escapable:                                   return "Escapable"
+        case .expressibleByArrayLiteral:                   return "ExpressibleByArrayLiteral"
+        case .expressibleByBooleanLiteral:                 return "ExpressibleByBooleanLiteral"
+        case .expressibleByDictionaryLiteral:              return "ExpressibleByDictionaryLiteral"
+        case .expressibleByExtendedGraphemeClusterLiteral: return "ExpressibleByExtendedGraphemeClusterLiteral"
+        case .expressibleByFloatLiteral:                   return "ExpressibleByFloatLiteral"
+        case .expressibleByIntegerLiteral:                 return "ExpressibleByIntegerLiteral"
+        case .expressibleByNilLiteral:                     return "ExpressibleByNilLiteral"
+        case .expressibleByStringInterpolation:            return "ExpressibleByStringInterpolation"
+        case .expressibleByStringLiteral:                  return "ExpressibleByStringLiteral"
+        case .expressibleByUnicodeScalarLiteral:           return "ExpressibleByUnicodeScalarLiteral"
+        case .fixedWidthInteger:                           return "FixedWidthInteger"
+        case .globalActor:                                 return "GlobalActor"
+        case .hashable:                                    return "Hashable"
+        case .iterable:                                    return "Iterable"
+        case .iteratorProtocol:                            return "IteratorProtocol"
+        case .keyedDecodingContainerProtocol:              return "KeyedDecodingContainerProtocol"
+        case .keyedEncodingContainerProtocol:              return "KeyedEncodingContainerProtocol"
+        case .lazyCollectionProtocol:                      return "LazyCollectionProtocol"
+        case .lazySequenceProtocol:                        return "LazySequenceProtocol"
+        case .mirrorPath:                                  return "MirrorPath"
         case .mutableCollection(let lt):
             return genericNamespace(key: "MutableCollection", lt)
-        case .numeric:                        return "Numeric"
-        case .outputRawSpan:                  return "OutputRawSpan"
+        case .numeric:                                     return "Numeric"
+        case .outputRawSpan:                               return "OutputRawSpan"
         case .rangeExpression(let lt):
             return genericNamespace(key: "RangeExpression", lt)
         case .rangeReplaceableCollection(let lt):
             return genericNamespace(key: "RangeReplaceableCollection", lt)
         case .randomAccessCollection(let lt):
             return genericNamespace(key: "RandomAccessCollection", lt)
-        case .sendable:                       return "Sendable"
-        case .sendableMetatype:               return "SendableMetatype"
-        case .sequence:                       return "Sequence"
-        case .serialExecutor:                 return "SerialExecutor"
+        case .sendable:                                    return "Sendable"
+        case .sendableMetatype:                            return "SendableMetatype"
+        case .sequence:                                    return "Sequence"
+        case .serialExecutor:                              return "SerialExecutor"
         case .setAlgebra(let lt):
             return genericNamespace(key: "SetAlgebra", lt)
-        case .signedInteger:                  return "SignedInteger"
-        case .signedNumeric:                  return "SignedNumeric"
-        case .simd:                           return "SIMD"
-        case .simdScalar:                     return "SIMDScalar"
-        case .singleValueDecodingContainer:   return "SingleValueDecodingContainer"
-        case .singleValueEncodingContainer:   return "SingleValueEncodingContainer"
-        case .stringInterpolationProtocol:    return "StringInterpolationProtocol"
+        case .signedInteger:                               return "SignedInteger"
+        case .signedNumeric:                               return "SignedNumeric"
+        case .simd:                                        return "SIMD"
+        case .simdScalar:                                  return "SIMDScalar"
+        case .singleValueDecodingContainer:                return "SingleValueDecodingContainer"
+        case .singleValueEncodingContainer:                return "SingleValueEncodingContainer"
+        case .stringInterpolationProtocol:                 return "StringInterpolationProtocol"
 
         case .asyncStream(let lt):
             return genericNamespace(key: "AsyncStream", lt)

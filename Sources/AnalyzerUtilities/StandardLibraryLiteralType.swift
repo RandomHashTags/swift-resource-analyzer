@@ -36,6 +36,16 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case encoder
     case equatable
     case escapable
+    case expressibleByArrayLiteral
+    case expressibleByBooleanLiteral
+    case expressibleByDictionaryLiteral
+    case expressibleByExtendedGraphemeClusterLiteral
+    case expressibleByFloatLiteral
+    case expressibleByIntegerLiteral
+    case expressibleByNilLiteral
+    case expressibleByStringInterpolation
+    case expressibleByStringLiteral
+    case expressibleByUnicodeScalarLiteral
     case fixedWidthInteger
     case globalActor
     case hashable
