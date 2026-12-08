@@ -65,6 +65,7 @@ extension StandardLibraryLiteralType {
         case "AnyIterator":                    return .standardLibrary(.anyIterator)
         case "AnyKeyPath":                     return .standardLibrary(.anyKeyPath)
         case "AnyObject":                      return .standardLibrary(.anyObject)
+        case "AnyRegexOutput":                 return .standardLibrary(.anyRegexOutput)
         case "AnySequence":                    return .standardLibrary(.anySequence)
         case "BinaryInteger":                  return .standardLibrary(.binaryInteger)
         case "BitwiseCopyable":                return .standardLibrary(.bitwiseCopyable)

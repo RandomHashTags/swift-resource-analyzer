@@ -14,6 +14,7 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case anyKeyPath
     case anyObject
     case anyRandomAccessCollection(LiteralType)
+    case anyRegexOutput
     case anySequence
     case asyncSequence(elementType: LiteralType, failureType: LiteralType)
     case asyncIteratorProtocol(elementType: LiteralType, failureType: LiteralType)

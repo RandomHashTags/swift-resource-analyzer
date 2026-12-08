@@ -21,6 +21,7 @@ extension StandardLibraryLiteralType {
         case .anyObject:                      return "AnyObject"
         case .anyRandomAccessCollection(let lt):
             return genericNamespace(key: "AnyRandomAccessCollection", lt)
+        case .anyRegexOutput:                 return "AnyRegexOutput"
         case .anySequence:                    return "AnySequence"
         case .binaryFloatingPoint:            return "BinaryFloatingPoint"
         case .binaryInteger:                  return "BinaryInteger"
