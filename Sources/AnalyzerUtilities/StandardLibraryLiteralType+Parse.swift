@@ -203,6 +203,7 @@ extension StandardLibraryLiteralType {
                 "AsyncThrowingFilterSequence",
                 "AsyncThrowingPrefixWhileSequence",
                 "BidirectionalCollection",
+                "BorrowingIteratorAdapter",
                 "Collection",
                 "CollectionDifference",
                 "CollectionOfOne",
@@ -272,6 +273,7 @@ extension StandardLibraryLiteralType {
             case "AsyncThrowingFilterSequence":      return .standardLibrary(.asyncThrowingFilterSequence(nestedType))
             case "AsyncThrowingPrefixWhileSequence": return .standardLibrary(.asyncThrowingPrefixWhileSequence(nestedType))
             case "BidirectionalCollection":          return .standardLibrary(.bidirectionalCollection(nestedType))
+            case "BorrowingIteratorAdapter":         return .standardLibrary(.borrowingIteratorAdapter(nestedType))
             case "Collection":                       return .standardLibrary(.collection(nestedType))
             case "CollectionDifference":             return .standardLibrary(.collectionDifference(nestedType))
             case "CollectionOfOne":                  return .standardLibrary(.collectionOfOne(nestedType))

@@ -121,6 +121,8 @@ extension StandardLibraryLiteralType {
             return genericNamespace(key: "BidirectionalCollection", lt)
         case .bool:                           return "Bool"
         case .booleanLiteralType:             return "BooleanLiteralType"
+        case .borrowingIteratorAdapter(let lt):
+            return genericNamespace(key: "BorrowingIteratorAdapter", lt)
         case .byteOrder:                      return "ByteOrder"
         case .codingUserInfoKey:              return "CodingUserInfoKey"
         case .commandLine:                    return "CommandLine"

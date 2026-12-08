@@ -92,6 +92,7 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case asyncThrowingStream(elementType: LiteralType, failureType: LiteralType)
     case bool
     case booleanLiteralType
+    case borrowingIteratorAdapter(LiteralType)
     case byteOrder
     case codingUserInfoKey
     case collectionDifference(LiteralType)

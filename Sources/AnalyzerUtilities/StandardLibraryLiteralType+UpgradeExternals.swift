@@ -19,6 +19,7 @@ extension StandardLibraryLiteralType {
                 .asyncThrowingFilterSequence(var one),
                 .asyncThrowingPrefixWhileSequence(var one),
                 .bidirectionalCollection(var one),
+                .borrowingIteratorAdapter(var one),
                 .closedRange(var one),
                 .collection(var one),
                 .collectionDifference(var one),
