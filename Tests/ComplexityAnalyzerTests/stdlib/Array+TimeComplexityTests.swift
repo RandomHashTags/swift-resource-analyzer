@@ -19,7 +19,7 @@ extension ArrayTimeComplexityTests {
             upperBound: ComplexityBound.integerLiteral(1)
         )
         for shared in ArraySharedProperties.allCases {
-            let (actualLower, actualHigher) = lit._timeComplexity(name: shared.rawValue, args: "") ?? (nil, nil)
+            let (actualLower, actualHigher) = lit._timeComplexity(symbolId: shared.rawValue, args: "") ?? (nil, nil)
             #expect(expectedLower == actualLower)
             #expect(expectedHigher == actualHigher)
         }

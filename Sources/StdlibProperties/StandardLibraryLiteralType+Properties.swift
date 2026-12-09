@@ -3,16 +3,16 @@ import AnalyzerUtilities
 
 // MARK: properties
 extension StandardLibraryLiteralType {
-    package func properties(forFunction: String) -> [any StdlibPropertiesProtocol?] {
+    package func properties(symbolId: String) -> [(any StdlibPropertiesProtocol)?] {
         switch self {
         case .array,
                 .arraySlice,
                 .contiguousArray,
                 .inlineArray,
                 .uniqueArray:
-            return [ArraySharedProperties(rawValue: forFunction)]
+            return [ArraySharedProperties(rawValue: symbolId)]
         case .bool:
-            return [BoolProperties(rawValue: forFunction)]
+            return [BoolProperties(rawValue: symbolId)]
         case .int,
                 .int8,
                 .int16,
@@ -25,7 +25,9 @@ extension StandardLibraryLiteralType {
                 .uint32,
                 .uint64,
                 .uint128:
-            return [IntSharedProperties(rawValue: forFunction)]
+            return [IntSharedProperties(rawValue: symbolId)]
+        case .string:
+            return [StringProperties(rawValue: symbolId)]
         default:
             return []
         }
@@ -41,7 +43,7 @@ extension StandardLibraryLiteralType {
         default:
             break
         }
-        let propertiesArray = properties(forFunction: forFunction)
+        let propertiesArray = properties(symbolId: forFunction)
         for p in propertiesArray {
             if let v = p?.returnType(passedType: self) {
                 return v

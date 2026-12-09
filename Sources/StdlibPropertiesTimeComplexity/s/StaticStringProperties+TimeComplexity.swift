@@ -7,15 +7,12 @@ extension StaticStringProperties: StdlibPropertiesProtocolTimeComplexity {
         args: String
     ) -> (lowerBound: ComplexityBound, upperBound: ComplexityBound)? {
         switch self {
-        case .initializer1:
-            switch args {
-            case "(extendedGraphemeClusterLiteral:)",
-                    "(stringLiteral:)",
-                    "(unicodeScalarLiteral:)":
-                return oneTimeComplexity()
-            default:
-                return nil
-            }
+        case .initializer1,
+                .initializer2,
+                .initializer3,
+                .initializer4,
+                .initializer5:
+            return oneTimeComplexity()
         default:
             return nil
         }

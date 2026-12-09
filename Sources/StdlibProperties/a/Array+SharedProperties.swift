@@ -14,13 +14,6 @@ package enum ArraySharedProperties: String, StdlibPropertiesProtocol {
 
 // MARK: isFunction
 extension ArraySharedProperties {
-    package func isFunction() -> Bool {
-        switch self {
-        default:
-            return false
-        }
-    }
-
     package func isInitializer() -> Bool {
         switch self {
         default:

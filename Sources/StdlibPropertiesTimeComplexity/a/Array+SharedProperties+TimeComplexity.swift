@@ -15,10 +15,7 @@ extension ArraySharedProperties: StdlibPropertiesProtocolTimeComplexity {
                 .span,
                 .startIndex,
                 .underestimatedCount:
-            switch args {
-                case "": return oneTimeComplexity()
-                default: return nil
-            }
+            return oneTimeComplexity()
         }
     }
 }

@@ -2,58 +2,54 @@
 import AnalyzerUtilities
 
 package enum IntSharedProperties: String, StdlibPropertiesProtocol {
-    case addingReportingOverflow
-    case advanced
+    case addingReportingOverflow     = "addingReportingOverflow(_:)"
+    case advanced                    = "advanced(by:)"
     case bigEndian
     case bitWidth
     case byteSwapped
     case description
-    case distance
-    case dividedReportingOverflow
+    case distance                    = "distance(to:)"
+    case dividedReportingOverflow    = "dividedReportingOverflow(_:)"
     case hashValue
-    case isMultiple
+    case isMultiple                  = "isMultiple(of:)"
     case isSigned
     case leadingZeroBitCount
     case littleEndian
     case max
     case min
-    case multipliedReportingOverflow
+    case multipliedReportingOverflow  = "multipliedReportingOverflow(_:)"
     case nonzeroBitCount
-    case quotientAndRemainder
-    case remainderReportingOverflow
-    case signum
-    case subtractingReportingOverflow
+    case quotientAndRemainder         = "quotientAndRemainder(dividingBy:)"
+    case remainderReportingOverflow   = "remainderReportingOverflow(_:)"
+    case signum                       = "signum()"
+    case subtractingReportingOverflow = "subtractingReportingOverflow(_:)"
     case trailingZeroBitCount
     case zero
 
-    case initializer1 = ""
-    case initializer2 = "init"
+    case initializer1 = "()"
+    case initializer2 = "(_:)"
+    case initializer3 = "(bigEndian:)"
+    case initializer4 = "(bitPattern:)"
+    case initializer5 = "(clamping:)"
+    case initializer6 = "(exactly:)"
+    case initializer7 = "(integerLiteral:)"
+    case initializer8 = "(littleEndian:)"
+    case initializer9 = "(truncatingIfNeeded:)"
 }
 
 // MARK: isFunction
 extension IntSharedProperties {
-    package func isFunction() -> Bool {
-        switch self {
-        case .addingReportingOverflow,
-                .advanced,
-                .distance,
-                .dividedReportingOverflow,
-                .isMultiple,
-                .multipliedReportingOverflow,
-                .quotientAndRemainder,
-                .remainderReportingOverflow,
-                .signum,
-                .subtractingReportingOverflow:
-            return true
-        default:
-            return false
-        }
-    }
-
     package func isInitializer() -> Bool {
         switch self {
         case .initializer1,
-                .initializer2:
+                .initializer2,
+                .initializer3,
+                .initializer4,
+                .initializer5,
+                .initializer6,
+                .initializer7,
+                .initializer8,
+                .initializer9:
             return true
         default:
             return false
@@ -126,9 +122,7 @@ extension IntSharedProperties {
                 .max,
                 .min,
                 .signum,
-                .zero,
-                .initializer1,
-                .initializer2:
+                .zero:
             return .standardLibrary(passedType)
         case .bitWidth,
                 .distance,
@@ -139,6 +133,16 @@ extension IntSharedProperties {
             return .standardLibrary(.int)
         case .description:
             return .standardLibrary(.string)
+        case .initializer1,
+                .initializer2,
+                .initializer3,
+                .initializer4,
+                .initializer5,
+                .initializer6,
+                .initializer7,
+                .initializer8,
+                .initializer9:
+            return .standardLibrary(.void)
         case .isMultiple,
                 .isSigned:
             return .standardLibrary(.bool)

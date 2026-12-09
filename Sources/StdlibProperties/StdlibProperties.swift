@@ -1,7 +1,7 @@
 
 import AnalyzerUtilities
 
-package protocol StdlibPropertiesProtocol: Sendable, CaseIterable {
+package protocol StdlibPropertiesProtocol: Sendable, CaseIterable, RawRepresentable where RawValue == String {
     func isFunction() -> Bool
     func isInitializer() -> Bool
     func isComputedProperty() -> Bool
@@ -14,6 +14,9 @@ package protocol StdlibPropertiesProtocol: Sendable, CaseIterable {
 }
 
 extension StdlibPropertiesProtocol {
+    package func isFunction() -> Bool {
+        return rawValue.firstIndex(of: "(") == nil
+    }
     package func isComputedProperty() -> Bool {
         return !(isInitializer() || isFunction())
     }

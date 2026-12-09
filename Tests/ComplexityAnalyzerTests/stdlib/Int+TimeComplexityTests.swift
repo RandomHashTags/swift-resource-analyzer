@@ -18,39 +18,39 @@ extension IntTimeComplexityTests {
             lowerBound: ComplexityBound.integerLiteral(1),
             upperBound: ComplexityBound.integerLiteral(1)
         )
-        var (actualLower, actualHigher) = lit._timeComplexity(name: "", args: "(_:)") ?? (nil, nil)
+        var (actualLower, actualHigher) = lit._timeComplexity(symbolId: "(_:)", args: "(_:)") ?? (nil, nil)
         #expect(expectedLower == actualLower)
         #expect(expectedHigher == actualHigher)
 
-        (actualLower, actualHigher) = lit._timeComplexity(name: "init", args: "(_:)") ?? (nil, nil)
+        (actualLower, actualHigher) = lit._timeComplexity(symbolId: "(_:)", args: "(_:)") ?? (nil, nil)
         #expect(expectedLower == actualLower)
         #expect(expectedHigher == actualHigher)
 
-        (actualLower, actualHigher) = lit._timeComplexity(name: "", args: "(bigEndian:)") ?? (nil, nil)
+        (actualLower, actualHigher) = lit._timeComplexity(symbolId: "(bigEndian:)", args: "") ?? (nil, nil)
         #expect(expectedLower == actualLower)
         #expect(expectedHigher == actualHigher)
 
-        (actualLower, actualHigher) = lit._timeComplexity(name: "", args: "(bitPattern:)") ?? (nil, nil)
+        (actualLower, actualHigher) = lit._timeComplexity(symbolId: "(bitPattern:)", args: "") ?? (nil, nil)
         #expect(expectedLower == actualLower)
         #expect(expectedHigher == actualHigher)
 
-        (actualLower, actualHigher) = lit._timeComplexity(name: "init", args: "(clamping:)") ?? (nil, nil)
+        (actualLower, actualHigher) = lit._timeComplexity(symbolId: "(clamping:)", args: "") ?? (nil, nil)
         #expect(expectedLower == actualLower)
         #expect(expectedHigher == actualHigher)
 
-        (actualLower, actualHigher) = lit._timeComplexity(name: "", args: "(exactly:)") ?? (nil, nil)
+        (actualLower, actualHigher) = lit._timeComplexity(symbolId: "(exactly:)", args: "") ?? (nil, nil)
         #expect(expectedLower == actualLower)
         #expect(expectedHigher == actualHigher)
 
-        (actualLower, actualHigher) = lit._timeComplexity(name: "", args: "(integerLiteral:)") ?? (nil, nil)
+        (actualLower, actualHigher) = lit._timeComplexity(symbolId: "(integerLiteral:)", args: "") ?? (nil, nil)
         #expect(expectedLower == actualLower)
         #expect(expectedHigher == actualHigher)
 
-        (actualLower, actualHigher) = lit._timeComplexity(name: "init", args: "(littleEndian:)") ?? (nil, nil)
+        (actualLower, actualHigher) = lit._timeComplexity(symbolId: "(littleEndian:)", args: "") ?? (nil, nil)
         #expect(expectedLower == actualLower)
         #expect(expectedHigher == actualHigher)
 
-        (actualLower, actualHigher) = lit._timeComplexity(name: "", args: "(truncatingIfNeeded:)") ?? (nil, nil)
+        (actualLower, actualHigher) = lit._timeComplexity(symbolId: "(truncatingIfNeeded:)", args: "") ?? (nil, nil)
         #expect(expectedLower == actualLower)
         #expect(expectedHigher == actualHigher)
     }
@@ -64,19 +64,19 @@ extension IntTimeComplexityTests {
             lowerBound: ComplexityBound.integerLiteral(1),
             upperBound: ComplexityBound.integerLiteral(1)
         )
-        var (actualLower, actualHigher) = lit._timeComplexity(name: "bitWidth", args: "") ?? (nil, nil)
+        var (actualLower, actualHigher) = lit._timeComplexity(symbolId: "bitWidth", args: "") ?? (nil, nil)
         #expect(expectedLower == actualLower)
         #expect(expectedHigher == actualHigher)
 
-        (actualLower, actualHigher) = lit._timeComplexity(name: "max", args: "") ?? (nil, nil)
+        (actualLower, actualHigher) = lit._timeComplexity(symbolId: "max", args: "") ?? (nil, nil)
         #expect(expectedLower == actualLower)
         #expect(expectedHigher == actualHigher)
 
-        (actualLower, actualHigher) = lit._timeComplexity(name: "min", args: "") ?? (nil, nil)
+        (actualLower, actualHigher) = lit._timeComplexity(symbolId: "min", args: "") ?? (nil, nil)
         #expect(expectedLower == actualLower)
         #expect(expectedHigher == actualHigher)
 
-        (actualLower, actualHigher) = lit._timeComplexity(name: "zero", args: "") ?? (nil, nil)
+        (actualLower, actualHigher) = lit._timeComplexity(symbolId: "zero", args: "") ?? (nil, nil)
         #expect(expectedLower == actualLower)
         #expect(expectedHigher == actualHigher)
     }
@@ -90,11 +90,11 @@ extension IntTimeComplexityTests {
             lowerBound: ComplexityBound.integerLiteral(1),
             upperBound: ComplexityBound.integerLiteral(1)
         )
-        var (actualLower, actualHigher) = lit._timeComplexity(name: "addingReportingOverflow", args: "(_:)") ?? (nil, nil)
+        var (actualLower, actualHigher) = lit._timeComplexity(symbolId: "addingReportingOverflow(_:)", args: "(_:)") ?? (nil, nil)
         #expect(expectedLower == actualLower)
         #expect(expectedHigher == actualHigher)
 
-        (actualLower, actualHigher) = lit._timeComplexity(name: "subtractingReportingOverflow", args: "(_:)") ?? (nil, nil)
+        (actualLower, actualHigher) = lit._timeComplexity(symbolId: "subtractingReportingOverflow(_:)", args: "(_:)") ?? (nil, nil)
         #expect(expectedLower == actualLower)
         #expect(expectedHigher == actualHigher)
     }
