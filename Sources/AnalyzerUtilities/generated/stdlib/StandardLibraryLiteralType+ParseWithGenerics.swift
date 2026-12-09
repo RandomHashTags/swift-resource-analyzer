@@ -1,6 +1,6 @@
 // DO NOT MANUALLY EDIT!
 //
-// GENERATED 2026-12-08 23:44:46 +0000
+// GENERATED 2026-12-09 00:33:46 +0000
 
 extension StandardLibraryLiteralType {
     package static func _parseWithGenerics(
@@ -26,12 +26,19 @@ extension StandardLibraryLiteralType {
                 "AsyncThrowingPrefixWhileSequence",
                 "BidirectionalCollection",
                 "BorrowingIteratorAdapter",
+                "Clock",
                 "ClosedRange",
                 "Collection",
                 "CollectionDifference",
                 "CollectionOfOne",
                 "ContiguousArray",
+                "CountableClosedRange",
+                "CountablePartialRangeFrom",
                 "CountableRange",
+                "DefaultIndices",
+                "DiscontiguousSlice",
+                "DropFirstSequence",
+                "DropWhileSequence",
                 "EmptyCollection",
                 "EnumeratedIterator",
                 "EnumeratedSequence",
@@ -111,12 +118,19 @@ extension StandardLibraryLiteralType {
             case "AsyncThrowingPrefixWhileSequence": return .asyncThrowingPrefixWhileSequence(nestedType)
             case "BidirectionalCollection": return .bidirectionalCollection(nestedType)
             case "BorrowingIteratorAdapter": return .borrowingIteratorAdapter(nestedType)
+            case "Clock": return .clock(nestedType)
             case "ClosedRange": return .closedRange(nestedType)
             case "Collection": return .collection(nestedType)
             case "CollectionDifference": return .collectionDifference(nestedType)
             case "CollectionOfOne": return .collectionOfOne(nestedType)
             case "ContiguousArray": return .contiguousArray(nestedType)
+            case "CountableClosedRange": return .countableClosedRange(nestedType)
+            case "CountablePartialRangeFrom": return .countablePartialRangeFrom(nestedType)
             case "CountableRange": return .countableRange(nestedType)
+            case "DefaultIndices": return .defaultIndices(nestedType)
+            case "DiscontiguousSlice": return .discontiguousSlice(nestedType)
+            case "DropFirstSequence": return .dropFirstSequence(nestedType)
+            case "DropWhileSequence": return .dropWhileSequence(nestedType)
             case "EmptyCollection": return .emptyCollection(nestedType)
             case "EnumeratedIterator": return .enumeratedIterator(nestedType)
             case "EnumeratedSequence": return .enumeratedSequence(nestedType)
@@ -194,6 +208,9 @@ extension StandardLibraryLiteralType {
             "CheckedContinuation",
             "Continuation",
             "Dictionary",
+            "DictionaryIndex",
+            "DictionaryIterator",
+            "DictionaryLiteral",
             "KeyPath",
             "KeyValuePairs",
             "ManagedBuffer",
@@ -224,6 +241,9 @@ extension StandardLibraryLiteralType {
             case "CheckedContinuation": return .checkedContinuation(t: generics[0], e: generics[1])
             case "Continuation": return .continuation(success: generics[0], failure: generics[1])
             case "Dictionary": return .dictionary(key: generics[0], value: generics[1])
+            case "DictionaryIndex": return .dictionaryIndex(key: generics[0], value: generics[1])
+            case "DictionaryIterator": return .dictionaryIterator(key: generics[0], value: generics[1])
+            case "DictionaryLiteral": return .dictionaryLiteral(key: generics[0], value: generics[1])
             case "KeyPath": return .keyPath(root: generics[0], value: generics[1])
             case "KeyValuePairs": return .keyValuePairs(key: generics[0], value: generics[1])
             case "ManagedBuffer": return .managedBuffer(header: generics[0], element: generics[1])

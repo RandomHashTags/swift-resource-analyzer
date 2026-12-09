@@ -1,6 +1,6 @@
 // DO NOT MANUALLY EDIT!
 //
-// GENERATED 2026-12-08 23:44:46 +0000
+// GENERATED 2026-12-09 00:33:46 +0000
 
 extension StandardLibraryLiteralType {
     package static func _parseNoGenerics(_ input: some StringProtocol) -> StandardLibraryLiteralType? {
@@ -42,12 +42,15 @@ extension StandardLibraryLiteralType {
         case "CUnsignedLong": .cUnsignedLong
         case "CUnsignedLongLong": .cUnsignedLongLong
         case "CUnsignedShort": .cUnsignedShort
+        case "CVaListPointer": .cVaListPointer
+        case "CVarArg": .cVarArg
         case "CWideChar": .cWideChar
         case "CancellationError": .cancellationError
         case "CaseIterable": .caseIterable
         case "Character": .character
         case "Codable": .codable
         case "CodingKey": .codingKey
+        case "CodingKeyRepresentable": .codingKeyRepresentable
         case "CodingUserInfoKey": .codingUserInfoKey
         case "CommandLine": .commandLine
         case "Comparable": .comparable
@@ -55,12 +58,16 @@ extension StandardLibraryLiteralType {
         case "ConvertibleFromBytes": .convertibleFromBytes
         case "ConvertibleToBytes": .convertibleToBytes
         case "Copyable": .copyable
+        case "CustomConsumingRegexComponent": .customConsumingRegexComponent
         case "CustomDebugStringConvertible": .customDebugStringConvertible
+        case "CustomLeafReflectable": .customLeafReflectable
         case "CustomPlaygroundDisplayConvertible": .customPlaygroundDisplayConvertible
+        case "CustomReflectable": .customReflectable
         case "CustomStringConvertible": .customStringConvertible
         case "Decodable": .decodable
         case "Decoder": .decoder
         case "DecodingError": .decodingError
+        case "DefaultStringInterpolation": .defaultStringInterpolation
         case "DiscardingTaskGroup": .discardingTaskGroup
         case "Double": .double
         case "Duration": .duration
@@ -91,6 +98,11 @@ extension StandardLibraryLiteralType {
         case "Float64": .float64
         case "Float80": .float80
         case "FloatLiteralType": .floatLiteralType
+        case "FloatingPoint": .floatingPoint
+        case "FloatingPointClassification": .floatingPointClassification
+        case "FloatingPointRoundingRule": .floatingPointRoundingRule
+        case "FloatingPointSign": .floatingPointSign
+        case "FullyInhabited": .fullyInhabited
         case "GlobalActor": .globalActor
         case "Hashable": .hashable
         case "Hasher": .hasher
@@ -171,6 +183,7 @@ extension StandardLibraryLiteralType {
         case "UnsafeRawPointer": .unsafeRawPointer
         case "UnsignedInteger": .unsignedInteger
         case "Void": .void
+        case "_SwiftContext": ._SwiftContext
         default: nil
         }
     }

@@ -1,6 +1,6 @@
 // DO NOT MANUALLY EDIT!
 //
-// GENERATED 2026-12-08 23:44:46 +0000
+// GENERATED 2026-12-09 00:33:46 +0000
 
 package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case actor
@@ -65,14 +65,18 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case cUnsignedLong
     case cUnsignedLongLong
     case cUnsignedShort
+    case cVaListPointer
+    case cVarArg
     case cWideChar
     case cancellationError
     case caseIterable
     case character
     case checkedContinuation(t: LiteralType, e: LiteralType)
+    case clock(LiteralType)
     case closedRange(LiteralType)
     case codable
     case codingKey
+    case codingKeyRepresentable
     case codingUserInfoKey
     case collection(LiteralType)
     case collectionDifference(LiteralType)
@@ -85,16 +89,29 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case convertibleFromBytes
     case convertibleToBytes
     case copyable
+    case countableClosedRange(LiteralType)
+    case countablePartialRangeFrom(LiteralType)
     case countableRange(LiteralType)
+    case customConsumingRegexComponent
     case customDebugStringConvertible
+    case customLeafReflectable
     case customPlaygroundDisplayConvertible
+    case customReflectable
     case customStringConvertible
     case decodable
     case decoder
     case decodingError
+    case defaultIndices(LiteralType)
+    case defaultStringInterpolation
     case dictionary(key: LiteralType, value: LiteralType)
+    case dictionaryIndex(key: LiteralType, value: LiteralType)
+    case dictionaryIterator(key: LiteralType, value: LiteralType)
+    case dictionaryLiteral(key: LiteralType, value: LiteralType)
     case discardingTaskGroup
+    case discontiguousSlice(LiteralType)
     case double
+    case dropFirstSequence(LiteralType)
+    case dropWhileSequence(LiteralType)
     case duration
     case durationProtocol
     case emptyCollection(LiteralType)
@@ -128,6 +145,11 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case float64
     case float80
     case floatLiteralType
+    case floatingPoint
+    case floatingPointClassification
+    case floatingPointRoundingRule
+    case floatingPointSign
+    case fullyInhabited
     case globalActor
     case hashable
     case hasher
@@ -273,4 +295,5 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case void
     case writableKeyPath(root: LiteralType, value: LiteralType)
     case zip2Sequence(sequence1: LiteralType, sequence2: LiteralType)
+    case _SwiftContext
 }

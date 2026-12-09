@@ -1,6 +1,6 @@
 // DO NOT MANUALLY EDIT!
 //
-// GENERATED 2026-12-08 23:44:46 +0000
+// GENERATED 2026-12-09 00:33:46 +0000
 
 extension StandardLibraryLiteralType {
     mutating func upgradeExternals(
@@ -23,12 +23,19 @@ extension StandardLibraryLiteralType {
             .asyncThrowingPrefixWhileSequence(var one),
             .bidirectionalCollection(var one),
             .borrowingIteratorAdapter(var one),
+            .clock(var one),
             .closedRange(var one),
             .collection(var one),
             .collectionDifference(var one),
             .collectionOfOne(var one),
             .contiguousArray(var one),
+            .countableClosedRange(var one),
+            .countablePartialRangeFrom(var one),
             .countableRange(var one),
+            .defaultIndices(var one),
+            .discontiguousSlice(var one),
+            .dropFirstSequence(var one),
+            .dropWhileSequence(var one),
             .emptyCollection(var one),
             .enumeratedIterator(var one),
             .enumeratedSequence(var one),
@@ -110,6 +117,9 @@ extension StandardLibraryLiteralType {
             .checkedContinuation(var one, var two),
             .continuation(var one, var two),
             .dictionary(var one, var two),
+            .dictionaryIndex(var one, var two),
+            .dictionaryIterator(var one, var two),
+            .dictionaryLiteral(var one, var two),
             .keyPath(var one, var two),
             .keyValuePairs(var one, var two),
             .managedBuffer(var one, var two),

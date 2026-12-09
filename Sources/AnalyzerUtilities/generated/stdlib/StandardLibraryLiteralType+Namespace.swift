@@ -1,6 +1,6 @@
 // DO NOT MANUALLY EDIT!
 //
-// GENERATED 2026-12-08 23:44:46 +0000
+// GENERATED 2026-12-09 00:33:46 +0000
 
 extension StandardLibraryLiteralType {
     package var namespace: String {
@@ -67,14 +67,18 @@ extension StandardLibraryLiteralType {
         case .cUnsignedLong: return "CUnsignedLong"
         case .cUnsignedLongLong: return "CUnsignedLongLong"
         case .cUnsignedShort: return "CUnsignedShort"
+        case .cVaListPointer: return "CVaListPointer"
+        case .cVarArg: return "CVarArg"
         case .cWideChar: return "CWideChar"
         case .cancellationError: return "CancellationError"
         case .caseIterable: return "CaseIterable"
         case .character: return "Character"
         case .checkedContinuation(let t, let e): return genericNamespace(key: "CheckedContinuation", t, e)
+        case .clock(let duration): return genericNamespace(key: "Clock", duration)
         case .closedRange(let bound): return genericNamespace(key: "ClosedRange", bound)
         case .codable: return "Codable"
         case .codingKey: return "CodingKey"
+        case .codingKeyRepresentable: return "CodingKeyRepresentable"
         case .codingUserInfoKey: return "CodingUserInfoKey"
         case .collection(let element): return genericNamespace(key: "Collection", element)
         case .collectionDifference(let changeElement): return genericNamespace(key: "CollectionDifference", changeElement)
@@ -87,16 +91,29 @@ extension StandardLibraryLiteralType {
         case .convertibleFromBytes: return "ConvertibleFromBytes"
         case .convertibleToBytes: return "ConvertibleToBytes"
         case .copyable: return "Copyable"
+        case .countableClosedRange(let bound): return genericNamespace(key: "CountableClosedRange", bound)
+        case .countablePartialRangeFrom(let bound): return genericNamespace(key: "CountablePartialRangeFrom", bound)
         case .countableRange(let bound): return genericNamespace(key: "CountableRange", bound)
+        case .customConsumingRegexComponent: return "CustomConsumingRegexComponent"
         case .customDebugStringConvertible: return "CustomDebugStringConvertible"
+        case .customLeafReflectable: return "CustomLeafReflectable"
         case .customPlaygroundDisplayConvertible: return "CustomPlaygroundDisplayConvertible"
+        case .customReflectable: return "CustomReflectable"
         case .customStringConvertible: return "CustomStringConvertible"
         case .decodable: return "Decodable"
         case .decoder: return "Decoder"
         case .decodingError: return "DecodingError"
+        case .defaultIndices(let elements): return genericNamespace(key: "DefaultIndices", elements)
+        case .defaultStringInterpolation: return "DefaultStringInterpolation"
         case .dictionary(let key, let value): return genericNamespace(key: "Dictionary", key, value)
+        case .dictionaryIndex(let key, let value): return genericNamespace(key: "DictionaryIndex", key, value)
+        case .dictionaryIterator(let key, let value): return genericNamespace(key: "DictionaryIterator", key, value)
+        case .dictionaryLiteral(let key, let value): return genericNamespace(key: "DictionaryLiteral", key, value)
         case .discardingTaskGroup: return "DiscardingTaskGroup"
+        case .discontiguousSlice(let base): return genericNamespace(key: "DiscontiguousSlice", base)
         case .double: return "Double"
+        case .dropFirstSequence(let base): return genericNamespace(key: "DropFirstSequence", base)
+        case .dropWhileSequence(let base): return genericNamespace(key: "DropWhileSequence", base)
         case .duration: return "Duration"
         case .durationProtocol: return "DurationProtocol"
         case .emptyCollection(let element): return genericNamespace(key: "EmptyCollection", element)
@@ -130,6 +147,11 @@ extension StandardLibraryLiteralType {
         case .float64: return "Float64"
         case .float80: return "Float80"
         case .floatLiteralType: return "FloatLiteralType"
+        case .floatingPoint: return "FloatingPoint"
+        case .floatingPointClassification: return "FloatingPointClassification"
+        case .floatingPointRoundingRule: return "FloatingPointRoundingRule"
+        case .floatingPointSign: return "FloatingPointSign"
+        case .fullyInhabited: return "FullyInhabited"
         case .globalActor: return "GlobalActor"
         case .hashable: return "Hashable"
         case .hasher: return "Hasher"
@@ -275,6 +297,7 @@ extension StandardLibraryLiteralType {
         case .void: return "Void"
         case .writableKeyPath(let root, let value): return genericNamespace(key: "WritableKeyPath", root, value)
         case .zip2Sequence(let sequence1, let sequence2): return genericNamespace(key: "Zip2Sequence", sequence1, sequence2)
+        case ._SwiftContext: return "_SwiftContext"
         }
     }
 
