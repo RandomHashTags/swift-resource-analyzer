@@ -12,7 +12,7 @@ extension StandardLibraryLiteralType {
             let returned = $0.generics.isEmpty ? "\"\($0.namespace)\""
                 : $0.namespace == "InlineArray" ? "\"InlineArray<\\(count), \\(element.namespace ?? \"Void\")>\""
                 : "genericNamespace(key: \"\($0.namespace)\", \(genericNameReferences))"
-            return "case .\($0.camelCaseName)\(genericDeclarations): return \(returned)"
+            return "case .\($0.camelCaseName)\(genericDeclarations): \(returned)"
         }).joined(separator: "\n        "))
         }
     }

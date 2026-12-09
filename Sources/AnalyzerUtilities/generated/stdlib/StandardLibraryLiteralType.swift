@@ -1,6 +1,6 @@
 // DO NOT MANUALLY EDIT!
 //
-// GENERATED 2026-12-09 00:56:47 +0000
+// GENERATED 2026-12-09 00:57:22 +0000
 
 package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case actor
