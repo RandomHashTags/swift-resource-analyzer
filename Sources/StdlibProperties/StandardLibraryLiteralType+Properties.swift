@@ -4,6 +4,7 @@ import AnalyzerUtilities
 // MARK: properties
 extension StandardLibraryLiteralType {
     package func properties(symbolId: String) -> [(any StdlibPropertiesProtocol)?] {
+        //print("StandardLibraryLiteralType;properties;self=\(self);symbolId=\(symbolId)")
         switch self {
         case .array,
                 .arraySlice,
@@ -36,14 +37,15 @@ extension StandardLibraryLiteralType {
 
 // MARK: return type
 extension StandardLibraryLiteralType {
-    package func returnType(forFunction: String) -> LiteralType? {
-        switch forFunction {
+    package func returnType(symbolId: String) -> LiteralType? {
+        //print("StandardLibraryLiteralType;returnType;self=\(self);symbolId=\(symbolId)")
+        switch symbolId {
         case "self":
             return .standardLibrary(self)
         default:
             break
         }
-        let propertiesArray = properties(symbolId: forFunction)
+        let propertiesArray = properties(symbolId: symbolId)
         for p in propertiesArray {
             if let v = p?.returnType(passedType: self) {
                 return v

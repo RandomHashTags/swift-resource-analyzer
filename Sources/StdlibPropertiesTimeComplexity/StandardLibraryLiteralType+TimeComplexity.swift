@@ -12,10 +12,9 @@ func unknownTimeComplexity() -> (lowerBound: ComplexityBound, upperBound: Comple
 extension StandardLibraryLiteralType {
     package func timeComplexity(
         symbolId: String,
-        name: String,
         args: String
     )  -> (lowerBound: ComplexityBound, upperBound: ComplexityBound) {
-        //print("StandardLibraryLiteralType.\(self).timeComplexity;name=\(name);args=\(args);symbolId=\(symbolId)")
+        //print("StandardLibraryLiteralType.\(self).timeComplexity;args=\(args);symbolId=\(symbolId)")
         if let bounds = _timeComplexity(
             symbolId: symbolId,
             args: args
@@ -31,6 +30,7 @@ extension StandardLibraryLiteralType {
         symbolId: String,
         args: String
     ) -> (lowerBound: ComplexityBound, upperBound: ComplexityBound)? {
+        //print("StandardLibraryLiteralType;_timeComplexity;symboldId=\(symbolId);args=\(args)")
         let propertiesArray = properties(symbolId: symbolId) as! [(any StdlibPropertiesProtocolTimeComplexity)?]
         for p in propertiesArray {
             if let c = p?.timeComplexity(args: args) {

@@ -6,7 +6,8 @@ import SwiftSyntax
 
 extension ExprSyntaxProtocol {
     func toLiteralType(
-        generics: Set<LiteralGenericParameter>
+        generics: Set<LiteralGenericParameter>,
+        args: LabeledExprListSyntax? = nil
     ) -> LiteralType? {
         //print("ExprSyntaxProtocol;toLiteralType;self=\(debugDescription)")
         if let intLiteral = integerLiteralExpr {
@@ -31,13 +32,20 @@ extension ExprSyntaxProtocol {
             return .opaque(.standardLibrary(.binaryFloatingPoint))
         }
         if let funcCall = functionCallExpr {
-            guard let calledType = funcCall.calledExpression.toLiteralType(generics: generics) else { fatalError("unsupported: \(funcCall.debugDescription)") }
+            guard let calledType = funcCall.calledExpression.toLiteralType(generics: generics, args: funcCall.arguments) else {
+                fatalError("unsupported: \(funcCall.debugDescription)")
+            }
             return calledType
         }
         if let member = memberAccessExpr {
             if member.base?.declReferenceExpr?.baseName.text != "Swift", let baseType = member.base?.toLiteralType(generics: generics) {
                 if case let .standardLibrary(stdlibType) = baseType {
-                    return stdlibType.returnType(forFunction: member.declName.baseName.text)
+                    var symbolId = member.declName.baseName.text
+                    if let args {
+                        symbolId += "(\(args.symbolId()))"
+                    }
+                    //print("ExprSyntaxProtocol;toLiteralType;symbolId=\(symbolId)")
+                    return stdlibType.returnType(symbolId: symbolId)
                 }
                 return baseType
             }
