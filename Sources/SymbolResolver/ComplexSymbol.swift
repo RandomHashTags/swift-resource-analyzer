@@ -2,13 +2,13 @@
 import AnalyzerUtilities
 import SwiftSyntax
 
-public struct ComplexSymbol: Sendable {
-    public package(set) var typeScope:ComplexSymbolTypeScope
-    public package(set) var name:String
-    public let genericParameters:Set<LiteralGenericParameter>
-    public let parameters:[LocalVariable]
+package struct ComplexSymbol: Sendable {
+    package var typeScope:ComplexSymbolTypeScope
+    package var name:String
+    package let genericParameters:Set<LiteralGenericParameter>
+    package let parameters:[LocalVariable]
 
-    public let syntax:Syntax
+    package let syntax:Syntax
 
     package init(
         typeScope: ComplexSymbolTypeScope,
@@ -27,7 +27,7 @@ public struct ComplexSymbol: Sendable {
 
 // MARK: id
 extension ComplexSymbol {
-    public func id() -> String {
+    package func id() -> String {
         let a = typeScope.id()
         return a + (a.last == ":" ? "" : ".") + name// + (parameters.isEmpty ? "" : "(\(parameters.map({ $0.name + ":" }).joined(separator: ",")))")
     }

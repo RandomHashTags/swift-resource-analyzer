@@ -1,5 +1,5 @@
 
-public struct ComplexSymbolTypeScope: Sendable {
+package struct ComplexSymbolTypeScope: Sendable {
 
     package var module:String
 
@@ -14,12 +14,12 @@ public struct ComplexSymbolTypeScope: Sendable {
     }
 
     @inlinable
-    public var isEmpty: Bool {
+    package var isEmpty: Bool {
         _storage.isEmpty
     }
 
     @inlinable
-    public var count: Int {
+    package var count: Int {
         _storage.count
     }
 
@@ -33,7 +33,7 @@ public struct ComplexSymbolTypeScope: Sendable {
         }
     }
 
-    public func id() -> String {
+    package func id() -> String {
         return "\(module)::\(_storage.joined(separator: "."))"
     }
 

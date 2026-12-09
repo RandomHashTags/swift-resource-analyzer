@@ -39,6 +39,26 @@
             "target": "SwiftComplexityAnalyzer",
             "configuration": "release",
             "preLaunchTask": "swift: Build Release SwiftComplexityAnalyzer"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:swift-resource-analyzer}",
+            "name": "Debug CodeGen",
+            "target": "CodeGen",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug CodeGen"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:swift-resource-analyzer}",
+            "name": "Release CodeGen",
+            "target": "CodeGen",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release CodeGen"
         }
     ]
 }

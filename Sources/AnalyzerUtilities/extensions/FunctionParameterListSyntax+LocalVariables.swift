@@ -103,7 +103,7 @@ extension TypeSyntax {
             case .expr(let expr):
                 if let integerLiteralExpr = expr.integerLiteralExpr {
                     if let size = Int(integerLiteralExpr.literal.text) {
-                        literal = .standardLibrary(.inlineArray(size: size, literal))
+                        literal = .standardLibrary(.inlineArray(count: size, element: literal))
                     } else {
                         fatalError("unsupported: \(integerLiteralExpr.debugDescription)")
                     }

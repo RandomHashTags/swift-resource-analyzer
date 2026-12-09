@@ -8,6 +8,11 @@ let package = Package(
         .package(url: "https://github.com/swiftlang/swift-syntax", from: "604.0.0"),
     ],
     targets: [
+        // MARK: CodeGen
+        .executableTarget(
+            name: "CodeGen"
+        ),
+
         // MARK: Utilities
         .target(
             name: "AnalyzerUtilities",

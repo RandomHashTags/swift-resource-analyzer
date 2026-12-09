@@ -47,7 +47,7 @@ extension SymbolResolver {
 
 // MARK: lookup
 extension SymbolResolver {
-    public func lookup(symbol: String) -> ComplexSymbol? {
+    package func lookup(symbol: String) -> ComplexSymbol? {
         return symbols[symbol]
     }
 }

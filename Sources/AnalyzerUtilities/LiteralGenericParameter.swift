@@ -1,8 +1,8 @@
 
-public struct LiteralGenericParameter: Sendable, Hashable {
-    public let name:String
-    public internal(set) var conformances:Set<LiteralType>
-    public internal(set) var equals:[LiteralType]
+package struct LiteralGenericParameter: Sendable, Hashable {
+    package let name:String
+    package internal(set) var conformances:Set<LiteralType>
+    package internal(set) var equals:[LiteralType]
 
     package init(
         name: String,
