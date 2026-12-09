@@ -1,6 +1,6 @@
 // DO NOT MANUALLY EDIT!
 //
-// GENERATED 2026-12-09 00:33:46 +0000
+// GENERATED 2026-12-09 00:56:47 +0000
 
 extension StandardLibraryLiteralType {
     package static func _parseNoGenerics(_ input: some StringProtocol) -> StandardLibraryLiteralType? {
@@ -114,7 +114,6 @@ extension StandardLibraryLiteralType {
         case "Int8": .int8
         case "IntegerLiteralType": .integerLiteralType
         case "Iterable": .iterable
-        case "IteratorProtocol": .iteratorProtocol
         case "Job": .job
         case "JobPriority": .jobPriority
         case "KeyedDecodingContainerProtocol": .keyedDecodingContainerProtocol
@@ -130,6 +129,7 @@ extension StandardLibraryLiteralType {
         case "Numeric": .numeric
         case "ObjectIdentifier": .objectIdentifier
         case "OpaquePointer": .opaquePointer
+        case "OptionSet": .optionSet
         case "OutputRawSpan": .outputRawSpan
         case "PartialAsyncTask": .partialAsyncTask
         case "PlaygroundQuickLook": .playgroundQuickLook
@@ -142,7 +142,6 @@ extension StandardLibraryLiteralType {
         case "SIMDStorage": .simdStorage
         case "Sendable": .sendable
         case "SendableMetatype": .sendableMetatype
-        case "Sequence": .sequence
         case "SerialExecutor": .serialExecutor
         case "SignedInteger": .signedInteger
         case "SignedNumeric": .signedNumeric
@@ -158,6 +157,9 @@ extension StandardLibraryLiteralType {
         case "SuspendingClock": .suspendingClock
         case "SystemRandomNumberGenerator": .systemRandomNumberGenerator
         case "TaskExecutor": .taskExecutor
+        case "TaskPriority": .taskPriority
+        case "TextOutputStream": .textOutputStream
+        case "TextOutputStreamable": .textOutputStreamable
         case "UInt": .uint
         case "UInt128": .uint128
         case "UInt16": .uint16

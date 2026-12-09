@@ -1,6 +1,6 @@
 // DO NOT MANUALLY EDIT!
 //
-// GENERATED 2026-12-09 00:33:46 +0000
+// GENERATED 2026-12-09 00:56:47 +0000
 
 package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case actor
@@ -153,7 +153,10 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case globalActor
     case hashable
     case hasher
+    case identifiable(LiteralType)
+    case indexingIterator(LiteralType)
     case inlineArray(count: Int, element: LiteralType)
+    case instantProtocol(LiteralType)
     case int
     case int128
     case int16
@@ -162,7 +165,8 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case int8
     case integerLiteralType
     case iterable
-    case iteratorProtocol
+    case iteratorProtocol(LiteralType)
+    case iteratorSequence(LiteralType)
     case job
     case jobPriority
     case joinedSequence(LiteralType)
@@ -178,6 +182,8 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case lazyDropWhileSequence(LiteralType)
     case lazyFilterCollection(LiteralType)
     case lazyFilterSequence(LiteralType)
+    case lazyMapCollection(t: LiteralType, u: LiteralType)
+    case lazyMapSequence(base: LiteralType, element: LiteralType)
     case lazyPrefixWhileCollection(LiteralType)
     case lazyPrefixWhileSequence(LiteralType)
     case lazySequence(LiteralType)
@@ -185,6 +191,7 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case losslessStringConvertible
     case mainActor
     case managedBuffer(header: LiteralType, element: LiteralType)
+    case managedBufferPointer(header: LiteralType, element: LiteralType)
     case memoryLayout(LiteralType)
     case mirror
     case mirrorPath
@@ -196,23 +203,33 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case numeric
     case objectIdentifier
     case opaquePointer
+    case optionSet
     case optional(LiteralType)
     case outputRawSpan
     case outputSpan(LiteralType)
     case partialAsyncTask
     case partialKeyPath(LiteralType)
+    case partialRangeFrom(LiteralType)
+    case partialRangeThrough(LiteralType)
     case partialRangeUpTo(LiteralType)
     case playgroundQuickLook
+    case prefixSequence(LiteralType)
     case randomAccessCollection(LiteralType)
+    case randomNumberGenerator(LiteralType)
     case range(LiteralType)
     case rangeExpression(LiteralType)
     case rangeReplaceableCollection(LiteralType)
+    case rangeSet(LiteralType)
+    case rawRepresentable(LiteralType)
     case rawSpan
     case ref(LiteralType)
     case referenceWritableKeyPath(root: LiteralType, value: LiteralType)
+    case regex(LiteralType)
+    case regexComponent(LiteralType)
     case regexRepetitionBehavior
     case regexSemanticLevel
     case regexWordBoundaryKind
+    case repeated(LiteralType)
     case result(success: LiteralType, failure: LiteralType)
     case reversedCollection(LiteralType)
     case simd
@@ -227,7 +244,7 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case simdStorage
     case sendable
     case sendableMetatype
-    case sequence
+    case sequence(LiteralType)
     case serialExecutor
     case set(LiteralType)
     case setAlgebra(LiteralType)
@@ -242,6 +259,7 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case staticBigInt
     case staticString
     case strideThrough(LiteralType)
+    case strideThroughIterator(LiteralType)
     case strideTo(LiteralType)
     case strideToIterator(LiteralType)
     case strideable(LiteralType)
@@ -255,6 +273,10 @@ package indirect enum StandardLibraryLiteralType: Sendable, Hashable {
     case task(success: LiteralType, failure: LiteralType)
     case taskExecutor
     case taskGroup(LiteralType)
+    case taskLocal(LiteralType)
+    case taskPriority
+    case textOutputStream
+    case textOutputStreamable
     case throwingDiscardingTaskGroup(LiteralType)
     case throwingTaskGroup(childTaskResult: LiteralType, failure: LiteralType)
     case uint

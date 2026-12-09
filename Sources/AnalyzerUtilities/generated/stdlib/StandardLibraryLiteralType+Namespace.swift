@@ -1,6 +1,6 @@
 // DO NOT MANUALLY EDIT!
 //
-// GENERATED 2026-12-09 00:33:46 +0000
+// GENERATED 2026-12-09 00:56:47 +0000
 
 extension StandardLibraryLiteralType {
     package var namespace: String {
@@ -155,7 +155,10 @@ extension StandardLibraryLiteralType {
         case .globalActor: return "GlobalActor"
         case .hashable: return "Hashable"
         case .hasher: return "Hasher"
+        case .identifiable(let iD): return genericNamespace(key: "Identifiable", iD)
+        case .indexingIterator(let elements): return genericNamespace(key: "IndexingIterator", elements)
         case .inlineArray(let count, let element): return "InlineArray<\(count), \(element.namespace ?? "Void")>"
+        case .instantProtocol(let duration): return genericNamespace(key: "InstantProtocol", duration)
         case .int: return "Int"
         case .int128: return "Int128"
         case .int16: return "Int16"
@@ -164,7 +167,8 @@ extension StandardLibraryLiteralType {
         case .int8: return "Int8"
         case .integerLiteralType: return "IntegerLiteralType"
         case .iterable: return "Iterable"
-        case .iteratorProtocol: return "IteratorProtocol"
+        case .iteratorProtocol(let element): return genericNamespace(key: "IteratorProtocol", element)
+        case .iteratorSequence(let base): return genericNamespace(key: "IteratorSequence", base)
         case .job: return "Job"
         case .jobPriority: return "JobPriority"
         case .joinedSequence(let base): return genericNamespace(key: "JoinedSequence", base)
@@ -180,6 +184,8 @@ extension StandardLibraryLiteralType {
         case .lazyDropWhileSequence(let base): return genericNamespace(key: "LazyDropWhileSequence", base)
         case .lazyFilterCollection(let t): return genericNamespace(key: "LazyFilterCollection", t)
         case .lazyFilterSequence(let base): return genericNamespace(key: "LazyFilterSequence", base)
+        case .lazyMapCollection(let t, let u): return genericNamespace(key: "LazyMapCollection", t, u)
+        case .lazyMapSequence(let base, let element): return genericNamespace(key: "LazyMapSequence", base, element)
         case .lazyPrefixWhileCollection(let t): return genericNamespace(key: "LazyPrefixWhileCollection", t)
         case .lazyPrefixWhileSequence(let base): return genericNamespace(key: "LazyPrefixWhileSequence", base)
         case .lazySequence(let base): return genericNamespace(key: "LazySequence", base)
@@ -187,6 +193,7 @@ extension StandardLibraryLiteralType {
         case .losslessStringConvertible: return "LosslessStringConvertible"
         case .mainActor: return "MainActor"
         case .managedBuffer(let header, let element): return genericNamespace(key: "ManagedBuffer", header, element)
+        case .managedBufferPointer(let header, let element): return genericNamespace(key: "ManagedBufferPointer", header, element)
         case .memoryLayout(let t): return genericNamespace(key: "MemoryLayout", t)
         case .mirror: return "Mirror"
         case .mirrorPath: return "MirrorPath"
@@ -198,23 +205,33 @@ extension StandardLibraryLiteralType {
         case .numeric: return "Numeric"
         case .objectIdentifier: return "ObjectIdentifier"
         case .opaquePointer: return "OpaquePointer"
+        case .optionSet: return "OptionSet"
         case .optional(let wrapped): return genericNamespace(key: "Optional", wrapped)
         case .outputRawSpan: return "OutputRawSpan"
         case .outputSpan(let element): return genericNamespace(key: "OutputSpan", element)
         case .partialAsyncTask: return "PartialAsyncTask"
         case .partialKeyPath(let root): return genericNamespace(key: "PartialKeyPath", root)
+        case .partialRangeFrom(let bound): return genericNamespace(key: "PartialRangeFrom", bound)
+        case .partialRangeThrough(let bound): return genericNamespace(key: "PartialRangeThrough", bound)
         case .partialRangeUpTo(let bound): return genericNamespace(key: "PartialRangeUpTo", bound)
         case .playgroundQuickLook: return "PlaygroundQuickLook"
+        case .prefixSequence(let base): return genericNamespace(key: "PrefixSequence", base)
         case .randomAccessCollection(let element): return genericNamespace(key: "RandomAccessCollection", element)
+        case .randomNumberGenerator(let element): return genericNamespace(key: "RandomNumberGenerator", element)
         case .range(let bound): return genericNamespace(key: "Range", bound)
         case .rangeExpression(let bound): return genericNamespace(key: "RangeExpression", bound)
         case .rangeReplaceableCollection(let element): return genericNamespace(key: "RangeReplaceableCollection", element)
+        case .rangeSet(let bound): return genericNamespace(key: "RangeSet", bound)
+        case .rawRepresentable(let rawValue): return genericNamespace(key: "RawRepresentable", rawValue)
         case .rawSpan: return "RawSpan"
         case .ref(let value): return genericNamespace(key: "Ref", value)
         case .referenceWritableKeyPath(let root, let value): return genericNamespace(key: "ReferenceWritableKeyPath", root, value)
+        case .regex(let output): return genericNamespace(key: "Regex", output)
+        case .regexComponent(let regexOutput): return genericNamespace(key: "RegexComponent", regexOutput)
         case .regexRepetitionBehavior: return "RegexRepetitionBehavior"
         case .regexSemanticLevel: return "RegexSemanticLevel"
         case .regexWordBoundaryKind: return "RegexWordBoundaryKind"
+        case .repeated(let element): return genericNamespace(key: "Repeated", element)
         case .result(let success, let failure): return genericNamespace(key: "Result", success, failure)
         case .reversedCollection(let base): return genericNamespace(key: "ReversedCollection", base)
         case .simd: return "SIMD"
@@ -229,7 +246,7 @@ extension StandardLibraryLiteralType {
         case .simdStorage: return "SIMDStorage"
         case .sendable: return "Sendable"
         case .sendableMetatype: return "SendableMetatype"
-        case .sequence: return "Sequence"
+        case .sequence(let element): return genericNamespace(key: "Sequence", element)
         case .serialExecutor: return "SerialExecutor"
         case .set(let element): return genericNamespace(key: "Set", element)
         case .setAlgebra(let element): return genericNamespace(key: "SetAlgebra", element)
@@ -244,6 +261,7 @@ extension StandardLibraryLiteralType {
         case .staticBigInt: return "StaticBigInt"
         case .staticString: return "StaticString"
         case .strideThrough(let element): return genericNamespace(key: "StrideThrough", element)
+        case .strideThroughIterator(let element): return genericNamespace(key: "StrideThroughIterator", element)
         case .strideTo(let element): return genericNamespace(key: "StrideTo", element)
         case .strideToIterator(let element): return genericNamespace(key: "StrideToIterator", element)
         case .strideable(let stride): return genericNamespace(key: "Strideable", stride)
@@ -257,6 +275,10 @@ extension StandardLibraryLiteralType {
         case .task(let success, let failure): return genericNamespace(key: "Task", success, failure)
         case .taskExecutor: return "TaskExecutor"
         case .taskGroup(let childTaskResult): return genericNamespace(key: "TaskGroup", childTaskResult)
+        case .taskLocal(let value): return genericNamespace(key: "TaskLocal", value)
+        case .taskPriority: return "TaskPriority"
+        case .textOutputStream: return "TextOutputStream"
+        case .textOutputStreamable: return "TextOutputStreamable"
         case .throwingDiscardingTaskGroup(let failure): return genericNamespace(key: "ThrowingDiscardingTaskGroup", failure)
         case .throwingTaskGroup(let childTaskResult, let failure): return genericNamespace(key: "ThrowingTaskGroup", childTaskResult, failure)
         case .uint: return "UInt"

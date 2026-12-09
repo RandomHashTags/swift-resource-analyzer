@@ -1,6 +1,6 @@
 // DO NOT MANUALLY EDIT!
 //
-// GENERATED 2026-12-09 00:33:46 +0000
+// GENERATED 2026-12-09 00:56:47 +0000
 
 extension StandardLibraryLiteralType {
     package static func _parseWithGenerics(
@@ -44,6 +44,11 @@ extension StandardLibraryLiteralType {
                 "EnumeratedSequence",
                 "FlattenCollection",
                 "FlattenSequence",
+                "Identifiable",
+                "IndexingIterator",
+                "InstantProtocol",
+                "IteratorProtocol",
+                "IteratorSequence",
                 "JoinedSequence",
                 "KeyedDecodingContainer",
                 "KeyedEncodingContainer",
@@ -62,12 +67,21 @@ extension StandardLibraryLiteralType {
                 "Optional",
                 "OutputSpan",
                 "PartialKeyPath",
+                "PartialRangeFrom",
+                "PartialRangeThrough",
                 "PartialRangeUpTo",
+                "PrefixSequence",
                 "RandomAccessCollection",
+                "RandomNumberGenerator",
                 "Range",
                 "RangeExpression",
                 "RangeReplaceableCollection",
+                "RangeSet",
+                "RawRepresentable",
                 "Ref",
+                "Regex",
+                "RegexComponent",
+                "Repeated",
                 "ReversedCollection",
                 "SIMD16",
                 "SIMD2",
@@ -76,6 +90,7 @@ extension StandardLibraryLiteralType {
                 "SIMD64",
                 "SIMD8",
                 "SIMDMask",
+                "Sequence",
                 "Set",
                 "SetAlgebra",
                 "SetIndex",
@@ -83,10 +98,12 @@ extension StandardLibraryLiteralType {
                 "Slice",
                 "Span",
                 "StrideThrough",
+                "StrideThroughIterator",
                 "StrideTo",
                 "StrideToIterator",
                 "Strideable",
                 "TaskGroup",
+                "TaskLocal",
                 "ThrowingDiscardingTaskGroup",
                 "UnfoldFirstSequence",
                 "UniqueArray",
@@ -136,6 +153,11 @@ extension StandardLibraryLiteralType {
             case "EnumeratedSequence": return .enumeratedSequence(nestedType)
             case "FlattenCollection": return .flattenCollection(nestedType)
             case "FlattenSequence": return .flattenSequence(nestedType)
+            case "Identifiable": return .identifiable(nestedType)
+            case "IndexingIterator": return .indexingIterator(nestedType)
+            case "InstantProtocol": return .instantProtocol(nestedType)
+            case "IteratorProtocol": return .iteratorProtocol(nestedType)
+            case "IteratorSequence": return .iteratorSequence(nestedType)
             case "JoinedSequence": return .joinedSequence(nestedType)
             case "KeyedDecodingContainer": return .keyedDecodingContainer(nestedType)
             case "KeyedEncodingContainer": return .keyedEncodingContainer(nestedType)
@@ -154,12 +176,21 @@ extension StandardLibraryLiteralType {
             case "Optional": return .optional(nestedType)
             case "OutputSpan": return .outputSpan(nestedType)
             case "PartialKeyPath": return .partialKeyPath(nestedType)
+            case "PartialRangeFrom": return .partialRangeFrom(nestedType)
+            case "PartialRangeThrough": return .partialRangeThrough(nestedType)
             case "PartialRangeUpTo": return .partialRangeUpTo(nestedType)
+            case "PrefixSequence": return .prefixSequence(nestedType)
             case "RandomAccessCollection": return .randomAccessCollection(nestedType)
+            case "RandomNumberGenerator": return .randomNumberGenerator(nestedType)
             case "Range": return .range(nestedType)
             case "RangeExpression": return .rangeExpression(nestedType)
             case "RangeReplaceableCollection": return .rangeReplaceableCollection(nestedType)
+            case "RangeSet": return .rangeSet(nestedType)
+            case "RawRepresentable": return .rawRepresentable(nestedType)
             case "Ref": return .ref(nestedType)
+            case "Regex": return .regex(nestedType)
+            case "RegexComponent": return .regexComponent(nestedType)
+            case "Repeated": return .repeated(nestedType)
             case "ReversedCollection": return .reversedCollection(nestedType)
             case "SIMD16": return .simd16(nestedType)
             case "SIMD2": return .simd2(nestedType)
@@ -168,6 +199,7 @@ extension StandardLibraryLiteralType {
             case "SIMD64": return .simd64(nestedType)
             case "SIMD8": return .simd8(nestedType)
             case "SIMDMask": return .simdMask(nestedType)
+            case "Sequence": return .sequence(nestedType)
             case "Set": return .set(nestedType)
             case "SetAlgebra": return .setAlgebra(nestedType)
             case "SetIndex": return .setIndex(nestedType)
@@ -175,10 +207,12 @@ extension StandardLibraryLiteralType {
             case "Slice": return .slice(nestedType)
             case "Span": return .span(nestedType)
             case "StrideThrough": return .strideThrough(nestedType)
+            case "StrideThroughIterator": return .strideThroughIterator(nestedType)
             case "StrideTo": return .strideTo(nestedType)
             case "StrideToIterator": return .strideToIterator(nestedType)
             case "Strideable": return .strideable(nestedType)
             case "TaskGroup": return .taskGroup(nestedType)
+            case "TaskLocal": return .taskLocal(nestedType)
             case "ThrowingDiscardingTaskGroup": return .throwingDiscardingTaskGroup(nestedType)
             case "UnfoldFirstSequence": return .unfoldFirstSequence(nestedType)
             case "UniqueArray": return .uniqueArray(nestedType)
@@ -213,7 +247,10 @@ extension StandardLibraryLiteralType {
             "DictionaryLiteral",
             "KeyPath",
             "KeyValuePairs",
+            "LazyMapCollection",
+            "LazyMapSequence",
             "ManagedBuffer",
+            "ManagedBufferPointer",
             "ReferenceWritableKeyPath",
             "Result",
             "Task",
@@ -246,7 +283,10 @@ extension StandardLibraryLiteralType {
             case "DictionaryLiteral": return .dictionaryLiteral(key: generics[0], value: generics[1])
             case "KeyPath": return .keyPath(root: generics[0], value: generics[1])
             case "KeyValuePairs": return .keyValuePairs(key: generics[0], value: generics[1])
+            case "LazyMapCollection": return .lazyMapCollection(t: generics[0], u: generics[1])
+            case "LazyMapSequence": return .lazyMapSequence(base: generics[0], element: generics[1])
             case "ManagedBuffer": return .managedBuffer(header: generics[0], element: generics[1])
+            case "ManagedBufferPointer": return .managedBufferPointer(header: generics[0], element: generics[1])
             case "ReferenceWritableKeyPath": return .referenceWritableKeyPath(root: generics[0], value: generics[1])
             case "Result": return .result(success: generics[0], failure: generics[1])
             case "Task": return .task(success: generics[0], failure: generics[1])
