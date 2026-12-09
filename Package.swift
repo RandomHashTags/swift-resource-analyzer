@@ -23,11 +23,30 @@ let package = Package(
             ]
         ),
 
+        // MARK: StdlibProperties
+        .target(
+            name: "StdlibProperties",
+            dependencies: [
+                "AnalyzerUtilities"
+            ]
+        ),
+
+        // MARK: StdlibPropertiesTimeComplexity
+        .target(
+            name: "StdlibPropertiesTimeComplexity",
+            dependencies: [
+                "AnalyzerUtilities",
+                "StdlibProperties"
+            ]
+        ),
+
         // MARK: ComplexityAnalyzer
         .target(
             name: "ComplexityAnalyzer",
             dependencies: [
                 "AnalyzerUtilities",
+                "StdlibProperties",
+                "StdlibPropertiesTimeComplexity",
                 "SymbolResolver",
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
@@ -63,6 +82,8 @@ let package = Package(
             dependencies: [
                 "ComplexityAnalyzer",
                 "SymbolResolver",
+                "StdlibProperties",
+                "StdlibPropertiesTimeComplexity",
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftSyntaxMacros", package: "swift-syntax"),
                 .product(name: "SwiftParser", package: "swift-syntax")

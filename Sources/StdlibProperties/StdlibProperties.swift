@@ -1,5 +1,7 @@
 
-package protocol StdlibProperties: Sendable, CaseIterable {
+import AnalyzerUtilities
+
+package protocol StdlibPropertiesProtocol: Sendable, CaseIterable {
     func isFunction() -> Bool
     func isInitializer() -> Bool
     func isComputedProperty() -> Bool
@@ -9,13 +11,9 @@ package protocol StdlibProperties: Sendable, CaseIterable {
     func returnType(
         passedType: StandardLibraryLiteralType
     ) -> LiteralType
-
-    func timeComplexity(
-        args: String
-    ) -> (lowerBound: ComplexityBound, upperBound: ComplexityBound)?
 }
 
-extension StdlibProperties {
+extension StdlibPropertiesProtocol {
     package func isComputedProperty() -> Bool {
         return !(isInitializer() || isFunction())
     }

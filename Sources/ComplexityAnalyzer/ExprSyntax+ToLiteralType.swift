@@ -1,5 +1,7 @@
 
 import AnalyzerUtilities
+import StdlibProperties
+import StdlibPropertiesTimeComplexity
 import SwiftSyntax
 
 extension ExprSyntaxProtocol {

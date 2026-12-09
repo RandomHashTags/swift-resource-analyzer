@@ -1,5 +1,7 @@
 
-package enum IntSharedProperties: String, StdlibProperties {
+import AnalyzerUtilities
+
+package enum IntSharedProperties: String, StdlibPropertiesProtocol {
     case addingReportingOverflow
     case advanced
     case bigEndian

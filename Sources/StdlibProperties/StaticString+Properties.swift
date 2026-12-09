@@ -1,5 +1,7 @@
 
-package enum StaticStringProperties: String, StdlibProperties {
+import AnalyzerUtilities
+
+package enum StaticStringProperties: String, StdlibPropertiesProtocol {
     case initializer1 = ""
     case initializer2 = "init"
 }
@@ -41,27 +43,6 @@ extension StaticStringProperties {
         switch self {
         case .initializer1, .initializer2:
             return .standardLibrary(.void)
-        }
-    }
-}
-
-// MARK: time complexity
-extension StaticStringProperties {
-    package func timeComplexity(
-        args: String
-    ) -> (lowerBound: ComplexityBound, upperBound: ComplexityBound)? {
-        switch self {
-        case .initializer1:
-            switch args {
-            case "(extendedGraphemeClusterLiteral:)",
-                    "(stringLiteral:)",
-                    "(unicodeScalarLiteral:)":
-                return oneTimeComplexity()
-            default:
-                return nil
-            }
-        default:
-            return nil
         }
     }
 }

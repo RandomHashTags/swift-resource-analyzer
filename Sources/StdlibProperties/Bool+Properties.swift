@@ -1,5 +1,7 @@
 
-package enum BoolProperties: String, StdlibProperties {
+import AnalyzerUtilities
+
+package enum BoolProperties: String, StdlibPropertiesProtocol {
     case random
     case toggle
 
@@ -54,34 +56,6 @@ extension BoolProperties {
             return .standardLibrary(.void)
         case .initializer1, .initializer2:
             return .standardLibrary(.void)
-        }
-    }
-}
-
-// MARK: time complexity
-extension BoolProperties {
-    package func timeComplexity(
-        args: String
-    ) -> (lowerBound: ComplexityBound, upperBound: ComplexityBound)? {
-        switch self {
-        case .initializer1, .initializer2:
-            switch args {
-            case "(_:)",
-                    "(booleanLiteral:)":
-                return oneTimeComplexity()
-            default:
-                return nil
-            }
-        case .random:
-            switch args {
-            case "()": return oneTimeComplexity()
-            default: return nil
-            }
-        case .toggle:
-            switch args {
-            case "()": return oneTimeComplexity()
-            default: return nil
-            }
         }
     }
 }

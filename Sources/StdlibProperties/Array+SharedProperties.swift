@@ -1,5 +1,7 @@
 
-package enum ArraySharedProperties: String, StdlibProperties {
+import AnalyzerUtilities
+
+package enum ArraySharedProperties: String, StdlibPropertiesProtocol {
     case count
     case endIndex
     case indices
@@ -78,28 +80,6 @@ extension ArraySharedProperties {
                 return .standardLibrary(.span(inner))
             default:
                 fatalError("unsupported: \(passedType)")
-            }
-        }
-    }
-}
-
-// MARK: time complexity
-extension ArraySharedProperties {
-    package func timeComplexity(
-        args: String
-    ) -> (lowerBound: ComplexityBound, upperBound: ComplexityBound)? {
-        switch self {
-        case .count,
-                .endIndex,
-                .indices,
-                .isEmpty,
-                .mutableSpan,
-                .span,
-                .startIndex,
-                .underestimatedCount:
-            switch args {
-                case "": return oneTimeComplexity()
-                default: return nil
             }
         }
     }

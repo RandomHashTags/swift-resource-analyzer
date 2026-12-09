@@ -1,5 +1,8 @@
 
-extension IntSharedProperties {
+import AnalyzerUtilities
+import StdlibProperties
+
+extension IntSharedProperties: StdlibPropertiesProtocolTimeComplexity {
     package func timeComplexity(
         args: String
     ) -> (lowerBound: ComplexityBound, upperBound: ComplexityBound)? {
